@@ -208,6 +208,12 @@
 	text-transform: uppercase;
 }
 
+/* "13 na zalihama": the count is the shop's business, not the shopper's. Only
+   the in-stock line goes; "Rasprodato" (.out-of-stock) above stays. */
+.woocommerce div.product p.stock.in-stock {
+	display: none;
+}
+
 /* ---------- Breadcrumb ---------- */
 .woocommerce .woocommerce-breadcrumb {
 	color: var(--muted);

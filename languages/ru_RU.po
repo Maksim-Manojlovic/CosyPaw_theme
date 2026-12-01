@@ -419,17 +419,38 @@ msgstr "Рельефная микрофибра впитывает воду и �
 msgid "Rebrasta mikrofibra upija vodu i hvata prašinu umesto da je razmazuje, pa je ista krpa jednako dobra kao kuhinjska krpa za radne površine i sudove i kao krpa za staklo, ogledala i tuš kabine. Briše bez tragova i dlačica, bez agresivnih sredstava. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa."
 msgstr "Рельефная микрофибра впитывает воду и собирает пыль, а не размазывает её, поэтому одна и та же салфетка одинаково хороша и как кухонная — для столешниц и посуды, — и как салфетка для стекла, зеркал и душевых кабин. Вытирает без разводов и ворса, без агрессивных средств. Многоразовая, стирается в машине при 40°C без кондиционера, чтобы сохранить впитываемость, — и заменяет гору бумажных полотенец."
 
-msgid "Magična krpa za stakla i kuhinju, od mikrofibera u jarkoj limeta zelenoj boji, sa vezenim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu."
-msgstr "Волшебная салфетка для стекла и кухни из микрофибры ярко-лаймового цвета с вышитым авокадо. Протирает окна, зеркала и душевые кабины без разводов и ворса, а на кухне впитывает воду и собирает пыль."
-
-msgid "Magična krpa za stakla i kuhinju, od mikrofibera u nežnoj žalfija zelenoj boji, sa vezenim nasmejanim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu."
-msgstr "Волшебная салфетка для стекла и кухни из микрофибры нежного шалфейно-зелёного цвета с вышитым улыбающимся авокадо. Протирает окна, зеркала и душевые кабины без разводов и ворса, а на кухне впитывает воду и собирает пыль."
-
-msgid "Obe magične krpe za stakla u jednom setu — limeta i žalfija zelena. Jednom, vlažnom, pereš prozore, ogledala i tuš kabine, a drugom, suvom, ih poliraš do sjaja bez tragova. U kuhinji upijaju vodu i hvataju prašinu."
-msgstr "Обе волшебные салфетки для стекла в одном наборе — лайм и шалфейно-зелёная. Одной, влажной, моешь окна, зеркала и душевые кабины, а другой, сухой, полируешь их до блеска без разводов. На кухне они впитывают воду и собирают пыль."
-
 msgid "Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu umesto da je razmazuje, pa je jednako dobra za prozore, ogledala i tuš kabine kao i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa."
 msgstr "Волшебная салфетка для стекла из рельефной микрофибры впитывает воду и собирает пыль, а не размазывает её, поэтому одинаково хороша и для окон, зеркал и душевых кабин, и для кухонных столешниц и посуды. Вытирает без разводов и ворса, без агрессивных средств. Размер — 29 см x 21 см. Многоразовая, стирается в машине при 40°C без кондиционера, чтобы сохранить впитываемость, — и заменяет гору бумажных полотенец."
+
+msgid "Magična krpa Kruška"
+msgstr "Волшебная салфетка «Груша»"
+
+msgid "Magična krpa Avokado"
+msgstr "Волшебная салфетка «Авокадо»"
+
+msgid "Magična krpa za stakla i kuhinju, od jarko zelene mikrofibre sa vezenom kruškom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu."
+msgstr "Волшебная салфетка для стекла и кухни из ярко-зелёной микрофибры с вышитой грушей. Протирает окна, зеркала и душевые кабины без разводов и ворса, а на кухне впитывает воду и собирает пыль."
+
+msgid "Magična krpa za stakla i kuhinju, od nežno zelene mikrofibre sa vezenim nasmejanim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu."
+msgstr "Волшебная салфетка для стекла и кухни из нежно-зелёной микрофибры с вышитым улыбающимся авокадо. Протирает окна, зеркала и душевые кабины без разводов и ворса, а на кухне впитывает воду и собирает пыль."
+
+msgid "Obe magične krpe za stakla u jednom setu — Kruška i Avokado. Jednom, vlažnom, pereš prozore, ogledala i tuš kabine, a drugom, suvom, ih poliraš do sjaja bez tragova. U kuhinji upijaju vodu i hvataju prašinu."
+msgstr "Обе волшебные салфетки для стекла в одном наборе — «Груша» и «Авокадо». Одной, влажной, моешь окна, зеркала и душевые кабины, а другой, сухой, полируешь их до блеска без разводов. На кухне они впитывают воду и собирают пыль."
+
+msgid "2 krpe: Kruška i Avokado."
+msgstr "2 салфетки: «Груша» и «Авокадо»."
+
+msgid "Kruška i Avokado"
+msgstr "«Груша» и «Авокадо»"
+
+msgid "dečiji peškir Avokado i obe magične krpe, Kruška i Avokado"
+msgstr "детское полотенце «Авокадо» и обе волшебные салфетки, «Груша» и «Авокадо»"
+
+msgid "Mikrofiber krpice Kruška i Avokado — upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira."
+msgstr "Салфетки из микрофибры «Груша» и «Авокадо» — впитывают воду, собирают пыль и вытирают стекло без разводов. %s за штуку, вне наборов полотенец."
+
+msgid "Mikrofiber krpe Kruška i Avokado, sa vezenom kruškom ili avokadom, upijaju vodu, hvataju prašinu i brišu staklo bez tragova. Kuhinjska krpa i krpa za staklo u jednoj, za %s."
+msgstr "Салфетки из микрофибры «Груша» и «Авокадо», с вышитой грушей или авокадо, впитывают воду, собирают пыль и вытирают стекло без разводов. Кухонная салфетка и салфетка для стекла в одной — за %s."
 
 msgid "Namena"
 msgstr "Назначение"
@@ -452,9 +473,6 @@ msgstr "Новинка"
 msgid "Magične krpice"
 msgstr "Волшебные салфетки"
 
-msgid "Mikrofiber krpice sa vezenim avokadom — upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira."
-msgstr "Салфетки из микрофибры с вышитым авокадо — впитывают воду, собирают пыль и вытирают стекло без разводов. %s за штуку, вне наборов полотенец."
-
 msgid "Sve o magičnim krpama za stakla"
 msgstr "Всё о волшебных салфетках для стекла"
 
@@ -466,9 +484,6 @@ msgstr "Обе волшебные салфетки «Авокадо» в одн�
 
 msgid "U setu"
 msgstr "В наборе"
-
-msgid "2 krpice: limeta i žalfija zelena."
-msgstr "2 салфетки: лайм и шалфейно-зелёная."
 
 msgid "Uštedi %s"
 msgstr "Экономия %s"
@@ -508,9 +523,6 @@ msgstr "набор из двух волшебных салфеток"
 
 msgid "Posle upotrebe operi krpe u mašini na 40°C, bez omekšivača, da zadrže upijanje."
 msgstr "После использования стирай салфетки в машине при 40°C без кондиционера, чтобы они сохранили впитываемость."
-
-msgid "Mikrofiber krpa sa vezenim avokadom koja upija vodu, hvata prašinu i briše staklo bez tragova. Kuhinjska krpa i krpa za staklo u jednoj, za %s."
-msgstr "Салфетка из микрофибры с вышитым авокадо, которая впитывает воду, собирает пыль и вытирает стекло без разводов. Кухонная салфетка и салфетка для стекла в одной — за %s."
 
 msgid "Čišćenje bez tragova"
 msgstr "Уборка без разводов"
@@ -1010,9 +1022,6 @@ msgstr "Подушка Cuddle Puff «Кружок», жёлтая, подушк�
 msgid "4 dečija peškira sa alkom (Kucence, Maca, Pingvin, Koala)"
 msgstr "4 детских полотенца с петелькой (Щенок, Котик, Пингвин, Коала)"
 
-msgid "dečiji peškir Avokado i obe magične krpice Avokado (limeta i žalfija)"
-msgstr "детское полотенце «Авокадо» и обе волшебные салфетки «Авокадо» (лайм и шалфей)"
-
 msgid "3 peškira (Tost, Čokoladni keks, Krofna) i obe magične krpice Avokado"
 msgstr "3 полотенца (Тост, Шоколадное печенье, Пончик) и обе волшебные салфетки «Авокадо»"
 
@@ -1153,9 +1162,6 @@ msgstr "Подушка «Квадрат»"
 
 msgid "Jastuk Cvetić"
 msgstr "Подушка «Цветок»"
-
-msgid "Avokado, limeta i žalfija"
-msgstr "Авокадо, лайм и шалфей"
 
 msgid "Poklon paketi"
 msgstr "Подарочные наборы"
@@ -1873,9 +1879,6 @@ msgstr "Цвет полотенца"
 
 msgid "Set od 2 magične krpe"
 msgstr "Набор из 2 волшебных салфеток"
-
-msgid "Limeta i žalfija zelena"
-msgstr "Лайм и шалфей"
 
 msgid "Magična krpa"
 msgstr "Волшебная салфетка"

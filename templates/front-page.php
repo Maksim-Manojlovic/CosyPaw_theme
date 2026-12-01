@@ -592,7 +592,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 					echo esc_html(
 						sprintf(
 							/* translators: %s: formatted price of one cloth. */
-							__( 'Mikrofiber krpice sa vezenim avokadom — upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira.', 'cosypaw' ),
+							__( 'Mikrofiber krpice Kruška i Avokado — upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira.', 'cosypaw' ),
 							\Theme\Catalog::format_price( \Theme\Cloths::from_price( $cosypaw_cloths ) )
 						)
 					);

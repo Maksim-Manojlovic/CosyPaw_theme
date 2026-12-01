@@ -584,7 +584,7 @@ namespace Theme\Tests {
 					),
 					array(
 						'label' => 'Magične krpice',
-						'name'  => 'Avokado, limeta i žalfija',
+						'name'  => 'Kruška i Avokado',
 					),
 				),
 				GiftBundles::describe( $parts )

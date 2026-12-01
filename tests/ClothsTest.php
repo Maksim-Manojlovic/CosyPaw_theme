@@ -160,8 +160,8 @@ namespace Theme\Tests {
 		 * @return void
 		 */
 		public function test_the_set_reuses_the_photographs_of_the_cloths_it_holds(): void {
-			$this->by_slug['magicna-krpica-avokado-limeta']  = new \WP_Post( 77 );
-			$this->by_slug['magicna-krpica-avokado-zalfija'] = new \WP_Post( 78 );
+			$this->by_slug['magicna-krpa-kruska']  = new \WP_Post( 77 );
+			$this->by_slug['magicna-krpa-avokado'] = new \WP_Post( 78 );
 			Functions\when( 'get_post_thumbnail_id' )->alias( static fn( int $id ): int => array( 77 => 11, 78 => 12 )[ $id ] ?? 0 );
 
 			$this->assertSame( 1, ( new Cloths() )->ensure() );
@@ -178,7 +178,7 @@ namespace Theme\Tests {
 		 * @return void
 		 */
 		public function test_it_adopts_a_product_that_already_has_the_slug(): void {
-			$this->by_slug['magicna-krpica-avokado-limeta'] = new \WP_Post( 77 );
+			$this->by_slug['magicna-krpa-kruska'] = new \WP_Post( 77 );
 
 			$this->assertSame( 2, ( new Cloths() )->ensure() );
 			$this->assertSame( 77, $this->options[ Cloths::MAP_OPTION ]['avokado-limeta'] );
@@ -235,6 +235,65 @@ namespace Theme\Tests {
 			$this->assertStringStartsWith( 'Magična Krpa za Stakla', $this->meta[31]['_yoast_wpseo_title'] );
 			$this->assertSame( 'Naš Yoast opis', $this->meta[31]['_yoast_wpseo_metadesc'] );
 			$this->assertStringContainsString( 'krpa za stakla', Cloths::ITEMS['avokado-limeta']['short'] );
+		}
+
+		/**
+		 * The cloths are Kruška and Avokado: the colour names leave the copy,
+		 * the photograph's alt and its title, wherever they are still the
+		 * theme's (or, for the avocado cloth, the shop's earlier) text.
+		 *
+		 * @return void
+		 */
+		public function test_reword_names_the_cloths_kruska_and_avokado(): void {
+			$this->options[ Cloths::MAP_OPTION ] = array( 'avokado-zalfija' => 32 );
+
+			$posts = array();
+			Functions\when( 'get_post' )->alias(
+				static function ( int $id ) {
+					if ( 32 === $id ) {
+						return (object) array(
+							'ID'           => 32,
+							'post_title'   => 'Magična krpa Avokado',
+							'post_excerpt' => 'Magična krpa od mikrofibera u nežnoj zelenoj boji, sa vezenim nasmejanim avokadom. Upija vodu, hvata prašinu i briše staklo bez tragova &#8212; za kuhinju, kupatilo i ogledala.',
+							'post_content' => 'Naš opis',
+						);
+					}
+					return 77 === $id ? (object) array( 'ID' => 77, 'post_title' => 'Magična krpica Avokado, žalfija' ) : null;
+				}
+			);
+			Functions\when( 'get_post_thumbnail_id' )->justReturn( 77 );
+			Functions\when( 'wp_update_post' )->alias(
+				function ( array $post ) use ( &$posts ): int {
+					$posts[] = $post;
+					return (int) $post['ID'];
+				}
+			);
+			Functions\when( 'get_post_meta' )->alias( fn( int $id, string $key ) => $this->meta[ $id ][ $key ] ?? '' );
+			$this->meta[32] = array(
+				'_yoast_wpseo_title'    => 'Magična Krpica Avokado | Krpa za Staklo i Kuhinju',
+				'_yoast_wpseo_metadesc' => 'Naš Yoast opis',
+			);
+			$this->meta[77] = array( '_wp_attachment_image_alt' => 'Magična krpa od mikrofibera u nežnoj žalfija zelenoj boji sa vezenim nasmejanim avokadom, na pultu u kupatilu' );
+
+			$this->assertSame( 4, ( new Cloths() )->reword() );
+
+			$this->assertSame(
+				array(
+					array( 'ID' => 32, 'post_excerpt' => Cloths::ITEMS['avokado-zalfija']['short'] ),
+					array( 'ID' => 77, 'post_title' => 'Magična krpa Avokado' ),
+				),
+				$posts,
+				'the excerpt (entities decoded to compare) and the photograph\'s title; the shop\'s product name was already right'
+			);
+			$this->assertSame( 'Magična Krpa za Stakla Avokado | Mikrofiber bez Tragova', $this->meta[32]['_yoast_wpseo_title'] );
+			$this->assertSame( 'Naš Yoast opis', $this->meta[32]['_yoast_wpseo_metadesc'] );
+			$this->assertStringNotContainsStringIgnoringCase( 'žalfij', $this->meta[77]['_wp_attachment_image_alt'] );
+
+			foreach ( Cloths::ITEMS as $key => $item ) {
+				foreach ( array( 'name', 'alt', 'short', 'seo_title', 'seo_description' ) as $field ) {
+					$this->assertDoesNotMatchRegularExpression( '/limet|žalfij/iu', (string) $item[ $field ], $key . ' ' . $field );
+				}
+			}
 		}
 
 		/**

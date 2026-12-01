@@ -1632,6 +1632,22 @@ a.testimonial__meta:focus-visible {
 	margin: 0 0 16px;
 }
 
+/* Numbered steps (the cloths' "Kako da staklo zasija bez tragova"). */
+.seo-copy__steps {
+	margin: 0 0 16px;
+	padding-left: 1.4em;
+}
+
+.seo-copy__steps li {
+	margin: 0 0 8px;
+	padding-left: 4px;
+}
+
+.seo-copy__steps li::marker {
+	color: var(--clay);
+	font-weight: 800;
+}
+
 .seo-copy__body a {
 	color: var(--claydk);
 	font-weight: 700;

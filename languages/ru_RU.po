@@ -443,8 +443,8 @@ msgstr "Волшебные салфетки"
 msgid "Mikrofiber krpice sa vezenim avokadom — upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira."
 msgstr "Салфетки из микрофибры с вышитым авокадо — впитывают воду, собирают пыль и вытирают стекло без разводов. %s за штуку, вне наборов полотенец."
 
-msgid "Sve o magičnim krpama"
-msgstr "Всё о волшебных салфетках"
+msgid "Sve o magičnim krpama za stakla"
+msgstr "Всё о волшебных салфетках для стекла"
 
 msgid "Set od 2 magične krpice Avokado"
 msgstr "Набор из 2 волшебных салфеток «Авокадо»"
@@ -470,8 +470,32 @@ msgstr "Добавить набор в корзину"
 msgid "Magične krpe"
 msgstr "Волшебные салфетки"
 
-msgid "Magična krpa za savršeno čist dom"
-msgstr "Волшебная салфетка для идеально чистого дома"
+msgid "Magične krpe za stakla i kuhinju"
+msgstr "Волшебные салфетки для стекла и кухни"
+
+msgid "Magične krpe za stakla"
+msgstr "Волшебные салфетки для стекла"
+
+msgid "Kako da staklo zasija bez tragova"
+msgstr "Как добиться блеска стекла без разводов"
+
+msgid "Navlaži jednu krpu i dobro je iscedi — dovoljno je malo vode, bez sredstva za staklo."
+msgstr "Смочи одну салфетку и хорошо отожми — достаточно немного воды, без средства для стекла."
+
+msgid "Prebriši staklo ravnim potezima, odozgo nadole, da pokupiš mrlje i prašinu."
+msgstr "Протри стекло ровными движениями сверху вниз, чтобы собрать пятна и пыль."
+
+msgid "Drugom, suvom krpom ispoliraj površinu dok ne zasija — bez tragova i dlačica."
+msgstr "Второй, сухой салфеткой отполируй поверхность до блеска — без разводов и ворса."
+
+msgid "Zato je za prozore, ogledala i tuš kabine najpraktičniji %s: jedna za vlažno brisanje, druga za poliranje. Posle upotrebe operi ih u mašini na 40°C, bez omekšivača, da zadrže upijanje."
+msgstr "Поэтому для окон, зеркал и душевых кабин удобнее всего %s: одна для влажной протирки, другая для полировки. После использования стирай их в машине при 40°C без кондиционера, чтобы они сохранили впитываемость."
+
+msgid "set od dve magične krpe"
+msgstr "набор из двух волшебных салфеток"
+
+msgid "Posle upotrebe operi krpe u mašini na 40°C, bez omekšivača, da zadrže upijanje."
+msgstr "После использования стирай салфетки в машине при 40°C без кондиционера, чтобы они сохранили впитываемость."
 
 msgid "Mikrofiber krpa sa vezenim avokadom koja upija vodu, hvata prašinu i briše staklo bez tragova. Kuhinjska krpa i krpa za staklo u jednoj, za %s."
 msgstr "Салфетка из микрофибры с вышитым авокадо, которая впитывает воду, собирает пыль и вытирает стекло без разводов. Кухонная салфетка и салфетка для стекла в одной — за %s."

@@ -443,8 +443,8 @@ msgstr "Magic cloths"
 msgid "Mikrofiber krpice sa vezenim avokadom — upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira."
 msgstr "Microfiber cloths with an embroidered avocado — they soak up water, trap dust and wipe glass without streaks. %s each, outside the towel packages."
 
-msgid "Sve o magičnim krpama"
-msgstr "All about the magic cloths"
+msgid "Sve o magičnim krpama za stakla"
+msgstr "All about the magic glass cloths"
 
 msgid "Set od 2 magične krpice Avokado"
 msgstr "Set of 2 Avocado magic cloths"
@@ -470,8 +470,32 @@ msgstr "Add the set to cart"
 msgid "Magične krpe"
 msgstr "Magic cloths"
 
-msgid "Magična krpa za savršeno čist dom"
-msgstr "A magic cloth for a spotless home"
+msgid "Magične krpe za stakla i kuhinju"
+msgstr "Magic cloths for glass and the kitchen"
+
+msgid "Magične krpe za stakla"
+msgstr "Magic glass cloths"
+
+msgid "Kako da staklo zasija bez tragova"
+msgstr "How to make glass shine without streaks"
+
+msgid "Navlaži jednu krpu i dobro je iscedi — dovoljno je malo vode, bez sredstva za staklo."
+msgstr "Dampen one cloth and wring it out well — a little water is enough, no glass cleaner."
+
+msgid "Prebriši staklo ravnim potezima, odozgo nadole, da pokupiš mrlje i prašinu."
+msgstr "Wipe the glass in straight strokes, top to bottom, to lift smudges and dust."
+
+msgid "Drugom, suvom krpom ispoliraj površinu dok ne zasija — bez tragova i dlačica."
+msgstr "Polish the surface with the second, dry cloth until it shines — no streaks, no lint."
+
+msgid "Zato je za prozore, ogledala i tuš kabine najpraktičniji %s: jedna za vlažno brisanje, druga za poliranje. Posle upotrebe operi ih u mašini na 40°C, bez omekšivača, da zadrže upijanje."
+msgstr "That is why the most practical choice for windows, mirrors and shower screens is %s: one for wiping damp, the other for polishing. After use, machine-wash them at 40°C without fabric softener so they stay absorbent."
+
+msgid "set od dve magične krpe"
+msgstr "the set of two magic cloths"
+
+msgid "Posle upotrebe operi krpe u mašini na 40°C, bez omekšivača, da zadrže upijanje."
+msgstr "After use, machine-wash the cloths at 40°C without fabric softener so they stay absorbent."
 
 msgid "Mikrofiber krpa sa vezenim avokadom koja upija vodu, hvata prašinu i briše staklo bez tragova. Kuhinjska krpa i krpa za staklo u jednoj, za %s."
 msgstr "A microfiber cloth with an embroidered avocado that soaks up water, traps dust and wipes glass without streaks. A kitchen cloth and a glass cloth in one, for %s."

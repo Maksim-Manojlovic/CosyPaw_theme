@@ -72,6 +72,18 @@ $sr_source = array(
 	'Rezultati za „%s”'                                                                       => array( 'Results for “%s”', 'Результаты по запросу «%s»' ),
 	'Mekani svet peškira. Ručno šiveni ljubimci koji čine svako kupatilo toplijim.'         => array( 'A soft world of towels. Hand-sewn pets that make every bathroom warmer.', 'Мягкий мир полотенец. Сшитые вручную зверушки, что делают любую ванную теплее.' ),
 	'Brzi linkovi'                                                                            => array( 'Quick links', 'Быстрые ссылки' ),
+	// Footer "Kategorije": the landing pages.
+	'Kategorije'                                                                              => array( 'Categories', 'Категории' ),
+	'Dečiji peškiri'                                                                          => array( 'Children’s towels', 'Детские полотенца' ),
+	'Peškiri sa medom'                                                                        => array( 'Teddy towels', 'Полотенца с мишкой' ),
+	'Pokloni za bebu'                                                                         => array( 'Gifts for babies', 'Подарки для малыша' ),
+	// Motif collection page: a group's link to its subcategory page.
+	'Sve na jednom mestu: %s'                                                                 => array( 'All in one place: %s', 'Всё в одном месте: %s' ),
+	// Product page: a bundle's parts, a part's bundles (inc/ProductLinks.php).
+	'Šta je u paketu'                                                                         => array( 'What’s in the bundle', 'Что в наборе' ),
+	'Svaki deo paketa možeš da pogledaš i kupiš i posebno.'                                   => array( 'You can look at and buy every part of the bundle on its own, too.', 'Каждую часть набора можно посмотреть и купить отдельно.' ),
+	'Ima ga i u poklon paketu'                                                                => array( 'Also in a gift bundle', 'Есть и в подарочном наборе' ),
+	'Gotovi paketi u kojima je i ovaj proizvod — jeftinije nego kad ih kupuješ posebno.'      => array( 'Ready-made bundles with this product in them — cheaper than buying each part on its own.', 'Готовые наборы, в которых есть и этот товар, — дешевле, чем покупать всё по отдельности.' ),
 	'Paketi'                                                                                  => array( 'Packages', 'Наборы' ),
 	'Svi peškiri'                                                                           => array( 'All designs', 'Все мотивы' ),
 	'Poručivanje'                                                                             => array( 'Ordering', 'Заказ' ),
@@ -99,12 +111,12 @@ $sr_source = array(
 	'Ručno rađeni peškiri za decu — i za šape'                                                => array( 'Handmade towels for children — and for paws', 'Полотенца ручной работы для детей — и для лапок' ),
 	'Tražiš dečije peškire koji su mekani, upijajući i dovoljno slatki da dete samo poželi da obriše ruke? CosyPaw peškiri od mikrofibera šiju se ručno, jedan po jedan. Plišana mikrofibra je nežna prema dečijoj koži, upija u trenu, brzo se suši i ostaje meka i posle mnogo pranja.' => array( 'Looking for children’s towels that are soft, absorbent and cute enough that a child wants to dry their hands? CosyPaw microfiber towels are sewn by hand, one at a time. Plush microfiber is gentle on a child’s skin, absorbs in an instant, dries fast and stays soft wash after wash.', 'Ищешь детские полотенца — мягкие, впитывающие и настолько милые, что ребёнок сам захочет вытереть руки? Полотенца CosyPaw из микрофибры шьются вручную, по одному. Плюшевая микрофибра нежна к детской коже, мгновенно впитывает, быстро сохнет и остаётся мягкой после многих стирок.' ),
 	'Svaki peškir ima alku za kačenje, pa visi na dečijoj visini — pored lavaboa, na kuki ili na vratima. Kad na kuki čeka drugar, pranje ruku postaje igra, a dete samo bira svoj peškir i samo ga koristi. Izaberi između %1$s: životinjice poput zeke, sove, pande i kapibare, zalogajčići i cvetići.' => array( 'Every towel has a hanging loop, so it hangs at a child’s height — by the sink, on a hook or on a door. When a friend is waiting on the hook, washing hands becomes a game, and the child picks and uses their own towel. Choose from %1$s: little animals like the bunny, owl, panda and capybara, treats and flowers.', 'У каждого полотенца есть петелька, поэтому оно висит на высоте ребёнка — у раковины, на крючке или на двери. Когда на крючке ждёт друг, мытьё рук становится игрой, а ребёнок сам выбирает своё полотенце и сам им пользуется. Выбирай из %1$s: зверята — зайчик, сова, панда и капибара, вкусняшки и цветочки.' ),
-	'%d jedinstvenih oblika'                                                                  => array( '%d unique shapes', '%d уникальных форм' ),
+	'%d oblika dečijih peškira'                                                               => array( '%d children’s towel shapes', '%d форм детских полотенец' ),
 	'CosyPaw peškiri su i %1$s — za rođenje bebe, krštenje, prvi rođendan ili bebi šauer. Svaki paket stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, a ručno rađene peškire šaljemo širom Srbije.' => array( 'CosyPaw towels are also %1$s — for a new baby, a christening, a first birthday or a baby shower. Every package arrives in a CosyPaw box, with a welcome note and a hint of lavender, and we ship our handmade towels all across Serbia.', 'Полотенца CosyPaw — это ещё и %1$s: на рождение малыша, крестины, первый день рождения или бэби шауэр. Каждая посылка приходит в коробке CosyPaw, с приветственной запиской и ароматом лаванды, а наши полотенца ручной работы мы отправляем по всей Сербии.' ),
-	'praktičan i lep poklon'                                                                  => array( 'a practical, lovely gift', 'практичный и красивый подарок' ),
+	'praktičan poklon za bebu i decu'                                                         => array( 'a practical gift for babies and children', 'практичный подарок для малышей и детей' ),
 	'A kako ime CosyPaw kaže, nisu samo za decu: mnogi ih drže pored vrata kao peškir za pse, za brisanje šapa posle šetnje. Mikrofibra brzo upije vlagu i blato, a peškir se pere u mašini na 40°C.' => array( 'And as the name CosyPaw says, they are not just for children: many people keep one by the door as a dog towel, for wiping paws after a walk. Microfiber soaks up damp and mud quickly, and the towel goes in the washing machine at 40°C.', 'А как подсказывает название CosyPaw, они не только для детей: многие держат их у двери как полотенце для собаки — вытирать лапы после прогулки. Микрофибра быстро впитывает влагу и грязь, а полотенце стирается в машине при 40°C.' ),
 
-	// Motif collection page (page-deciji-peskiri-sa-motivima-zivotinja.php).
+	// Motif collection page (templates/page-deciji-peskiri-sa-motivima-zivotinja.php).
 	'Putanja'                                                                                 => array( 'Breadcrumb', 'Навигационная цепочка' ),
 	'Početna'                                                                                 => array( 'Home', 'Главная' ),
 	'Kolekcija'                                                                               => array( 'Collection', 'Коллекция' ),
@@ -128,7 +140,7 @@ $sr_source = array(
 	'Tražiš poklon za bebu ili dete? Pogledaj naše %s — spakovane u CosyPaw kutiju, spremne za predaju.' => array( 'Looking for a gift for a baby or a child? See our %s — packed in a CosyPaw box, ready to hand over.', 'Ищешь подарок для малыша или ребёнка? Посмотри наши %s — в коробке CosyPaw, готовые к вручению.' ),
 	'poklon setove peškira'                                                                   => array( 'towel gift sets', 'подарочные наборы полотенец' ),
 
-	// Gift-set page (page-poklon-setovi-za-bebu-i-decu.php).
+	// Gift-set page (templates/page-poklon-setovi-za-bebu-i-decu.php).
 	'Poklon setovi peškira za decu i bebe'                                                    => array( 'Towel gift sets for children and babies', 'Подарочные наборы полотенец для детей и малышей' ),
 	'Pokloni'                                                                                 => array( 'Gifts', 'Подарки' ),
 	'Ručno rađeni dečiji peškiri od mikrofibre, složeni u set po tvom izboru i spakovani u CosyPaw kutiju — poklon za bebu i decu koji se otvara uz osmeh i koristi svaki dan.' => array( 'Handmade children’s microfiber towels, put together into a set of your choosing and packed in a CosyPaw box — a gift for babies and children that is opened with a smile and used every day.', 'Детские полотенца ручной работы из микрофибры, собранные в набор на твой выбор и упакованные в коробку CosyPaw, — подарок для малышей и детей, который открывают с улыбкой и используют каждый день.' ),
@@ -179,7 +191,7 @@ $sr_source = array(
 	'Pojedinačno:'                                                                            => array( 'Separately:', 'По отдельности:' ),
 	'Dodaj set u korpu'                                                                       => array( 'Add the set to cart', 'Добавить набор в корзину' ),
 
-	// Magične krpe page (page-magicne-krpe.php).
+	// Magične krpe page (templates/page-magicne-krpe.php).
 	'Magične krpe'                                                                            => array( 'Magic cloths', 'Волшебные салфетки' ),
 	'Magična krpa za savršeno čist dom'                                                       => array( 'A magic cloth for a spotless home', 'Волшебная салфетка для идеально чистого дома' ),
 	'Mikrofiber krpa sa vezenim avokadom koja upija vodu, hvata prašinu i briše staklo bez tragova. Kuhinjska krpa i krpa za staklo u jednoj, za %s.' => array( 'A microfiber cloth with an embroidered avocado that soaks up water, traps dust and wipes glass without streaks. A kitchen cloth and a glass cloth in one, for %s.', 'Салфетка из микрофибры с вышитым авокадо, которая впитывает воду, собирает пыль и вытирает стекло без разводов. Кухонная салфетка и салфетка для стекла в одной — за %s.' ),
@@ -303,7 +315,7 @@ $sr_source = array(
 	'Sve o Cuddle Puff jastucima'                                                             => array( 'All about the Cuddle Puff pillows', 'Всё о подушках Cuddle Puff' ),
 	'Jastuci'                                                                                 => array( 'Pillows', 'Подушки' ),
 
-	// The long towels' page (page-dugi-peskiri.php).
+	// The long towels' page (templates/page-dugi-peskiri.php).
 	'Peškiri sa vezenim medom'                                                           => array( 'Towels with an embroidered teddy', 'Полотенца с вышитым мишкой' ),
 	'Mekani, upijajući peškiri za lice, ruke i kosu, sa vezenim medom i šapicom na borduri. Nežne boje za svako kupatilo, za %s po komadu.' => array( 'Soft, absorbent towels for face, hands and hair, with an embroidered teddy and paw on the border. Soft colours for any bathroom, at %s each.', 'Мягкие впитывающие полотенца для лица, рук и волос, с вышитым мишкой и лапкой на бордюре. Нежные цвета для любой ванной — %s за штуку.' ),
 	'Peškiri za kupatilo'                                                                     => array( 'Bathroom towels', 'Полотенца для ванной' ),
@@ -316,7 +328,7 @@ $sr_source = array(
 	'Peškiri stižu kao i ostali CosyPaw proizvodi — uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije.' => array( 'The towels arrive like every CosyPaw product — cash on delivery, delivered across Serbia in 2–4 days.', 'Полотенца приходят, как и все товары CosyPaw, — с оплатой при получении и доставкой по всей Сербии за 2–4 дня.' ),
 	'Poruči peškir'                                                                      => array( 'Order a towel', 'Заказать полотенце' ),
 
-	// Cuddle Puff jastuci page (page-cuddle-puff-jastuci.php).
+	// Cuddle Puff jastuci page (templates/page-cuddle-puff-jastuci.php).
 	'Mekani Cuddle Puff jastuci sa okicama'                                                   => array( 'Soft Cuddle Puff pillows with little eyes', 'Мягкие подушки Cuddle Puff с глазками' ),
 	'Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa šarenim laticama i vezenim licem — i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, fotelju, sofu, krevet ili dečiju sobu, od %s.' => array( 'Plump plush pillows in five shapes: round and square with embroidered eyes, a little beak and a leaf, a flower with colourful petals, the smiling Smajli and the premium Šarenko with rainbow petals and an embroidered face — and the new 100 cm long pillow Dugonja, in four characters. For a chair, an armchair, the sofa, the bed or a child’s room, from %s.', 'Пухлые плюшевые подушки пяти форм: круглая и квадратная с вышитыми глазками, клювиком и листиком, цветочек с цветными лепестками, улыбчивый «Смайлик» и премиальный «Разноцветик» с разноцветными лепестками и вышитой мордочкой — и новая длинная подушка «Длинныш» 100 см, в четырёх образах. Для стула, кресла, дивана, кровати или детской — от %s.' ),
 	'Jastuci za dom'                                                                          => array( 'Pillows for the home', 'Подушки для дома' ),
@@ -416,7 +428,7 @@ $sr_source = array(
 	'Jastuk Cvetić'                                                                           => array( 'Flower pillow', 'Подушка «Цветок»' ),
 	'Avokado, limeta i žalfija'                                                               => array( 'Avocado, lime and sage', 'Авокадо, лайм и шалфей' ),
 
-	// Poklon paketi page (page-poklon-paketi.php).
+	// Poklon paketi page (templates/page-poklon-paketi.php).
 	'Poklon paketi'                                                                           => array( 'Gift bundles', 'Подарочные наборы' ),
 	'Gotove kombinacije peškira, Cuddle Puff jastuka i magičnih krpica, složene za jednu priliku — i jeftinije nego kad ih kupuješ posebno.' => array( 'Ready-made combinations of towels, Cuddle Puff pillows and magic cloths, put together for one occasion — and cheaper than buying them separately.', 'Готовые сочетания полотенец, подушек Cuddle Puff и волшебных салфеток, собранные для одного повода, — и дешевле, чем покупать по отдельности.' ),
 	'Prilike'                                                                                 => array( 'Occasions', 'Поводы' ),
@@ -547,7 +559,7 @@ $sr_source = array(
 	'Novi Sad'                                                                                => array( 'Novi Sad', 'Нови-Сад' ),
 	'Beograd'                                                                                 => array( 'Belgrade', 'Белград' ),
 	'Niš'                                                                                     => array( 'Niš', 'Ниш' ),
-	// The section's own ask — see front-page.php.
+	// The section's own ask — see templates/front-page.php.
 	'Sad si ti na redu'                                                                       => array( 'Your turn now', 'Теперь твоя очередь' ),
 	'Stigao ti je peškir? Napiši par reči — to je ono što sledećem kupcu pomogne da izabere.' => array( 'Has your towel arrived? Write a few words — that is what helps the next customer choose.', 'Полотенце уже у вас? Напишите пару слов — именно это помогает следующему покупателю выбрать.' ),
 	'Ostavi utisak'                                                                           => array( 'Leave a review', 'Оставить отзыв' ),
@@ -627,7 +639,7 @@ $sr_source = array(
 	'Rasprodato: %s. Izaberi drugi peškir za paket.'                                          => array( 'Sold out: %s. Pick another towel for the package.', 'Распродано: %s. Выбери другое полотенце для набора.' ),
 	'Rasprodato: %1$s (u stavci „%2$s“). Ukloni tu stavku iz korpe i složi je ponovo.'        => array( 'Sold out: %1$s (in “%2$s”). Remove that item from the cart and put it together again.', 'Распродано: %1$s (в позиции «%2$s»). Удали эту позицию из корзины и собери её заново.' ),
 
-	// The per-piece price on a motif card (front-page.php).
+	// The per-piece price on a motif card (templates/front-page.php).
 	'%1$d kom · %2$s / kom'                                                                   => array( '%1$d pcs · %2$s / pc', '%1$d шт · %2$s / шт' ),
 	'Napravi paket od %1$d peškira po %2$s, počni sa oblikom %3$s'                          => array( 'Build a package of %1$d towels at %2$s each, starting with %3$s', 'Собрать набор из %1$d полотенец по %2$s, начиная с формы %3$s' ),
 

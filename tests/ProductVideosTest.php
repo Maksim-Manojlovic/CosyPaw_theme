@@ -128,7 +128,7 @@ final class ProductVideosTest extends TestCase {
 	 */
 	public function test_the_landing_clips_ship_their_files(): void {
 		$dir      = dirname( __DIR__ ) . '/' . ProductVideos::DIR;
-		$template = (string) file_get_contents( dirname( __DIR__ ) . '/front-page.php' );
+		$template = (string) file_get_contents( dirname( __DIR__ ) . '/templates/front-page.php' );
 		$start    = strpos( $template, '<div class="lifestyle">' );
 
 		$this->assertIsInt( $start );

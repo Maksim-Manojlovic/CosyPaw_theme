@@ -735,6 +735,99 @@ final class GiftBundles extends ProductLine {
 	}
 
 	/**
+	 * The product one part of a packing list is sold as, or null while it is
+	 * not on sale.
+	 *
+	 * @param string $line Component line.
+	 * @param string $key  Part key.
+	 * @return \WC_Product|null
+	 */
+	public static function part_product( string $line, string $key ): ?\WC_Product {
+		if ( self::TOWEL === $line ) {
+			return self::towel_product( $key );
+		}
+
+		$row = match ( $line ) {
+			self::LONG   => LongTowels::row( $key ),
+			self::PILLOW => Pillows::row( $key ),
+			self::CLOTHS => Cloths::row( $key ),
+			default      => null,
+		};
+
+		$product = null !== $row && function_exists( 'wc_get_product' ) ? wc_get_product( (int) $row['id'] ) : null;
+
+		return $product instanceof \WC_Product ? $product : null;
+	}
+
+	/**
+	 * What a product is as a part of a packing list: [ line, key ], or null
+	 * for a product no bundle can hold.
+	 *
+	 * @param int $product_id Product id.
+	 * @return array{0:string,1:string}|null
+	 */
+	public static function part_for_product( int $product_id ): ?array {
+		if ( $product_id < 1 ) {
+			return null;
+		}
+
+		$motif = array_search( $product_id, array_map( 'intval', (array) get_option( WooCommerce::PRODUCT_MAP_OPTION, array() ) ), true );
+		if ( false !== $motif ) {
+			return array( self::TOWEL, (string) $motif );
+		}
+
+		$lines = array(
+			self::PILLOW => Pillows::class,
+			self::LONG   => LongTowels::class,
+			self::CLOTHS => Cloths::class,
+		);
+		foreach ( $lines as $line => $class ) {
+			$key = $class::key_of( $product_id );
+			if ( '' !== $key ) {
+				return array( $line, $key );
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Bundles on offer whose suggested packing list holds a part: offers()
+	 * rows, sold-out ones left out.
+	 *
+	 * @param string $line Component line.
+	 * @param string $key  Part key.
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function holding( string $line, string $key ): array {
+		$keys = array();
+		foreach ( self::ITEMS as $bundle => $item ) {
+			foreach ( $item['contains'] as $part ) {
+				if ( $line === $part[0] && $key === $part[1] ) {
+					$keys[] = (string) $bundle;
+					break;
+				}
+			}
+		}
+
+		if ( ! $keys ) {
+			return array();
+		}
+
+		return array_values( array_filter( self::offers( $keys ), static fn( array $row ): bool => empty( $row['sold_out'] ) ) );
+	}
+
+	/**
+	 * The suggested packing list of a bundle, as [ line, key ] pairs.
+	 *
+	 * @param string $key ITEMS key.
+	 * @return array<int,array{0:string,1:string}>
+	 */
+	public static function contents( string $key ): array {
+		return array_values( (array) ( self::ITEMS[ $key ]['contains'] ?? array() ) );
+	}
+
+	/**
 	 * What a slot is, in words: "Peškir", "Jastuk Kockasti". The long towel
 	 * is "Peškir Meda", after its product, so it does not read as a second
 	 * shaped-towel slot.

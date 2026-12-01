@@ -12,13 +12,21 @@
  * The preference is remembered for the session, since a user who stops the
  * motion once should not have to stop it again on the next page.
  *
+ * On phones the track is hidden and the bar shows one line at a time
+ * ([data-marquee-rotator]); this rotates them every ROTATE_MS while the bar is
+ * not paused and the rotator is on screen. The same pause control stops it.
+ *
  * Markup contract (header.php):
  *   <div class="announce" data-marquee>
  *     <div class="announce__track" aria-hidden="true">…</div>
+ *     <div data-marquee-rotator><span class="announce__line is-active">…</span>…</div>
  *     <button data-marquee-toggle aria-pressed="false">
  */
 export class Marquee {
 	static STORAGE_KEY = 'cosypaw_marquee_paused';
+
+	/** How long each line stays on the phones' bar. */
+	static ROTATE_MS = 4000;
 
 	/**
 	 * @param {HTMLElement} root The [data-marquee] element.
@@ -42,7 +50,31 @@ export class Marquee {
 		this.toggle.addEventListener('click', this._onToggle);
 
 		this.toggle.hidden = false;
+
+		this.lines = Array.from(root.querySelectorAll('[data-marquee-rotator] .announce__line'));
+		this.index = Math.max(0, this.lines.findIndex((l) => l.classList.contains('is-active')));
+		this.timer = 0;
+		this._tick = this._tick.bind(this);
+
 		this._apply(this._stored());
+	}
+
+	/* ---------- phones: one line at a time ---------- */
+
+	_tick() {
+		// Hidden rotator (desktop, or the bar is display:none): nothing to show.
+		if (!this.lines.length || this.lines[0].offsetParent === null || document.hidden) return;
+		this.lines[this.index].classList.remove('is-active');
+		this.index = (this.index + 1) % this.lines.length;
+		this.lines[this.index].classList.add('is-active');
+	}
+
+	_rotate(on) {
+		window.clearInterval(this.timer);
+		this.timer = 0;
+		if (on && this.lines.length > 1) {
+			this.timer = window.setInterval(this._tick, Marquee.ROTATE_MS);
+		}
 	}
 
 	/* ---------- persistence ---------- */
@@ -76,6 +108,7 @@ export class Marquee {
 			'aria-label',
 			paused ? this.l10n.marqueePlay : this.l10n.marqueePause
 		);
+		this._rotate(!paused);
 	}
 
 	pause() {
@@ -99,6 +132,7 @@ export class Marquee {
 
 	destroy() {
 		this.toggle.removeEventListener('click', this._onToggle);
+		this._rotate(false);
 	}
 }
 

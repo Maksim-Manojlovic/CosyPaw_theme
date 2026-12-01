@@ -125,6 +125,13 @@ final class Bootstrap {
 	private NavMenu $nav_menu;
 
 	/**
+	 * The page templates from templates/ rather than the theme root.
+	 *
+	 * @var Templates
+	 */
+	private Templates $templates;
+
+	/**
 	 * Magične krpice (WooCommerce only).
 	 *
 	 * @var Cloths|null
@@ -210,6 +217,20 @@ final class Bootstrap {
 	private ?ProductVideos $product_videos = null;
 
 	/**
+	 * One hub per line: the landing page, not the category (WooCommerce only).
+	 *
+	 * @var CategoryHubs|null
+	 */
+	private ?CategoryHubs $category_hubs = null;
+
+	/**
+	 * Bundle ⇄ part links and the related-products ring (WooCommerce only).
+	 *
+	 * @var ProductLinks|null
+	 */
+	private ?ProductLinks $product_links = null;
+
+	/**
 	 * "Crni petak": gifts in the cart that grow with the order (WooCommerce
 	 * only).
 	 *
@@ -242,6 +263,9 @@ final class Bootstrap {
 
 		// After Pages: the menu it seeds points at those pages.
 		$this->nav_menu = new NavMenu();
+
+		// front-page.php, page-{slug}.php and the rest live in templates/.
+		$this->templates = new Templates();
 
 		// Conditional WooCommerce module.
 		if ( class_exists( 'WooCommerce' ) ) {
@@ -297,6 +321,13 @@ final class Bootstrap {
 
 			// A towel's promo clip, as the last slide of its own gallery.
 			$this->product_videos = new ProductVideos();
+
+			// Breadcrumbs and category links lead to the landing pages.
+			$this->category_hubs = new CategoryHubs();
+
+			// A bundle links its parts, a part its bundles; related products
+			// walk the category ring instead of a shuffle.
+			$this->product_links = new ProductLinks();
 
 			// Crni petak. Measured on the package pricing's number, so a gift
 			// step and the free-delivery bar always read the same cart alike.

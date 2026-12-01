@@ -43,10 +43,12 @@ final class Swatches {
 		}
 
 		$items = '';
+		$name  = '';
 		foreach ( $variants as $variant ) {
 			$is_current = (string) ( $variant['key'] ?? '' ) === $current;
 			$colour     = (string) ( $variant['color'] ?? '' );
 			$head       = (string) ( $variant['head'] ?? '' );
+			$name       = $is_current ? $colour : $name;
 
 			$items .= sprintf(
 				'<a class="colour-swatch%5$s" href="%1$s" title="%2$s" aria-label="%2$s"%3$s>%4$s</a>',
@@ -58,7 +60,7 @@ final class Swatches {
 			);
 		}
 
-		return self::wrap( $items, '' );
+		return self::wrap( $items, '', '', $name );
 	}
 
 	/**
@@ -72,8 +74,10 @@ final class Swatches {
 	 */
 	public static function radios( array $options, string $selected, string $select, string $legend = '' ): string {
 		$items = '';
+		$name  = '';
 		foreach ( $options as $option ) {
 			$image  = (string) ( $option['image'] ?? '' );
+			$name   = $selected === $option['value'] ? (string) $option['label'] : $name;
 			$items .= sprintf(
 				'<label class="colour-swatch%6$s" title="%1$s"><input type="radio" class="colour-swatch__input" name="%2$s" value="%3$s"%4$s>%5$s<span class="screen-reader-text">%1$s</span></label>',
 				esc_attr( $option['label'] ),
@@ -85,7 +89,7 @@ final class Swatches {
 			);
 		}
 
-		return self::wrap( $items, ' data-colour-swatches="' . esc_attr( $select ) . '"', $legend );
+		return self::wrap( $items, ' data-colour-swatches="' . esc_attr( $select ) . '"', $legend, $name );
 	}
 
 	/**
@@ -110,19 +114,24 @@ final class Swatches {
 	}
 
 	/**
-	 * Legend and list.
+	 * Legend and list. The legend names the colour on show ("Izaberi boju:
+	 * Bež"): a picture or a dot alone does not say which shade it is. The name
+	 * sits in [data-swatch-current], which the swatch scripts keep up to date
+	 * when another one is picked; it is empty while nothing is.
 	 *
-	 * @param string $items  Swatches.
-	 * @param string $attrs  Extra attributes for the wrapper, with a leading space.
-	 * @param string $legend Translated legend; "Izaberi boju" when empty.
+	 * @param string $items   Swatches.
+	 * @param string $attrs   Extra attributes for the wrapper, with a leading space.
+	 * @param string $legend  Translated legend; "Izaberi boju" when empty.
+	 * @param string $current Translated name of the colour on show, or ''.
 	 * @return string
 	 */
-	private static function wrap( string $items, string $attrs, string $legend = '' ): string {
+	private static function wrap( string $items, string $attrs, string $legend = '', string $current = '' ): string {
 		return sprintf(
-			'<div class="colour-swatches"%1$s><span class="colour-swatches__legend">%2$s</span><span class="colour-swatches__list">%3$s</span></div>',
+			'<div class="colour-swatches"%1$s><span class="colour-swatches__legend">%2$s<span class="swatch-current" data-swatch-current>%4$s</span></span><span class="colour-swatches__list">%3$s</span></div>',
 			$attrs,
 			esc_html( '' !== $legend ? $legend : __( 'Izaberi boju', 'cosypaw' ) ),
-			$items
+			$items,
+			esc_html( $current )
 		);
 	}
 }

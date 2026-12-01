@@ -55,8 +55,14 @@ export class ColourSwatches {
 	 * Check the dot that matches the dropdown.
 	 */
 	sync() {
+		let picked = null;
 		this.root.querySelectorAll('input[type="radio"]').forEach((input) => {
 			input.checked = input.value === this.select.value;
+			if (input.checked) picked = input;
 		});
+
+		// "Izaberi boju: Bež" — the name is the label's title.
+		const current = this.root.querySelector('[data-swatch-current]');
+		if (current) current.textContent = picked ? picked.closest('label')?.title || '' : '';
 	}
 }

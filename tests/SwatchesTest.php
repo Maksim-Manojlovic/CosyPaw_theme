@@ -65,6 +65,7 @@ final class SwatchesTest extends TestCase {
 		$this->assertStringContainsString( 'href="https://x.test/sivi/" title="Siva" aria-label="Siva" aria-current="true"', $html );
 		$this->assertSame( 1, substr_count( $html, 'aria-current' ) );
 		$this->assertStringContainsString( '--swatch: #b08a62', $html );
+		$this->assertStringContainsString( 'data-swatch-current>Siva</span>', $html, 'the legend names the colour on show' );
 	}
 
 	/**
@@ -114,5 +115,9 @@ final class SwatchesTest extends TestCase {
 		$this->assertSame( 1, substr_count( $html, ' checked' ) );
 		$this->assertStringContainsString( 'value="Tamno plava" checked', $html );
 		$this->assertStringContainsString( 'name="boja-swatch"', $html );
+		$this->assertStringContainsString( 'data-swatch-current>Tamno plava</span>', $html );
+
+		$none = Swatches::radios( array( array( 'value' => 'Plava', 'label' => 'Plava', 'swatch' => '#5f86c9' ) ), '', 'boja' );
+		$this->assertStringContainsString( 'data-swatch-current></span>', $none, 'nothing picked, no name' );
 	}
 }

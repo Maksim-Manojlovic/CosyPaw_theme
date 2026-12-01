@@ -436,6 +436,18 @@ abstract class ProductLine {
 	}
 
 	/**
+	 * The swatch group (design) a product of this line belongs to, or ''.
+	 *
+	 * @param int $product_id Product id.
+	 * @return string
+	 */
+	public static function group_of( int $product_id ): string {
+		$key = static::key_of( $product_id );
+
+		return '' === $key ? '' : (string) ( static::ITEMS[ $key ]['group'] ?? '' );
+	}
+
+	/**
 	 * ITEMS key a product id is mapped to, or ''.
 	 *
 	 * @param int $product_id Product id.

@@ -943,13 +943,13 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 				<?php
 				echo wp_kses(
 					sprintf(
-						/* translators: 1: link "N jedinstvenih oblika", to the motif gallery. */
+						/* translators: 1: link "N oblika dečijih peškira", to the motif collection page. */
 						__( 'Svaki peškir ima alku za kačenje, pa visi na dečijoj visini — pored lavaboa, na kuki ili na vratima. Kad na kuki čeka drugar, pranje ruku postaje igra, a dete samo bira svoj peškir i samo ga koristi. Izaberi između %1$s: životinjice poput zeke, sove, pande i kapibare, zalogajčići i cvetići.', 'cosypaw' ),
 						$cosypaw_link(
 							$cosypaw_motifs_href,
 							sprintf(
 								/* translators: %d: how many motifs are on sale. */
-								__( '%d jedinstvenih oblika', 'cosypaw' ),
+								__( '%d oblika dečijih peškira', 'cosypaw' ),
 								count( $products )
 							)
 						)
@@ -963,9 +963,9 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 				<?php
 				echo wp_kses(
 					sprintf(
-						/* translators: 1: link "praktičan i lep poklon", to the gift-set page. */
+						/* translators: 1: link "praktičan poklon za bebu i decu", to the gift-set page. */
 						__( 'CosyPaw peškiri su i %1$s — za rođenje bebe, krštenje, prvi rođendan ili bebi šauer. Svaki paket stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, a ručno rađene peškire šaljemo širom Srbije.', 'cosypaw' ),
-						$cosypaw_link( $cosypaw_gifts_href, __( 'praktičan i lep poklon', 'cosypaw' ) )
+						$cosypaw_link( $cosypaw_gifts_href, __( 'praktičan poklon za bebu i decu', 'cosypaw' ) )
 					),
 					$cosypaw_kses
 				);

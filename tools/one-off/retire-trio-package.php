@@ -15,13 +15,13 @@
  *
  * The package the shop keeps selling is renamed by the sibling script, which
  * owns the Serbian names:
- *   php tools/rename-products-sr.php --wp=PATH --apply
+ *   php tools/one-off/rename-products-sr.php --wp=PATH --apply
  *
  * Usage (dry run — prints what would change, writes nothing):
- *   php tools/retire-trio-package.php --wp=C:/path/to/wordpress
+ *   php tools/one-off/retire-trio-package.php --wp=C:/path/to/wordpress
  *
  * Apply:
- *   php tools/retire-trio-package.php --wp=C:/path/to/wordpress --apply
+ *   php tools/one-off/retire-trio-package.php --wp=C:/path/to/wordpress --apply
  *
  * Options:
  *   --wp=PATH   WordPress root holding wp-load.php. Defaults to $WP_ROOT, then
@@ -129,7 +129,7 @@ if ( isset( $map['duo'] ) ) {
 		);
 
 		if ( '2+1 paket' !== $pack->get_name() ) {
-			echo "      name is not \"2+1 paket\" — run tools/rename-products-sr.php --apply\n";
+			echo "      name is not \"2+1 paket\" — run tools/one-off/rename-products-sr.php --apply\n";
 		}
 
 		if ( (int) $pack->get_price() >= 2 * 790 ) {

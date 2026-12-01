@@ -176,7 +176,7 @@ $cosypaw_first   = $cosypaw_colours ? (array) $cosypaw_colours[0] : array();
 	</div>
 	<?php if ( $cosypaw_colours && ! $cosypaw_sold_out ) : ?>
 		<fieldset class="motif-swatches">
-			<legend class="motif-swatches__legend"><?php esc_html_e( 'Izaberi boju', 'cosypaw' ); ?></legend>
+			<legend class="motif-swatches__legend"><?php esc_html_e( 'Izaberi boju', 'cosypaw' ); ?><span class="swatch-current" data-swatch-current><?php echo esc_html( (string) ( $cosypaw_first['label'] ?? '' ) ); ?></span></legend>
 			<?php foreach ( $cosypaw_colours as $cosypaw_i => $cosypaw_c ) : ?>
 				<label class="swatch<?php echo ! empty( $cosypaw_c['head'] ) ? ' swatch--head' : ''; ?>" title="<?php echo esc_attr( $cosypaw_c['label'] ); ?>">
 					<input

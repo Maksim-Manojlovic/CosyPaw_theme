@@ -21,6 +21,17 @@ namespace {
 		}
 	}
 
+	if ( ! class_exists( 'WP_Term' ) ) {
+		/**
+		 * Minimal WP_Term (same shape as SeoFallbacksTest's).
+		 */
+		class WP_Term {
+			public int $term_id = 0;
+			public string $slug = '';
+			public string $name = '';
+		}
+	}
+
 	if ( ! class_exists( 'WC_Product_Simple' ) ) {
 		/**
 		 * Just enough of WC_Product_Simple for ProductLine::ensure().
@@ -64,6 +75,7 @@ namespace Theme\Tests {
 	use Theme\GiftBundles;
 	use Theme\LongTowels;
 	use Theme\Pillows;
+	use Theme\ProductLinks;
 	use Theme\WooCommerce;
 
 	if ( ! defined( 'ABSPATH' ) ) {
@@ -84,6 +96,7 @@ namespace Theme\Tests {
 	require_once dirname( __DIR__ ) . '/inc/LongTowels.php';
 	require_once dirname( __DIR__ ) . '/inc/GiftBundles.php';
 	require_once dirname( __DIR__ ) . '/inc/GiftBundlePicker.php';
+	require_once dirname( __DIR__ ) . '/inc/ProductLinks.php';
 
 	final class GiftBundlesTest extends TestCase {
 
@@ -673,6 +686,71 @@ namespace Theme\Tests {
 			);
 			$this->assertSame( 'Peškiri', $picker->order_meta_key( 'Peškiri', $other ) );
 			$this->assertSame( 'Sova', $picker->order_meta_value( 'Sova', $other ) );
+		}
+			/**
+		 * A bundle's page links each part of its suggested packing list.
+		 *
+		 * @return void
+		 */
+		public function test_a_bundle_page_links_what_it_holds(): void {
+			$this->seed_shop();
+			Functions\when( 'wp_get_attachment_image' )->justReturn( '' );
+
+			$bundle = $this->options[ GiftBundles::MAP_OPTION ]['dobrodoslica-za-bebu'];
+			$html   = ( new ProductLinks() )->html( $bundle );
+
+			$this->assertStringContainsString( 'Šta je u paketu', $html );
+			$this->assertSame( 4, substr_count( $html, 'class="product-links__item"' ), 'three towels and a pillow' );
+			$this->assertStringContainsString( 'https://cosypaw.test/p/' . $this->options[ Pillows::MAP_OPTION ]['kruzic-roze'], $html );
+			$this->assertStringContainsString( 'https://cosypaw.test/p/' . $this->options[ WooCommerce::PRODUCT_MAP_OPTION ]['zeka'], $html );
+		}
+
+		/**
+		 * A part's page links the bundles on offer that hold it, at most
+		 * three; a product no bundle holds gets nothing.
+		 *
+		 * @return void
+		 */
+		public function test_a_part_links_the_bundles_holding_it(): void {
+			$this->seed_shop();
+			Functions\when( 'wp_get_attachment_image' )->justReturn( '' );
+
+			$pillow = $this->options[ Pillows::MAP_OPTION ]['kruzic-roze'];
+			$this->assertSame( array( 'pillow', 'kruzic-roze' ), GiftBundles::part_for_product( $pillow ) );
+
+			$html = ( new ProductLinks() )->html( $pillow );
+			$this->assertStringContainsString( 'Ima ga i u poklon paketu', $html );
+			$this->assertStringContainsString( 'https://cosypaw.test/p/' . $this->options[ GiftBundles::MAP_OPTION ]['dobrodoslica-za-bebu'], $html );
+			$this->assertLessThanOrEqual( 3, substr_count( $html, 'class="product-links__item"' ) );
+			$this->assertStringContainsString( 'product-links__price', $html );
+
+			$this->assertSame( '', ( new ProductLinks() )->html( 99999 ) );
+		}
+
+		/**
+		 * Related products walk the ring of the deepest category: the ones
+		 * after this product, then the ones before it.
+		 *
+		 * @return void
+		 */
+		public function test_related_products_walk_the_ring(): void {
+			$parent          = new \WP_Term();
+			$parent->term_id = 1;
+			$parent->slug    = 'peskiri';
+			$child           = new \WP_Term();
+			$child->term_id  = 2;
+			$child->slug     = 'zivotinjice';
+
+			Functions\when( 'get_the_terms' )->justReturn( array( $parent, $child ) );
+			Functions\when( 'get_ancestors' )->alias( static fn( int $id ): array => 2 === $id ? array( 1 ) : array() );
+			Functions\when( 'wc_get_products' )->alias(
+				static fn( array $args ): array => array( 'zivotinjice' ) === $args['category'] ? array( 3, 5, 9, 12 ) : array()
+			);
+
+			$links = new ProductLinks();
+			$this->assertSame( array( 9, 12, 3 ), $links->ring( 5 ) );
+			$this->assertSame( array( 3, 5, 9 ), $links->ring( 12 ) );
+			$this->assertSame( array( 7, 8 ), $links->related( array( 7, 8 ), 0 ), 'no ring: WooCommerce keeps its pick' );
 		}
 	}
 }

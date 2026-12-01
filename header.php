@@ -81,6 +81,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 
+	<?php
+	// Phones (≤880px): one line at a time instead of the scrolling track,
+	// which is unreadable at that width. All lines sit in one grid cell, so
+	// the bar keeps the height of the longest one; Marquee.js rotates them.
+	// Without script the first line stays.
+	?>
+	<div class="announce__rotator" aria-hidden="true" data-marquee-rotator>
+		<?php foreach ( $announcements as $cosypaw_i => $line ) : ?>
+			<span class="announce__line<?php echo 0 === $cosypaw_i ? ' is-active' : ''; ?>"><?php echo esc_html( str_replace( ' RSD', "\u{00A0}RSD", $line ) ); ?></span>
+		<?php endforeach; ?>
+	</div>
+
 	<ul class="screen-reader-text">
 		<?php foreach ( $announcements as $line ) : ?>
 			<li><?php echo esc_html( $line ); ?></li>

@@ -13,10 +13,10 @@
  * (cosypaw_product_map / cosypaw_package_map), never by guessing titles.
  *
  * Usage (dry run — prints what would change, writes nothing):
- *   php tools/rename-products-sr.php --wp=C:/xamppp/htdocs/cosypaw
+ *   php tools/one-off/rename-products-sr.php --wp=C:/xamppp/htdocs/cosypaw
  *
  * Apply:
- *   php tools/rename-products-sr.php --wp=C:/xamppp/htdocs/cosypaw --apply
+ *   php tools/one-off/rename-products-sr.php --wp=C:/xamppp/htdocs/cosypaw --apply
  *
  * Options:
  *   --wp=PATH   WordPress root holding wp-load.php. Defaults to $WP_ROOT, then

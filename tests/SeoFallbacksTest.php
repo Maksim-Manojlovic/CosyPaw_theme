@@ -10,9 +10,11 @@ declare(strict_types=1);
 namespace {
 	if ( ! class_exists( 'WP_Term' ) ) {
 		/**
-		 * Minimal WP_Term: the slug and name are all SeoFallbacks reads.
+		 * Minimal WP_Term: the slug and name are all SeoFallbacks reads, the
+		 * id CategoryHubs (same stand-in, whichever test loads first).
 		 */
 		class WP_Term {
+			public int $term_id = 0;
 			public string $slug = '';
 			public string $name = '';
 		}
@@ -48,6 +50,7 @@ namespace Theme\Tests {
 					'is_page'           => false,
 					'is_singular'       => false,
 					'wc_get_page_id'    => 7,
+					'get_terms'         => array(),
 					'get_post_meta'     => '',
 					'get_option'        => array(),
 					'wp_strip_all_tags' => static fn( string $text ): string => strip_tags( $text ),
@@ -216,7 +219,84 @@ namespace Theme\Tests {
 				static fn( string $path ): object => (object) array( 'ID' => 'hello-world' === $path ? 1 : 2 )
 			);
 
-			$this->assertSame( array( 5, 1, 2, 11, 12 ), ( new SeoFallbacks() )->exclude_from_sitemap( array( 5 ) ) );
+			// 7: the WooCommerce pages (shop, cart, checkout, account) — one id in the stub.
+			$this->assertSame( array( 5, 1, 2, 7, 11, 12 ), ( new SeoFallbacks() )->exclude_from_sitemap( array( 5 ) ) );
+		}
+
+		/**
+		 * A category with fewer than THIN_CATEGORY products is noindexed and
+		 * leaves the sitemap; one with enough stays.
+		 *
+		 * @return void
+		 */
+		public function test_a_thin_category_is_noindexed_and_leaves_the_sitemap(): void {
+			$thin = new class() extends \WP_Term {
+				public int $count = 1;
+			};
+			$thin->slug    = 'cvetici-i-listici';
+			$thin->term_id = 31;
+
+			$full = new class() extends \WP_Term {
+				public int $count = 8;
+			};
+			$full->slug    = 'zivotinjice';
+			$full->term_id = 32;
+
+			$fallbacks = new SeoFallbacks();
+
+			$this->on_category( $thin );
+			$this->assertSame( 'noindex, follow', $fallbacks->robots( 'index, follow' ) );
+
+			$this->on_category( $full );
+			$this->assertSame( 'index, follow', $fallbacks->robots( 'index, follow' ) );
+
+			Functions\when( 'get_term_by' )->justReturn( false );
+			Functions\when( 'get_terms' )->justReturn( array( $thin, $full ) );
+			$this->assertSame( array( 31 ), $fallbacks->exclude_terms_from_sitemap( array() ) );
+		}
+
+		/**
+		 * The shop is a catch-all the landing pages do better: noindexed.
+		 *
+		 * @return void
+		 */
+		public function test_the_shop_is_noindexed(): void {
+			Functions\when( 'is_shop' )->justReturn( true );
+
+			$this->assertSame( 'noindex, follow', ( new SeoFallbacks() )->robots( 'index, follow' ) );
+		}
+
+		/**
+		 * The package tiers' category leaves the category sitemap.
+		 *
+		 * @return void
+		 */
+		public function test_the_package_category_leaves_the_sitemap(): void {
+			Functions\when( 'get_term_by' )->justReturn( (object) array( 'term_id' => 42 ) );
+			$this->assertSame( array( 3, 42 ), ( new SeoFallbacks() )->exclude_terms_from_sitemap( array( 3 ) ) );
+
+			Functions\when( 'get_term_by' )->justReturn( false );
+			$this->assertSame( array( 3 ), ( new SeoFallbacks() )->exclude_terms_from_sitemap( array( 3 ) ) );
+		}
+
+		/**
+		 * Yoast's second, empty "User-agent: *" group is dropped; its comments
+		 * and the Sitemap line stay, and a single group is left alone.
+		 *
+		 * @return void
+		 */
+		public function test_robots_txt_keeps_one_group(): void {
+			$wp    = "User-agent: *\nDisallow: /*?add-to-cart=\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n";
+			$yoast = "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://cosypaw.rs/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK";
+
+			$out = ( new SeoFallbacks() )->robots_txt( $wp . $yoast );
+
+			$this->assertSame( 1, substr_count( $out, 'User-agent: *' ) );
+			$this->assertStringContainsString( 'Disallow: /*?add-to-cart=', $out );
+			$this->assertStringContainsString( 'Sitemap: https://cosypaw.rs/sitemap_index.xml', $out );
+			$this->assertDoesNotMatchRegularExpression( '/^Disallow:\s*$/m', $out );
+
+			$this->assertSame( $wp, ( new SeoFallbacks() )->robots_txt( $wp ) );
 		}
 	}
 }

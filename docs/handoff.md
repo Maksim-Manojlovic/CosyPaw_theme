@@ -1,10 +1,31 @@
-# Handoff — CosyPaw theme: cart & checkout upsell (2026-10-14), promo clips, gift bundle picker, Cuddle Puff "Cvetić" pillows
+# Handoff — CosyPaw theme: premium "Šarenko" pillow + swatch legend (2026-11-24), cart & checkout upsell (2026-10-14), promo clips, gift bundle picker, Cuddle Puff "Cvetić" pillows
 
-State as of 2026-10-15, `main` at `6d724ca` (pushed, deployed to cosypaw.rs, deploy run `38644091753` = `success`). The working tree is clean except for this file, which is untracked on purpose. The feature branch `feat/upsell-everywhere` still exists locally (merged).
+## Session of 2026-12-01 — read this first
+
+**Pushed and deployed (`29b8206`):** round "head" pictures in place of the colour dots for every pillow colour (`assets/pillows/glave/`) and penguin colour (`assets/penguins/glave/`), on the swatch cards, product pages, penguin card and the bundle picker's pillow row; the marquee and nav stick together (`.site-top` in `header.php`).
+
+**Committed on `feat/links-and-structure`, merged into `main` locally, NOT pushed** (the owner wants one push for all of it). One commit each:
+1. Phones get the announcement bar again: slim, one line at a time (`.announce__rotator`, rotation in `Marquee.js`), sticky with the nav.
+2. "Izaberi boju: Bež" — the legend names the colour on show (`[data-swatch-current]`, `Swatches::wrap()`, `ColourSwatches.js`, `MotifColours.js`).
+3. SEO hygiene (`SeoFallbacks`): shop/cart/checkout/account and the `paketi` category out of the sitemap, `/shop/` noindexed, robots.txt keeps one `User-agent: *` group, `rel="nofollow"` on the `?lang=` links, a "Kategorije" column in the footer, better anchors in the front page copy.
+4. `Theme\CategoryHubs`: the landing pages are the hubs. Breadcrumbs (WooCommerce and Yoast) point at them; the Peškiri, Dugi peškiri, Cuddle Puff jastuci and Magične krpe categories link to and 301 to their landing page; Poklon paketi is only noindexed (its landing page lists 10 of 17 bundles: six hold a motif no longer sold — e.g. `maca`, `lala` — and the penguin family is its own line). All five hub categories leave the sitemap.
+5. `Theme\ProductLinks`: "Šta je u paketu" on a bundle, "Ima ga i u poklon paketu" on a part, and the related products walk a ring of the deepest category instead of a shuffle.
+6. The motif landing page links each towel subcategory; a category with < 3 products is noindexed and out of the sitemap (Cvetići i listići).
+7. "Kategorije:" on a product page uses the hub name ("Dečiji peškiri").
+8. Root cleanup: `_ds/` and `uploads/` removed (uploads copied to `…\CosyPaw\Novi proizvodi\theme-uploads-arhiva\` first), `comments.php`/`sidebar.php` and `assets/lifestyle2*`/`lifestyle3*` deleted, this file and the design prototype moved to `docs/`, one-off scripts to `tools/one-off/`, PHPUnit cache to `.cache/`.
+9. `Theme\Templates`: every page template is in `templates/` (hierarchy filters); the root keeps `index.php`, `header.php`, `footer.php`, `searchform.php` and config.
+
+Tests: `OK (315 tests, 1884 assertions)`. Checked in headless Chrome against the live pages with the local CSS: the phone bar (26px at 390px, two lines at 360px), the product-links cards. **NEEDS VERIFICATION after the push:** that WordPress picks the templates from `templates/` (front page, a landing page, a product page); a 301 from `/product-category/cuddle-puff-jastuci/`; a product page's breadcrumb and "Kategorije:"; `robots.txt` and `sitemap_index.xml`; the footer's fourth column; the phone bar rotating on a real phone. Meda towels keep colour dots on purpose: head crops of their pale photographs were indistinguishable at 44px.
+
+## Earlier
+
+State as of 2026-11-24, `main` at `b374a06` (pushed; deploys of `bab1dc1` and `24f70ca` = `success`, the deploy of `b374a06` was being awaited when this was written). The swatch legend fix and the Smajli pillows are merged. This file is tracked but was left uncommitted by this session. The feature branches `feat/premium-sarenko-pillow` and `fix/swatch-legend-row` exist locally (merged). Everything below the *Šarenko* section dates from 2026-10-15; 38 commits from other sessions landed in between (Black Friday, mini-cart, free shipping from 2.500 RSD, sold-out, penguin variable product, sizes, SEO snippets — see `git log --first-parent 6d724ca..HEAD`); this file does not cover them.
 
 # Goal
 
-Four pieces of work are live. The first was built and shipped in the latest session (2026-10-14); the other three are unchanged and still have open checks.
+Five pieces of work are live; the newest is the first one below.
+
+00. **Premium "Šarenko" pillow (2026-11-24).** The owner sent two photographs of a new premium pillow — a flower of five colourful petals around a brown animal face with a heart on its tummy — and asked, in Serbian: a "cool" name, price 1.890 RSD, title/alt/meta description for both photographs, a product description "and everything else as for the previous pillow models". The name was then changed to **Šarenko** (with the Latin "Š"). Implemented, merged, pushed and deployed. A follow-up asked for the colour dots on the swatch cards to sit **under** "Izaberi boju", not beside it; that CSS fix is merged and pushed (`322b341`, merge `24f70ca`). The owner then sent five photographs of the *next* product (see *Next product* in *Specific Next Steps*). The first was built and shipped in the latest session (2026-10-14); the other three are unchanged and still have open checks.
 
 0. **Cart and checkout upsell (2026-10-14).** The owner sent a screenshot of "Zbir korpe" (Besplatna dostava: Još 1.210 RSD / Ukupno 790 RSD) and asked, in Serbian:
    - an upsell block in the cart **and** on the checkout also when free delivery is already earned;
@@ -23,6 +44,20 @@ Four pieces of work are live. The first was built and shipped in the latest sess
 **Not covered by any handoff:** five other feature commits landed on `main` between the 2026-10-12 handoff and this session, from other sessions (see *Changes Made → Other sessions*). This file only names them; their details were not reviewed.
 
 # Current State
+
+## Šarenko premium pillow — implemented, deployed (2026-11-24); product not yet created in the shop
+
+- **What it is.** `Pillows::ITEMS['sarenko']`: name "Cuddle Puff Premium jastuk Šarenko", slug `cuddle-puff-premium-jastuk-sarenko`, group `Pillows::RAINBOW` (= `'sarenko'`), colour "Šarena", price `Pillows::PREMIUM_PRICE` = **1890** through the item's `price` key (the line's `PRICE` stays 1599). It brings its own `description` (`RAINBOW_DESCRIPTION`), no size and no fibre, like the other lines; the copy says only what the photographs show.
+- **Photographs** in `assets/pillows/`: `cuddle-puff-premium-jastuk-sarenko.webp` (main; sofa, pink knit blanket, teddy) and `cuddle-puff-premium-jastuk-sarenko-na-sofi.webp` (gallery; grey sofa, pink cushion). Each has its own alt text; both attachments get the product name as title, as on every line.
+- **Yoast:** title "Cuddle Puff Premium Jastuk Šarenko | Šareni Jastuk u Obliku Cveta", description about 160 characters, both checked against the 65/160 limits by `ProductLinesTest::test_every_item_is_complete`.
+- **Not in the shop yet.** `Pillows::VERSION` is 3. The product is created the first time a user with `publish_products` opens wp-admin after the deploy. **NEEDS VERIFICATION:** that this happened and that the product page, the card and the two gallery pictures look right.
+- **Four cards.** The pillow page and the front page section now have four groups, so `template-parts/swatch-cards.php` adds `swatch-cards--four`; `landing.css` gives it four columns from 981px up, the default two-by-two grid below, one column at 420px and below. **NEEDS VERIFICATION in a real browser at a real width** — only a static preview was checked.
+- **Copy reworded** (database-free, template strings): the pillow page lead and the "Biraš između…" paragraph say four shapes and "od 1.599 RSD"; the front page lead says "od %s po komadu". English and Russian rebuilt (Russian name «Разноцветик»).
+- **Left alone:** `Pages::REGISTRY['jastuci']['seo_description']` (a database value) still says "u obliku kružića ili kockasti"; `GiftBundles::slot_label()` has no Šarenko branch (unreachable: bundle choices stay inside one group and one price); no size is stated for Šarenko.
+- **Tests:** `OK (286 tests, 1513 assertions)` locally. `ProductLinesTest` now expects 13 products, the premium price on the Šarenko, and has `test_the_premium_sarenko_is_its_own_shape_at_its_own_price`; the flower-description test skips the premium item.
+
+### Swatch legend (2026-11-24, merged `24f70ca`)
+`.swatch-card__legend` in `assets/css/landing.css` (about l.2173) was `float: left`, which kept "Izaberi boju" on the dots' row; with five dots they wrapped and left one dangling. It is now `float: none; width: 100%` with a small bottom padding, so the legend has its own row and the dots sit under it (the same approach as `.motif-swatches__legend`). Previewed with a static page (Chrome headless, 1280px and a ~500px window): legend above, five dots in one row on desktop, wrapping naturally on a narrow card. **Not tested on a real phone.** It applies to every swatch card (pillows and anything else using the template part).
 
 ## Cart and checkout upsell — implemented, deployed, live (2026-10-14)
 
@@ -217,7 +252,16 @@ The owner was shown these in the summaries before each deploy and answered "go".
 
 # Changes Made
 
-## This session (2026-10-14)
+## Session of 2026-11-24
+
+**`25b3811 feat(shop): a premium Cuddle Puff pillow, the Šarenko flower`** on `feat/premium-sarenko-pillow`, merged by `bab1dc1` (`--no-ff`) and pushed to `main` after the owner's "commit, push and merge". Deploy concluded `success`.
+- **New files:** the two photographs in `assets/pillows/`.
+- **Modified:** `inc/Pillows.php` (VERSION 3, `PREMIUM_PRICE`, `RAINBOW`, `RAINBOW_DESCRIPTION`, the item, spec rows through `match`), `template-parts/swatch-cards.php`, `assets/css/landing.css`, `page-cuddle-puff-jastuci.php`, `front-page.php`, `tools/build-translations.php`, `languages/{en_US,ru_RU}.{po,mo}`, `tests/ProductLinesTest.php`.
+- **Database:** nothing until wp-admin is opened (see above).
+- **Then:** `322b341 fix(swatches)`, the legend rule in `landing.css`, merged by `24f70ca` after the owner's "go".
+- The item was first named "Dugica" and renamed to "Šarenko" before the commit; no trace of the old name remains in code.
+
+## Session of 2026-10-14
 
 One commit on its own branch, merged with `--no-ff` and pushed to `origin/main` after the owner's "go".
 
@@ -313,6 +357,11 @@ Tooling problems, each with the fix that worked:
 12. **Python on this machine prints through cp1252** and crashes on "ć", "ž" and similar. Run it with `PYTHONIOENCODING=utf-8`.
 
 # Specific Next Steps
+
+## Šarenko and the next product (2026-11-24)
+S1. *Done:* the legend fix is on `main`. Look at it live on a phone.
+S2. **Open wp-admin once** so `Pillows::VERSION` 3 creates the Šarenko, then look at `/cuddle-puff-jastuci/`, the front page section `#cuddle-puff-jastuci` and `/product/cuddle-puff-premium-jastuk-sarenko/` on desktop and a phone: four cards, the legend above the dots, the gallery's second picture.
+S3. **Smajli pillows (2026-11-24, commit `feat(shop): the Smajli…`, merged by `b374a06` after the owner's "go").** Five colours of a smiling plush flower: `smajli-zuti`, `-beli` (white petals, yellow centre), `-roze`, `-braon`, `-lila`; group `Pillows::SMILEY`, price 1599 (the line's `PRICE`), `Pillows::VERSION` 4, own description (`SMILEY_DESCRIPTION`, no size/fibre), spec rows "Smajli, cvet sa nasmejanim licem." / "Vezene okice, osmeh i rumeni obrazi, punašne latice.". Photographs: the owner's 1254x1254 squares **cropped to 3:4 around the centre and scaled to 1088x1448**, so the outermost petals of the yellow and white pillows are slightly clipped at the sides (inevitable: a 3:4 portrait cut from a square is narrower than the flower). No group photograph, so no gallery. Five groups: `swatch-cards--five` (flex, three on top and two centred below on desktop, two per row below 880px with the odd card centred, one per row at 420px). Page copy now says five shapes (page lead, the "Biraš između…" paragraph, front page lead); EN/RU rebuilt, new colour msgids "Bela" and "Lila". Tests `OK (287 tests, 1637 assertions)`; layout previewed statically at 1280px and 700px. **NEEDS VERIFICATION after deploy:** open wp-admin once (creates the five products), then look at the cards and one product page; real phone. **Open:** the swatch hexes are eyeballed (`#f2b705`, `#f3eee4`, `#e08aa0`, `#b98a56`, `#b79fd3`); the white dot is pale against the card and relies on the dot's inset ring.
 
 ## Cart upsell (from this session)
 U1. **Look at the checkout on a phone and a desktop:** add one towel at https://cosypaw.rs/cart/?add-to-cart=59&cosypaw-stay=cart, open https://cosypaw.rs/checkout/ and check the strip above the form (heading, the "Još … — umesto 500–700 RSD poštarine kuriru" line, the slider, its arrows). Then add towels until "Ostvarena" and check the earned line.

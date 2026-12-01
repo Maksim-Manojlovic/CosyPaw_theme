@@ -104,6 +104,18 @@ $cosypaw_home_link = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html_
 		if ( $cosypaw_only_unfiled ) {
 			$cosypaw_copy['title'] = '';
 		}
+
+		// A link to the subcategory's own page, which otherwise only the
+		// product pages' breadcrumbs reached. Not to one too thin to be
+		// indexed (\Theme\SeoFallbacks::THIN_CATEGORY).
+		$cosypaw_more = '';
+		if ( '' !== $cosypaw_slug && '' !== $cosypaw_copy['title'] ) {
+			$cosypaw_term = get_term_by( 'slug', $cosypaw_slug, 'product_cat' );
+			if ( $cosypaw_term instanceof \WP_Term && (int) $cosypaw_term->count >= \Theme\SeoFallbacks::THIN_CATEGORY ) {
+				$cosypaw_link = get_term_link( $cosypaw_term );
+				$cosypaw_more = is_string( $cosypaw_link ) ? $cosypaw_link : '';
+			}
+		}
 		?>
 		<section class="section collection__group"<?php echo '' !== $cosypaw_slug ? ' id="' . esc_attr( $cosypaw_slug ) . '"' : ''; ?>>
 			<?php if ( '' !== $cosypaw_copy['title'] ) : ?>
@@ -111,6 +123,16 @@ $cosypaw_home_link = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html_
 					<h2 class="section__title"><?php echo esc_html( $cosypaw_copy['title'] ); ?></h2>
 					<?php if ( '' !== $cosypaw_copy['lead'] ) : ?>
 						<p class="section__lead"><?php echo esc_html( $cosypaw_copy['lead'] ); ?></p>
+					<?php endif; ?>
+					<?php if ( '' !== $cosypaw_more ) : ?>
+						<p class="collection__more">
+							<a href="<?php echo esc_url( $cosypaw_more ); ?>">
+								<?php
+								/* translators: %s: the group's heading, e.g. "Peškiri životinjice". */
+								echo esc_html( sprintf( __( 'Sve na jednom mestu: %s', 'cosypaw' ), $cosypaw_copy['title'] ) );
+								?>
+							</a>
+						</p>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>

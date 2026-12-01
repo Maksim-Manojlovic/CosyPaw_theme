@@ -164,6 +164,9 @@ final class Language {
 			'path' => array( 'd' => array(), 'stroke' => array(), 'stroke-width' => array(), 'fill' => array() ),
 		);
 
+		// rel="nofollow": a ?lang= URL is the same page in another language under
+		// the Serbian canonical, on every page of the site — nothing for a crawler
+		// to follow, three times per page.
 		echo '<div class="lang-switch" role="group" aria-label="' . esc_attr__( 'Jezik', 'cosypaw' ) . '">';
 		foreach ( array_keys( self::NAMES ) as $code ) {
 			$url     = add_query_arg( 'lang', $code );
@@ -172,7 +175,7 @@ final class Language {
 			$name    = self::NAMES[ $code ];
 
 			printf(
-				'<a href="%1$s" class="%2$s" lang="%3$s" title="%4$s" aria-label="%4$s"%5$s>%6$s<span class="screen-reader-text">%4$s</span></a>',
+				'<a href="%1$s" class="%2$s" lang="%3$s" title="%4$s" aria-label="%4$s" rel="nofollow"%5$s>%6$s<span class="screen-reader-text">%4$s</span></a>',
 				esc_url( $url ),
 				esc_attr( $classes ),
 				esc_attr( $code ),

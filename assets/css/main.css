@@ -930,7 +930,16 @@ h1, h2, h3, h4 {
 		right: 8px;
 	}
 
-	.footer-grid { grid-template-columns: 1fr; gap: 30px; }
+	/* The brand on a row of its own, the three link columns side by side
+	   under it: one column made the footer over 1100px tall on a phone. */
+	.footer-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 28px 20px;
+	}
+
+	.footer-brand {
+		grid-column: 1 / -1;
+	}
 
 	/* The header is sticky, so every pixel it takes is a pixel of phone screen
 	   the shop never gets back. 56px is the floor at which the badge's own
@@ -1339,6 +1348,23 @@ h1, h2, h3, h4 {
 @media (max-width: 560px) {
 	body:has(.cart-fab:not([hidden])) .toast {
 		bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+/* Phones: the two link lists share a row, ordering (social buttons) gets
+   the full width under them. */
+@media (max-width: 560px) {
+	.footer-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.footer-grid > .footer-col:last-child {
+		grid-column: 1 / -1;
+	}
+
+	.footer-social {
+		flex-direction: row;
+		flex-wrap: wrap;
 	}
 }
 

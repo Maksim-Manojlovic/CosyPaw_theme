@@ -419,6 +419,18 @@ msgstr "Ribbed microfiber soaks up water and traps dust instead of smearing it, 
 msgid "Rebrasta mikrofibra upija vodu i hvata prašinu umesto da je razmazuje, pa je ista krpa jednako dobra kao kuhinjska krpa za radne površine i sudove i kao krpa za staklo, ogledala i tuš kabine. Briše bez tragova i dlačica, bez agresivnih sredstava. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa."
 msgstr "Ribbed microfiber soaks up water and traps dust instead of smearing it, so the same cloth is just as good as a kitchen cloth for worktops and dishes as it is as a glass cloth for windows, mirrors and shower screens. It wipes without streaks or lint, and without harsh cleaners. It is reusable and machine-washable at 40°C, without fabric softener so it keeps absorbing — and it replaces a pile of paper towels."
 
+msgid "Magična krpa za stakla i kuhinju, od mikrofibera u jarkoj limeta zelenoj boji, sa vezenim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu."
+msgstr "A magic cloth for glass and the kitchen, in bright lime green microfiber with an embroidered avocado. It wipes windows, mirrors and shower screens without streaks or lint, and in the kitchen it soaks up water and traps dust."
+
+msgid "Magična krpa za stakla i kuhinju, od mikrofibera u nežnoj žalfija zelenoj boji, sa vezenim nasmejanim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu."
+msgstr "A magic cloth for glass and the kitchen, in soft sage green microfiber with an embroidered smiling avocado. It wipes windows, mirrors and shower screens without streaks or lint, and in the kitchen it soaks up water and traps dust."
+
+msgid "Obe magične krpe za stakla u jednom setu — limeta i žalfija zelena. Jednom, vlažnom, pereš prozore, ogledala i tuš kabine, a drugom, suvom, ih poliraš do sjaja bez tragova. U kuhinji upijaju vodu i hvataju prašinu."
+msgstr "Both magic glass cloths in one set — lime and sage green. Wash windows, mirrors and shower screens with one, damp, and polish them to a streak-free shine with the other, dry. In the kitchen they soak up water and trap dust."
+
+msgid "Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu umesto da je razmazuje, pa je jednako dobra za prozore, ogledala i tuš kabine kao i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa."
+msgstr "A magic glass cloth of ribbed microfiber soaks up water and traps dust instead of smearing it, so it is just as good for windows, mirrors and shower screens as for kitchen worktops and dishes. It wipes without streaks or lint, and without harsh cleaners. It measures 29 cm x 21 cm. It is reusable and machine-washable at 40°C, without fabric softener so it keeps absorbing — and it replaces a pile of paper towels."
+
 msgid "Namena"
 msgstr "Use"
 

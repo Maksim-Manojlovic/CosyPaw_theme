@@ -64,6 +64,15 @@ abstract class ProductLine {
 	protected const HEAD_DIR = '';
 
 	/**
+	 * Copy the theme has since reworded: ITEMS key => field => what the
+	 * theme wrote before (a string, or a list of earlier versions). Fields:
+	 * short, description, seo_title, seo_description. See reword().
+	 *
+	 * @var array<string,array<string,string|string[]>>
+	 */
+	protected const REWORDED = array();
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -104,7 +113,64 @@ abstract class ProductLine {
 		}
 
 		$this->ensure();
+		$this->reword();
 		update_option( static::OPTION, static::VERSION );
+	}
+
+	/**
+	 * Bring existing products up to their reworded ITEMS copy.
+	 *
+	 * A product that exists is otherwise never touched; here a field is
+	 * replaced only while it still holds exactly what the theme wrote before
+	 * (REWORDED). Anything the shop has edited since is its own and stays.
+	 *
+	 * @return int Number of fields updated.
+	 */
+	public function reword(): int {
+		$map     = (array) get_option( static::MAP_OPTION, array() );
+		$updated = 0;
+
+		foreach ( static::REWORDED as $key => $fields ) {
+			$id   = (int) ( $map[ $key ] ?? 0 );
+			$item = static::ITEMS[ $key ] ?? null;
+			$post = $id > 0 && null !== $item ? get_post( $id ) : null;
+			if ( ! is_object( $post ) ) {
+				continue;
+			}
+
+			$new  = array(
+				'short'           => (string) $item['short'],
+				'description'     => (string) ( $item['description'] ?? static::DESCRIPTION ),
+				'seo_title'       => (string) $item['seo_title'],
+				'seo_description' => (string) $item['seo_description'],
+			);
+			$was  = static fn( string $field, string $value ): bool => in_array( $value, (array) $fields[ $field ], true );
+			$save = array();
+
+			if ( isset( $fields['short'] ) && $was( 'short', (string) ( $post->post_excerpt ?? '' ) ) ) {
+				$save['post_excerpt'] = $new['short'];
+			}
+			if ( isset( $fields['description'] ) && $was( 'description', (string) ( $post->post_content ?? '' ) ) ) {
+				$save['post_content'] = $new['description'];
+			}
+			if ( $save ) {
+				wp_update_post( array( 'ID' => $id ) + $save );
+				$updated += count( $save );
+			}
+
+			$yoast = array(
+				'seo_title'       => '_yoast_wpseo_title',
+				'seo_description' => '_yoast_wpseo_metadesc',
+			);
+			foreach ( $yoast as $field => $meta ) {
+				if ( isset( $fields[ $field ] ) && $was( $field, (string) get_post_meta( $id, $meta, true ) ) ) {
+					update_post_meta( $id, $meta, $new[ $field ] );
+					++$updated;
+				}
+			}
+		}
+
+		return $updated;
 	}
 
 	/**

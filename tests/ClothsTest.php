@@ -201,6 +201,43 @@ namespace Theme\Tests {
 		}
 
 		/**
+		 * The cloths' copy leads with "magična krpa za stakla": a field is
+		 * replaced only while it still holds what the theme wrote before.
+		 *
+		 * @return void
+		 */
+		public function test_reword_replaces_only_untouched_fields(): void {
+			$this->options[ Cloths::MAP_OPTION ] = array( 'avokado-limeta' => 31 );
+
+			$posts = array();
+			Functions\when( 'get_post' )->alias(
+				static fn( int $id ) => 31 === $id ? (object) array(
+					'ID'           => 31,
+					'post_excerpt' => 'Magična krpa od mikrofibera u jarkoj limeta zelenoj boji, sa vezenim avokadom. Upija vodu, hvata prašinu i briše staklo bez tragova — za kuhinju, kupatilo i ogledala.',
+					'post_content' => 'Naš opis',
+				) : null
+			);
+			Functions\when( 'wp_update_post' )->alias(
+				function ( array $post ) use ( &$posts ): int {
+					$posts[] = $post;
+					return (int) $post['ID'];
+				}
+			);
+			Functions\when( 'get_post_meta' )->alias( fn( int $id, string $key ) => $this->meta[ $id ][ $key ] ?? '' );
+			$this->meta[31] = array(
+				'_yoast_wpseo_title'    => 'Magična Krpica Avokado, Limeta | Krpa za Staklo i Kuhinju',
+				'_yoast_wpseo_metadesc' => 'Naš Yoast opis',
+			);
+
+			$this->assertSame( 2, ( new Cloths() )->reword() );
+
+			$this->assertSame( array( array( 'ID' => 31, 'post_excerpt' => Cloths::ITEMS['avokado-limeta']['short'] ) ), $posts );
+			$this->assertStringStartsWith( 'Magična Krpa za Stakla', $this->meta[31]['_yoast_wpseo_title'] );
+			$this->assertSame( 'Naš Yoast opis', $this->meta[31]['_yoast_wpseo_metadesc'] );
+			$this->assertStringContainsString( 'krpa za stakla', Cloths::ITEMS['avokado-limeta']['short'] );
+		}
+
+		/**
 		 * The storefront only lists cloths that exist, are published and can
 		 * be bought.
 		 *

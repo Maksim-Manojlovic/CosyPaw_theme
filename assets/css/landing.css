@@ -2026,6 +2026,18 @@ a.testimonial__meta:focus-visible {
 	color: var(--claydk);
 }
 
+/* A collection group's link to its subcategory page. */
+.collection__more {
+	margin: 8px 0 0;
+	font-weight: 700;
+	font-size: 15px;
+}
+
+.collection__more a {
+	color: var(--clay);
+	text-underline-offset: 3px;
+}
+
 @media (max-width: 880px) {
 	.bundles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

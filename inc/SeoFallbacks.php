@@ -52,6 +52,13 @@ final class SeoFallbacks {
 	private const PACKAGE_CATEGORY = 'paketi';
 
 	/**
+	 * A product category with fewer products than this is too thin to be
+	 * indexed: noindexed, left out of the sitemap, and not linked from the
+	 * landing page. "Cvetići i listići" holds one towel today.
+	 */
+	public const THIN_CATEGORY = 3;
+
+	/**
 	 * Slugs of the sample content WordPress installs.
 	 */
 	private const SAMPLE_POST = 'hello-world';
@@ -237,8 +244,8 @@ final class SeoFallbacks {
 	}
 
 	/**
-	 * The package tiers' category is noindexed (is_left_out()) but Yoast still
-	 * listed it in the category sitemap.
+	 * The package tiers' category and the thin ones are noindexed
+	 * (is_left_out()) but Yoast still listed them in the category sitemap.
 	 *
 	 * @param mixed $ids Term ids already excluded.
 	 * @return int[]
@@ -249,6 +256,19 @@ final class SeoFallbacks {
 
 		if ( is_object( $term ) && ! empty( $term->term_id ) ) {
 			$ids[] = (int) $term->term_id;
+		}
+
+		// Thin categories too.
+		$terms = function_exists( 'get_terms' ) ? get_terms(
+			array(
+				'taxonomy'   => self::TAXONOMY,
+				'hide_empty' => false,
+			)
+		) : array();
+		foreach ( is_array( $terms ) ? $terms : array() as $thin ) {
+			if ( is_object( $thin ) && isset( $thin->count ) && (int) $thin->count < self::THIN_CATEGORY ) {
+				$ids[] = (int) $thin->term_id;
+			}
 		}
 
 		return array_values( array_unique( $ids ) );
@@ -303,7 +323,13 @@ final class SeoFallbacks {
 			return true;
 		}
 
-		return is_tax( self::TAXONOMY, self::PACKAGE_CATEGORY );
+		if ( is_tax( self::TAXONOMY, self::PACKAGE_CATEGORY ) ) {
+			return true;
+		}
+
+		$term = $this->category();
+
+		return null !== $term && isset( $term->count ) && (int) $term->count < self::THIN_CATEGORY;
 	}
 
 	/**

@@ -164,6 +164,9 @@ msgstr "Полотенца с мишкой"
 msgid "Pokloni za bebu"
 msgstr "Подарки для малыша"
 
+msgid "Sve na jednom mestu: %s"
+msgstr "Всё в одном месте: %s"
+
 msgid "Šta je u paketu"
 msgstr "Что в наборе"
 

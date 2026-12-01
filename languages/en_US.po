@@ -164,6 +164,9 @@ msgstr "Teddy towels"
 msgid "Pokloni za bebu"
 msgstr "Gifts for babies"
 
+msgid "Sve na jednom mestu: %s"
+msgstr "All in one place: %s"
+
 msgid "Šta je u paketu"
 msgstr "What’s in the bundle"
 

@@ -77,6 +77,8 @@ $sr_source = array(
 	'Dečiji peškiri'                                                                          => array( 'Children’s towels', 'Детские полотенца' ),
 	'Peškiri sa medom'                                                                        => array( 'Teddy towels', 'Полотенца с мишкой' ),
 	'Pokloni za bebu'                                                                         => array( 'Gifts for babies', 'Подарки для малыша' ),
+	// Motif collection page: a group's link to its subcategory page.
+	'Sve na jednom mestu: %s'                                                                 => array( 'All in one place: %s', 'Всё в одном месте: %s' ),
 	// Product page: a bundle's parts, a part's bundles (inc/ProductLinks.php).
 	'Šta je u paketu'                                                                         => array( 'What’s in the bundle', 'Что в наборе' ),
 	'Svaki deo paketa možeš da pogledaš i kupiš i posebno.'                                   => array( 'You can look at and buy every part of the bundle on its own, too.', 'Каждую часть набора можно посмотреть и купить отдельно.' ),

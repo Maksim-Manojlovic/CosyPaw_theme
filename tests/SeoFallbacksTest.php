@@ -50,6 +50,7 @@ namespace Theme\Tests {
 					'is_page'           => false,
 					'is_singular'       => false,
 					'wc_get_page_id'    => 7,
+					'get_terms'         => array(),
 					'get_post_meta'     => '',
 					'get_option'        => array(),
 					'wp_strip_all_tags' => static fn( string $text ): string => strip_tags( $text ),
@@ -220,6 +221,38 @@ namespace Theme\Tests {
 
 			// 7: the WooCommerce pages (shop, cart, checkout, account) — one id in the stub.
 			$this->assertSame( array( 5, 1, 2, 7, 11, 12 ), ( new SeoFallbacks() )->exclude_from_sitemap( array( 5 ) ) );
+		}
+
+		/**
+		 * A category with fewer than THIN_CATEGORY products is noindexed and
+		 * leaves the sitemap; one with enough stays.
+		 *
+		 * @return void
+		 */
+		public function test_a_thin_category_is_noindexed_and_leaves_the_sitemap(): void {
+			$thin = new class() extends \WP_Term {
+				public int $count = 1;
+			};
+			$thin->slug    = 'cvetici-i-listici';
+			$thin->term_id = 31;
+
+			$full = new class() extends \WP_Term {
+				public int $count = 8;
+			};
+			$full->slug    = 'zivotinjice';
+			$full->term_id = 32;
+
+			$fallbacks = new SeoFallbacks();
+
+			$this->on_category( $thin );
+			$this->assertSame( 'noindex, follow', $fallbacks->robots( 'index, follow' ) );
+
+			$this->on_category( $full );
+			$this->assertSame( 'index, follow', $fallbacks->robots( 'index, follow' ) );
+
+			Functions\when( 'get_term_by' )->justReturn( false );
+			Functions\when( 'get_terms' )->justReturn( array( $thin, $full ) );
+			$this->assertSame( array( 31 ), $fallbacks->exclude_terms_from_sitemap( array() ) );
 		}
 
 		/**

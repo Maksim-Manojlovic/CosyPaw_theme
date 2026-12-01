@@ -443,6 +443,32 @@ h1, h2, h3, h4 {
 	flex: 0 0 auto;
 }
 
+/* The phones' one-line-at-a-time bar (shown by the ≤880px block below). */
+.announce__rotator {
+	display: none;
+	padding: 0 38px;
+	white-space: normal;
+	text-align: center;
+	line-height: 1.3;
+}
+
+.announce__line {
+	grid-area: 1 / 1;
+	align-self: center;
+	opacity: 0;
+	transition: opacity 0.45s ease;
+}
+
+.announce__line.is-active {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.announce__line {
+		transition: none;
+	}
+}
+
 .announce__group span {
 	padding: 0 28px;
 }
@@ -864,17 +890,31 @@ h1, h2, h3, h4 {
 
 /* ---------- Chrome responsive ---------- */
 @media (max-width: 880px) {
-	/* The marquee costs ~36px of the opening screen and runs a compositor
-	   animation for as long as the tab is open — on a phone that is battery
-	   and the odd dropped frame while scrolling, for three lines that appear
-	   again in the hero's trust row and in the packages section. Hiding the
-	   bar also stops the animation: an element with display:none does not
-	   animate, so nothing is left ticking behind the layout.
-	   Marquee.js still boots. It has to: the loop is declared in CSS, so the
-	   WCAG 2.2.2 pause control must exist wherever the bar is visible, which
-	   includes a desktop window someone drags narrow and back. */
+	/* Phones get the bar too — the Crni petak and free-delivery lines are the
+	   shop's best argument — but slimmer, and one line at a time: the
+	   scrolling track is unreadable at this width and keeps a compositor
+	   animation running. The track is display:none here, so it does not
+	   animate behind the layout. The pause control stops the rotation. */
 	.announce {
+		padding: 5px 0;
+		font-size: 12px;
+		letter-spacing: 0;
+	}
+
+	.announce__viewport,
+	.announce::after {
 		display: none;
+	}
+
+	.announce__rotator {
+		display: grid;
+	}
+
+	/* Fits the slimmer bar; the ::after keeps the 44px target. */
+	.announce__pause {
+		width: 22px;
+		height: 22px;
+		right: 8px;
 	}
 
 	.footer-grid { grid-template-columns: 1fr; gap: 30px; }

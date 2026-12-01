@@ -8,7 +8,7 @@
 
   Excludes everything dev/source: node_modules, vendor, tests, tools, Composer/
   npm/Vite config, source assets/css + assets/js, the hot file, plus the design
-  scratch (claude/, _ds/, uploads/, *.dc.html, support.js, *.cache).
+  scratch (docs/, *.cache).
 
   Run:  npm run build   (first, so dist/ is current)
         powershell -File tools/package-theme.ps1
@@ -38,9 +38,9 @@ New-Item -ItemType Directory -Force -Path $stage | Out-Null
 # Top-level template + config files that ship. '.htaccess' sets the cache
 # policy for the theme's own static assets, so it has to travel with them.
 $files = @(
-	'style.css','index.php','functions.php','theme.json','comments.php',
+	'style.css','index.php','functions.php','theme.json',
 	'header.php','footer.php','front-page.php','page.php','single.php',
-	'archive.php','home.php','search.php','404.php','searchform.php','sidebar.php',
+	'archive.php','home.php','search.php','404.php','searchform.php',
 	'.htaccess'
 )
 foreach ($f in $files) {

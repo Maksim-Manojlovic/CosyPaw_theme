@@ -6,7 +6,7 @@
  * translations all apply.
  *
  * Connects straight to the Local site's MySQL (bypasses the broken `localhost`
- * wp-cli path). Run with: php tools/switch-wc-classic.php
+ * wp-cli path). Run with: COSYPAW_LOCAL_DB_PASS=… php tools/one-off/switch-wc-classic.php
  */
 
 declare(strict_types=1);
@@ -15,7 +15,7 @@ $host   = '127.0.0.1';
 $port   = 10096;          // Local site MySQL port (cozypaw).
 $db     = 'local';
 $user   = 'root';
-$pass   = 'root';
+$pass   = (string) getenv( 'COSYPAW_LOCAL_DB_PASS' ); // Local site's MySQL password, from the environment.
 $prefix = 'wp_';
 
 $pages = array(

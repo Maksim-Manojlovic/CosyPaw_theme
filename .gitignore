@@ -9,7 +9,8 @@
 # Packaged theme zip (tools/package-theme.ps1)
 /build
 
-# PHPUnit cache
+# PHPUnit cache (phpunit.xml puts it in .cache/)
+/.cache
 .phpunit.result.cache
 
 # Knowledge graph, regenerated from the source by `graphify update .`

@@ -2,7 +2,7 @@
 /**
  * Catalog — plain data provider for the CosyPaw landing page.
  *
- * Mirrors the product/package data from the design source (CosyPaw.dc.html).
+ * Mirrors the product/package data from the design source (docs/design/CosyPaw.dc.html).
  * This is a pure data object (no side effects, no hooks) so templates may
  * instantiate it directly with `new \Theme\Catalog()`. When real WooCommerce
  * products exist, map IDs via the `cosypaw_catalog_*` filters.

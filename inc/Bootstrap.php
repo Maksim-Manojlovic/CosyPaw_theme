@@ -210,6 +210,13 @@ final class Bootstrap {
 	private ?ProductVideos $product_videos = null;
 
 	/**
+	 * One hub per line: the landing page, not the category (WooCommerce only).
+	 *
+	 * @var CategoryHubs|null
+	 */
+	private ?CategoryHubs $category_hubs = null;
+
+	/**
 	 * "Crni petak": gifts in the cart that grow with the order (WooCommerce
 	 * only).
 	 *
@@ -297,6 +304,9 @@ final class Bootstrap {
 
 			// A towel's promo clip, as the last slide of its own gallery.
 			$this->product_videos = new ProductVideos();
+
+			// Breadcrumbs and category links lead to the landing pages.
+			$this->category_hubs = new CategoryHubs();
 
 			// Crni petak. Measured on the package pricing's number, so a gift
 			// step and the free-delivery bar always read the same cart alike.

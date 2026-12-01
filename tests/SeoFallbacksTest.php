@@ -10,9 +10,11 @@ declare(strict_types=1);
 namespace {
 	if ( ! class_exists( 'WP_Term' ) ) {
 		/**
-		 * Minimal WP_Term: the slug and name are all SeoFallbacks reads.
+		 * Minimal WP_Term: the slug and name are all SeoFallbacks reads, the
+		 * id CategoryHubs (same stand-in, whichever test loads first).
 		 */
 		class WP_Term {
+			public int $term_id = 0;
 			public string $slug = '';
 			public string $name = '';
 		}

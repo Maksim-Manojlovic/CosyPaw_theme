@@ -195,6 +195,43 @@ namespace Theme\Tests {
 		}
 
 		/**
+		 * On a product page the shop crumb becomes the product's hub and the
+		 * product crumb carries the name the page prints.
+		 *
+		 * @return void
+		 */
+		public function test_a_product_trail_leads_through_its_hub(): void {
+			Functions\when( 'is_singular' )->justReturn( true );
+			Functions\when( 'get_queried_object_id' )->justReturn( 20 );
+			Functions\when( 'wc_get_page_permalink' )->justReturn( 'https://cosypaw.test/shop/' );
+			Functions\when( 'get_the_terms' )->justReturn( array( self::term( 'peskiri' ) ) );
+			Functions\when( 'get_the_title' )->justReturn( 'Pingvin' );
+
+			$links = $this->hubs()->yoast_crumbs(
+				array(
+					array( 'url' => 'https://cosypaw.test/', 'text' => 'Home' ),
+					array( 'url' => 'https://cosypaw.test/shop/', 'text' => 'Prodavnica' ),
+					array( 'url' => 'https://cosypaw.test/product/peskiric-pingvin/', 'text' => 'Penguin', 'id' => 20 ),
+				)
+			);
+
+			$this->assertCount( 3, $links );
+			$this->assertSame( array( 'url' => 'https://cosypaw.test/deciji-peskiri-sa-motivima-zivotinja/', 'text' => 'Dečiji peškiri' ), $links[1] );
+			$this->assertSame( 'Pingvin', $links[2]['text'] );
+
+			// A product in no hub: the shop crumb goes.
+			Functions\when( 'get_the_terms' )->justReturn( array( self::term( 'paketi' ) ) );
+			$links = $this->hubs()->yoast_crumbs(
+				array(
+					array( 'url' => 'https://cosypaw.test/', 'text' => 'Home' ),
+					array( 'url' => 'https://cosypaw.test/shop/', 'text' => 'Prodavnica' ),
+					array( 'url' => 'https://cosypaw.test/product/duo/', 'text' => 'Duo' ),
+				)
+			);
+			$this->assertCount( 2, $links );
+		}
+
+		/**
 		 * Every redirected category is a hub.
 		 *
 		 * @return void

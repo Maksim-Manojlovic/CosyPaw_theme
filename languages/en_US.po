@@ -164,6 +164,18 @@ msgstr "Teddy towels"
 msgid "Pokloni za bebu"
 msgstr "Gifts for babies"
 
+msgid "Šta je u paketu"
+msgstr "What’s in the bundle"
+
+msgid "Svaki deo paketa možeš da pogledaš i kupiš i posebno."
+msgstr "You can look at and buy every part of the bundle on its own, too."
+
+msgid "Ima ga i u poklon paketu"
+msgstr "Also in a gift bundle"
+
+msgid "Gotovi paketi u kojima je i ovaj proizvod — jeftinije nego kad ih kupuješ posebno."
+msgstr "Ready-made bundles with this product in them — cheaper than buying each part on its own."
+
 msgid "Paketi"
 msgstr "Packages"
 

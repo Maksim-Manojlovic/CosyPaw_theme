@@ -2088,3 +2088,73 @@
 		font-size: 12px;
 	}
 }
+
+/* ---------- Product page: a bundle's parts, a part's bundles ---------- */
+.product-links {
+	clear: both;
+	margin: 36px 0 8px;
+}
+
+.product-links__title {
+	margin: 0 0 4px;
+	font-family: var(--font-heading);
+	font-size: 22px;
+}
+
+.product-links__lead {
+	margin: 0 0 14px;
+	color: var(--muted);
+}
+
+.product-links__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.product-links__link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 12px 8px 8px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: #fff;
+	color: var(--ink);
+	text-decoration: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-links__link:hover {
+	border-color: var(--clay);
+	box-shadow: var(--shadow-sm);
+}
+
+.product-links__img {
+	flex: 0 0 56px;
+	width: 56px;
+	height: 56px;
+	border-radius: 12px;
+	object-fit: cover;
+}
+
+.product-links__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.product-links__name {
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.product-links__price {
+	color: var(--clay);
+	font-weight: 700;
+	font-size: 14px;
+}

@@ -217,6 +217,13 @@ final class Bootstrap {
 	private ?CategoryHubs $category_hubs = null;
 
 	/**
+	 * Bundle ⇄ part links and the related-products ring (WooCommerce only).
+	 *
+	 * @var ProductLinks|null
+	 */
+	private ?ProductLinks $product_links = null;
+
+	/**
 	 * "Crni petak": gifts in the cart that grow with the order (WooCommerce
 	 * only).
 	 *
@@ -307,6 +314,10 @@ final class Bootstrap {
 
 			// Breadcrumbs and category links lead to the landing pages.
 			$this->category_hubs = new CategoryHubs();
+
+			// A bundle links its parts, a part its bundles; related products
+			// walk the category ring instead of a shuffle.
+			$this->product_links = new ProductLinks();
 
 			// Crni petak. Measured on the package pricing's number, so a gift
 			// step and the free-delivery bar always read the same cart alike.

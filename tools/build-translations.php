@@ -77,6 +77,11 @@ $sr_source = array(
 	'Dečiji peškiri'                                                                          => array( 'Children’s towels', 'Детские полотенца' ),
 	'Peškiri sa medom'                                                                        => array( 'Teddy towels', 'Полотенца с мишкой' ),
 	'Pokloni za bebu'                                                                         => array( 'Gifts for babies', 'Подарки для малыша' ),
+	// Product page: a bundle's parts, a part's bundles (inc/ProductLinks.php).
+	'Šta je u paketu'                                                                         => array( 'What’s in the bundle', 'Что в наборе' ),
+	'Svaki deo paketa možeš da pogledaš i kupiš i posebno.'                                   => array( 'You can look at and buy every part of the bundle on its own, too.', 'Каждую часть набора можно посмотреть и купить отдельно.' ),
+	'Ima ga i u poklon paketu'                                                                => array( 'Also in a gift bundle', 'Есть и в подарочном наборе' ),
+	'Gotovi paketi u kojima je i ovaj proizvod — jeftinije nego kad ih kupuješ posebno.'      => array( 'Ready-made bundles with this product in them — cheaper than buying each part on its own.', 'Готовые наборы, в которых есть и этот товар, — дешевле, чем покупать всё по отдельности.' ),
 	'Paketi'                                                                                  => array( 'Packages', 'Наборы' ),
 	'Svi peškiri'                                                                           => array( 'All designs', 'Все мотивы' ),
 	'Poručivanje'                                                                             => array( 'Ordering', 'Заказ' ),

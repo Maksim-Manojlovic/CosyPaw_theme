@@ -46,7 +46,7 @@ final class GiftBundles extends ProductLine {
 	/**
 	 * Bump when a bundle is added to ITEMS.
 	 */
-	public const VERSION = 2;
+	public const VERSION = 3;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -86,6 +86,18 @@ final class GiftBundles extends ProductLine {
 		'dom'      => 'Za dom i dvoje',
 		'paznja'   => 'Mali pokloni',
 		'praznici' => 'Za praznike',
+	);
+
+	/**
+	 * Copy reworded since it was written (see ProductLine::reword()): the
+	 * cloths are Kruška and Avokado, no longer named by their colours.
+	 *
+	 * @var array<string,array<string,string|string[]>>
+	 */
+	protected const REWORDED = array(
+		'avokado-ljubav' => array(
+			'alt' => 'Dečiji peškir u obliku avokada i dve magične krpice od mikrofibera sa vezenim avokadom, limeta i žalfija',
+		),
 	);
 
 	/**
@@ -154,8 +166,8 @@ final class GiftBundles extends ProductLine {
 			'occasion'        => 'paznja',
 			'price'           => 990,
 			'image'           => 'poklon-paket-avokado-ljubav.webp',
-			'alt'             => 'Dečiji peškir u obliku avokada i dve magične krpice od mikrofibera sa vezenim avokadom, limeta i žalfija',
-			'includes'        => 'dečiji peškir Avokado i obe magične krpice Avokado (limeta i žalfija)',
+			'alt'             => 'Dečiji peškir u obliku avokada i dve magične krpe od mikrofibera, Kruška i Avokado',
+			'includes'        => 'dečiji peškir Avokado i obe magične krpe, Kruška i Avokado',
 			'short'           => 'Za ljubitelje avokada: peškir u obliku prepolovljenog avokada i obe magične krpice sa vezenim avokadom. Mali poklon koji se koristi svaki dan.',
 			'seo_title'       => 'Poklon Paket Avokado | Peškir i Magične Krpice',
 			'seo_description' => 'Peškir u obliku avokada i dve magične krpice sa vezenim avokadom — mali, praktičan poklon za ljubitelje avokada. Plaćanje pouzećem!',
@@ -873,7 +885,7 @@ final class GiftBundles extends ProductLine {
 		}
 
 		if ( self::CLOTHS === $line && isset( Cloths::ITEMS[ $key ] ) ) {
-			return __( 'Avokado, limeta i žalfija', 'cosypaw' );
+			return __( 'Kruška i Avokado', 'cosypaw' );
 		}
 
 		return $key;

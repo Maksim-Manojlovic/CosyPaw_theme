@@ -66,7 +66,10 @@ abstract class ProductLine {
 	/**
 	 * Copy the theme has since reworded: ITEMS key => field => what the
 	 * theme wrote before (a string, or a list of earlier versions). Fields:
-	 * short, description, seo_title, seo_description. See reword().
+	 * name, short, description, seo_title, seo_description, and alt (the
+	 * product photograph's). A reworded name also renames the photograph
+	 * where it still carries the old one: WooCommerce prints that title on
+	 * the gallery image. See reword().
 	 *
 	 * @var array<string,array<string,string|string[]>>
 	 */
@@ -139,13 +142,19 @@ abstract class ProductLine {
 			}
 
 			$new  = array(
+				'name'            => (string) $item['name'],
+				'alt'             => (string) $item['alt'],
 				'short'           => (string) $item['short'],
 				'description'     => (string) ( $item['description'] ?? static::DESCRIPTION ),
 				'seo_title'       => (string) $item['seo_title'],
 				'seo_description' => (string) $item['seo_description'],
 			);
-			$was  = static fn( string $field, string $value ): bool => in_array( $value, (array) $fields[ $field ], true );
+			$was  = static fn( string $field, string $value ): bool => in_array( self::plain( $value ), array_map( array( self::class, 'plain' ), (array) $fields[ $field ] ), true );
 			$save = array();
+
+			if ( isset( $fields['name'] ) && $was( 'name', (string) ( $post->post_title ?? '' ) ) ) {
+				$save['post_title'] = $new['name'];
+			}
 
 			if ( isset( $fields['short'] ) && $was( 'short', (string) ( $post->post_excerpt ?? '' ) ) ) {
 				$save['post_excerpt'] = $new['short'];
@@ -168,9 +177,40 @@ abstract class ProductLine {
 					++$updated;
 				}
 			}
+
+			$image = isset( $fields['alt'] ) || isset( $fields['name'] ) ? (int) get_post_thumbnail_id( $id ) : 0;
+			if ( $image > 0 && isset( $fields['alt'] ) && $was( 'alt', (string) get_post_meta( $image, '_wp_attachment_image_alt', true ) ) ) {
+				update_post_meta( $image, '_wp_attachment_image_alt', $new['alt'] );
+				++$updated;
+			}
+			if ( $image > 0 && isset( $fields['name'] ) ) {
+				$photo = get_post( $image );
+				if ( is_object( $photo ) && $was( 'name', (string) ( $photo->post_title ?? '' ) ) ) {
+					wp_update_post(
+						array(
+							'ID'         => $image,
+							'post_title' => $new['name'],
+						)
+					);
+					++$updated;
+				}
+			}
 		}
 
 		return $updated;
+	}
+
+	/**
+	 * A stored text as reword() compares it: entities decoded, whitespace
+	 * collapsed, so the copy a page printed matches the copy WordPress keeps.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	protected static function plain( string $text ): string {
+		$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+		return trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
 	}
 
 	/**

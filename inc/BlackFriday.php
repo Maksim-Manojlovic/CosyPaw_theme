@@ -1361,7 +1361,7 @@ final class BlackFriday {
 			esc_html__( 'Set od 2 magične krpe', 'cosypaw' ),
 			(int) $row['price'] > 0 ? '<del>' . esc_html( Catalog::format_price( (int) $row['price'] ) ) . '</del> ' : '',
 			esc_html__( 'Gratis', 'cosypaw' ),
-			esc_html__( 'Limeta i žalfija zelena', 'cosypaw' ),
+			esc_html__( 'Kruška i Avokado', 'cosypaw' ),
 			esc_html__( 'Izaberite krpe', 'cosypaw' )
 		);
 	}

@@ -45,7 +45,7 @@ $cosypaw_home   = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 
 				echo esc_html(
 					sprintf(
 						/* translators: %s: formatted price of one cloth. */
-						__( 'Mikrofiber krpa sa vezenim avokadom koja upija vodu, hvata prašinu i briše staklo bez tragova. Kuhinjska krpa i krpa za staklo u jednoj, za %s.', 'cosypaw' ),
+						__( 'Mikrofiber krpe Kruška i Avokado, sa vezenom kruškom ili avokadom, upijaju vodu, hvataju prašinu i brišu staklo bez tragova. Kuhinjska krpa i krpa za staklo u jednoj, za %s.', 'cosypaw' ),
 						\Theme\Catalog::format_price( \Theme\Cloths::from_price( $cosypaw_cloths ) )
 					)
 				);

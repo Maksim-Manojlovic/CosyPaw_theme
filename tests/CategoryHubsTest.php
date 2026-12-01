@@ -175,6 +175,26 @@ namespace Theme\Tests {
 		}
 
 		/**
+		 * "Kategorije:" names a redirected category as its landing page; any
+		 * other link is left as it is.
+		 *
+		 * @return void
+		 */
+		public function test_the_category_line_names_the_hub(): void {
+			Functions\stubEscapeFunctions();
+
+			$links = $this->hubs()->term_links(
+				array(
+					'<a href="https://cosypaw.test/deciji-peskiri-sa-motivima-zivotinja/" rel="tag">Peškiri</a>',
+					'<a href="https://cosypaw.test/product-category/peskiri/zivotinjice/" rel="tag">Životinjice</a>',
+				)
+			);
+
+			$this->assertSame( '<a href="https://cosypaw.test/deciji-peskiri-sa-motivima-zivotinja/" rel="tag">Dečiji peškiri</a>', $links[0] );
+			$this->assertSame( '<a href="https://cosypaw.test/product-category/peskiri/zivotinjice/" rel="tag">Životinjice</a>', $links[1] );
+		}
+
+		/**
 		 * Every redirected category is a hub.
 		 *
 		 * @return void

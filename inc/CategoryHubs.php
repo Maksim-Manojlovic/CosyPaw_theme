@@ -14,6 +14,8 @@
  *    BreadcrumbList schema) point a line's crumb at its landing page, under
  *    the name the footer uses ("Dečiji peškiri", not the category's "Peškiri",
  *    which the nav uses for the teddy towels).
+ *  - The product page's "Kategorije:" line names a redirected category as
+ *    its crumb does.
  *  - REDIRECTED categories link straight to their landing page wherever
  *    WordPress builds the term's URL, and the category page itself answers
  *    with a 301 to it. Their landing pages list every product the category
@@ -94,6 +96,7 @@ final class CategoryHubs {
 		add_action( 'template_redirect', array( $this, 'redirect' ), 1 );
 		add_filter( 'woocommerce_get_breadcrumb', array( $this, 'woocommerce_crumbs' ), 20 );
 		add_filter( 'wpseo_breadcrumb_links', array( $this, 'yoast_crumbs' ), 20 );
+		add_filter( 'term_links-product_cat', array( $this, 'term_links' ), 20 );
 		add_filter( 'wpseo_robots', array( $this, 'robots' ), 25 );
 		add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', array( $this, 'exclude_from_sitemap' ), 25 );
 	}
@@ -199,6 +202,35 @@ final class CategoryHubs {
 				$links[ $i ]['url']  = $hub['url'];
 				$links[ $i ]['text'] = $hub['label'];
 				unset( $links[ $i ]['term_id'], $links[ $i ]['term'] );
+			}
+		}
+
+		return $links;
+	}
+
+	/**
+	 * "Kategorije: Dečiji peškiri" on the product page: a link that leads to
+	 * a landing page (term_link() above) carries that hub's name.
+	 *
+	 * @param mixed $links Category links, HTML.
+	 * @return mixed
+	 */
+	public function term_links( $links ) {
+		if ( ! is_array( $links ) ) {
+			return $links;
+		}
+
+		foreach ( $links as $i => $link ) {
+			if ( ! is_string( $link ) || ! preg_match( '/href="([^"]+)"/', $link, $m ) ) {
+				continue;
+			}
+
+			foreach ( self::REDIRECTED as $slug ) {
+				$hub = $this->hub( $slug );
+				if ( null !== $hub && untrailingslashit( html_entity_decode( $m[1] ) ) === untrailingslashit( $hub['url'] ) ) {
+					$links[ $i ] = (string) preg_replace( '/>[^<]*<\/a>$/', '>' . esc_html( $hub['label'] ) . '</a>', $link );
+					break;
+				}
 			}
 		}
 

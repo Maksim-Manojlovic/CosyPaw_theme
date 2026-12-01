@@ -238,6 +238,35 @@ final class PagesTest extends TestCase {
 	}
 
 	/**
+	 * The cloths' page leads with "magične krpe za stakla" once its Yoast
+	 * fields are still the theme's originals; within snippet lengths.
+	 *
+	 * @return void
+	 */
+	public function test_reword_leads_the_cloth_page_with_glass(): void {
+		$slug = Pages::REGISTRY['krpe']['slug'];
+
+		$this->pages[ $slug ] = (object) array(
+			'ID'           => 11,
+			'post_title'   => 'Magične krpe',
+			'post_excerpt' => 'Naš opis',
+		);
+		$this->meta[11] = array(
+			'_yoast_wpseo_title'    => 'Magična Krpa od Mikrofibera | Najbolja Krpa za Staklo i Kuhinju',
+			'_yoast_wpseo_metadesc' => 'Magična krpa od mikrofibera za čišćenje bez tragova — kuhinjska krpa i krpa za staklo u jednom. Višekratna, pere se u mašini. Poruči odmah!',
+		);
+
+		( new Pages() )->reword();
+
+		$this->assertStringStartsWith( 'Magične Krpe za Stakla', $this->meta[11]['_yoast_wpseo_title'] );
+		$this->assertStringStartsWith( 'Magične krpe za stakla', $this->meta[11]['_yoast_wpseo_metadesc'] );
+		$this->assertSame( 'Magične krpe', $this->pages[ $slug ]->post_title );
+		$this->assertSame( 'Naš opis', $this->pages[ $slug ]->post_excerpt );
+		$this->assertLessThanOrEqual( 65, mb_strlen( Pages::REGISTRY['krpe']['seo_title'] ) );
+		$this->assertLessThanOrEqual( 160, mb_strlen( Pages::REGISTRY['krpe']['seo_description'] ) );
+	}
+
+	/**
 	 * The front page's description, as Google showed it, is replaced — once,
 	 * and only while it is still exactly that text.
 	 *

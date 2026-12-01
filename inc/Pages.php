@@ -36,7 +36,7 @@ final class Pages {
 	 * Bump when a page is added to REGISTRY or reworded (REWORDED), so
 	 * installs that already ran ensure() look again.
 	 */
-	public const VERSION = 9;
+	public const VERSION = 10;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -67,8 +67,8 @@ final class Pages {
 		'krpe'    => array(
 			'slug'            => 'magicne-krpe',
 			'title'           => 'Magične krpe',
-			'seo_title'       => 'Magična Krpa od Mikrofibera | Najbolja Krpa za Staklo i Kuhinju',
-			'seo_description' => 'Magična krpa od mikrofibera za čišćenje bez tragova — kuhinjska krpa i krpa za staklo u jednom. Višekratna, pere se u mašini. Poruči odmah!',
+			'seo_title'       => 'Magične Krpe za Stakla i Kuhinju | Mikrofiber bez Tragova',
+			'seo_description' => 'Magične krpe za stakla od mikrofibera: prozori, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upijaju vodu. Peru se u mašini. Poruči pouzećem!',
 		),
 		'jastuci' => array(
 			'slug'            => 'cuddle-puff-jastuci',
@@ -119,7 +119,8 @@ final class Pages {
 	 * The collection's towels are "oblici", no longer "motivi"; its address
 	 * stays, so it keeps what it ranks for. The long towels are plain
 	 * "peškiri", no longer "dugi peškiri", at their old address for the same
-	 * reason.
+	 * reason. The cloths' page leads with what people search for, "magične
+	 * krpe za stakla", instead of the singular "magična krpa".
 	 *
 	 * @var array<string,array{title:string,seo_title:string,seo_description:string}>
 	 */
@@ -128,6 +129,11 @@ final class Pages {
 			'title'           => 'Dečiji peškiri sa motivima životinja',
 			'seo_title'       => 'Dečiji Peškiri sa Motivima Životinja | Najlepši Peškiri za Decu',
 			'seo_description' => 'Dečiji peškiri sa motivima životinja čine pranje ruku zabavnim! Peškir za ruke zeka, sovica ili panda, ručno rađen od mikrofibre. Pogledaj kolekciju!',
+		),
+		'krpe'   => array(
+			'title'           => 'Magične krpe',
+			'seo_title'       => 'Magična Krpa od Mikrofibera | Najbolja Krpa za Staklo i Kuhinju',
+			'seo_description' => 'Magična krpa od mikrofibera za čišćenje bez tragova — kuhinjska krpa i krpa za staklo u jednom. Višekratna, pere se u mašini. Poruči odmah!',
 		),
 		'dugi'   => array(
 			'title'           => 'Dugi peškiri',

@@ -111,6 +111,7 @@ namespace Theme\Tests {
 					'is_wp_error'            => false,
 					'current_user_can'       => true,
 					'get_template_directory' => '/nonexistent-theme',
+					'get_template_directory_uri' => 'https://cosypaw.test/wp-content/themes/cosypaw',
 					'get_post'               => null,
 					'get_post_thumbnail_id'  => 0,
 					'get_page_by_path'       => null,
@@ -330,6 +331,25 @@ namespace Theme\Tests {
 		}
 
 		/**
+		 * Every pillow colour that has a sibling to choose between shows a head
+		 * (a round crop of its photograph) in place of its dot, and the head
+		 * ships with the theme. The lone Šarenko has no swatch row, so no head.
+		 *
+		 * @return void
+		 */
+		public function test_every_pillow_colour_has_its_head(): void {
+			$counts = array_count_values( array_column( Pillows::ITEMS, 'group' ) );
+
+			foreach ( Pillows::ITEMS as $key => $item ) {
+				if ( ( $counts[ $item['group'] ] ?? 0 ) < 2 ) {
+					continue;
+				}
+				$this->assertNotEmpty( $item['head'] ?? '', $key );
+				$this->assertFileExists( dirname( __DIR__ ) . '/assets/pillows/glave/' . $item['head'], $key );
+			}
+		}
+
+		/**
 		 * The swatch cards get one group per shape, in ITEMS order, each
 		 * colour carrying its name and swatch; a shape with nothing on sale
 		 * gets no card.
@@ -355,6 +375,7 @@ namespace Theme\Tests {
 			$this->assertSame( array( 'Braon', 'Siva' ), array_column( $groups[0]['variants'], 'color' ) );
 			$this->assertSame( Pillows::ITEMS['kockasti-roze']['swatch'], $groups[1]['variants'][0]['swatch'] );
 			$this->assertSame( array( 4 ), array_column( $groups[2]['variants'], 'id' ) );
+			$this->assertSame( 'https://cosypaw.test/wp-content/themes/cosypaw/assets/pillows/glave/kruzic-braon.webp', $groups[0]['variants'][0]['head'], 'each colour brings its head' );
 			$this->assertSame( 1599, Pillows::from_price( $rows ) );
 
 			$this->assertSame( array( Pillows::ROUND ), array_column( Pillows::groups( array_slice( $rows, 0, 2 ) ), 'key' ) );
@@ -383,7 +404,8 @@ namespace Theme\Tests {
 			( new Pillows() )->swatches();
 			$html = (string) ob_get_clean();
 
-			$this->assertSame( 2, substr_count( $html, 'class="colour-swatch"' ), 'the two round colours, not the square one' );
+			$this->assertSame( 2, substr_count( $html, 'class="colour-swatch colour-swatch--head"' ), 'the two round colours, not the square one' );
+			$this->assertStringContainsString( 'assets/pillows/glave/kruzic-sivi.webp', $html, 'a head in place of the dot' );
 			$this->assertStringContainsString( 'href="https://cosypaw.test/p/1"', $html );
 			$this->assertStringContainsString( 'href="https://cosypaw.test/p/2"', $html );
 			$this->assertStringNotContainsString( 'p/3', $html );

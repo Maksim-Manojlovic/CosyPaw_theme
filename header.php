@@ -23,6 +23,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <a class="skip-link" href="#primary"><?php esc_html_e( 'Pređi na sadržaj', 'cosypaw' ); ?></a>
 
+<?php
+// The marquee and the nav stick to the top together, as one block, so the
+// bar stays in view while the page scrolls.
+?>
+<div class="site-top" data-site-top>
+
 <!-- Announcement marquee -->
 <div class="announce" data-marquee>
 	<?php
@@ -223,3 +229,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</nav>
 </header>
+</div><!-- .site-top -->

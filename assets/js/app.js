@@ -45,8 +45,10 @@ const boot = () => {
 	const header = document.querySelector('[data-site-nav]');
 	if (header) new SiteNav(header);
 
-	syncHeaderOffset(header);
-	window.addEventListener('resize', () => syncHeaderOffset(header));
+	// What sticks is the header together with the marquee above it.
+	const sticky = document.querySelector('[data-site-top]') || header;
+	syncHeaderOffset(sticky);
+	window.addEventListener('resize', () => syncHeaderOffset(sticky));
 
 	const marquee = document.querySelector('[data-marquee]');
 	if (marquee) new Marquee(marquee, l10n);

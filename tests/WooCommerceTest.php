@@ -62,6 +62,7 @@ require_once dirname( __DIR__ ) . '/inc/GiftBundlePicker.php';
 require_once dirname( __DIR__ ) . '/inc/ProductVideos.php';
 require_once dirname( __DIR__ ) . '/inc/CategoryHubs.php';
 require_once dirname( __DIR__ ) . '/inc/ProductLinks.php';
+require_once dirname( __DIR__ ) . '/inc/Templates.php';
 require_once dirname( __DIR__ ) . '/inc/BlackFriday.php';
 require_once dirname( __DIR__ ) . '/inc/MiniCart.php';
 require_once dirname( __DIR__ ) . '/inc/ReviewRequest.php';

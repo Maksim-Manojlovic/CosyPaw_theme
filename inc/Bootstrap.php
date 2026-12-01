@@ -125,6 +125,13 @@ final class Bootstrap {
 	private NavMenu $nav_menu;
 
 	/**
+	 * The page templates from templates/ rather than the theme root.
+	 *
+	 * @var Templates
+	 */
+	private Templates $templates;
+
+	/**
 	 * Magične krpice (WooCommerce only).
 	 *
 	 * @var Cloths|null
@@ -256,6 +263,9 @@ final class Bootstrap {
 
 		// After Pages: the menu it seeds points at those pages.
 		$this->nav_menu = new NavMenu();
+
+		// front-page.php, page-{slug}.php and the rest live in templates/.
+		$this->templates = new Templates();
 
 		// Conditional WooCommerce module.
 		if ( class_exists( 'WooCommerce' ) ) {

@@ -72,6 +72,7 @@ jobs:
           set -euo pipefail
           test -f build/cosypaw/style.css
           test -f build/cosypaw/functions.php
+          test -f build/cosypaw/templates/front-page.php
           test -f build/cosypaw/dist/.vite/manifest.json
           test -d build/cosypaw/languages
           test -f build/cosypaw/languages/sr_RS.mo

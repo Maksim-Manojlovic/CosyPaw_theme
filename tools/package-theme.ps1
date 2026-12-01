@@ -37,10 +37,11 @@ New-Item -ItemType Directory -Force -Path $stage | Out-Null
 
 # Top-level template + config files that ship. '.htaccess' sets the cache
 # policy for the theme's own static assets, so it has to travel with them.
+# The page templates themselves are in templates/ (see inc/Templates.php);
+# these are the ones WordPress only finds in the root.
 $files = @(
 	'style.css','index.php','functions.php','theme.json',
-	'header.php','footer.php','front-page.php','page.php','single.php',
-	'archive.php','home.php','search.php','404.php','searchform.php',
+	'header.php','footer.php','searchform.php',
 	'.htaccess'
 )
 foreach ($f in $files) {
@@ -48,15 +49,9 @@ foreach ($f in $files) {
 	if (Test-Path $src) { Copy-Item $src (Join-Path $stage $f) -Force }
 }
 
-# Per-page templates (page-{slug}.php) for the landing pages in inc/Pages.php.
-# Matched by pattern rather than listed, so a new landing page cannot be left
-# out of the deploy by forgetting to add it here.
-Get-ChildItem -Path $root -Filter 'page-*.php' -File | ForEach-Object {
-	Copy-Item $_.FullName (Join-Path $stage $_.Name) -Force
-}
-
-# Directories that ship as-is.
-foreach ($d in 'inc','template-parts','dist','languages') {
+# Directories that ship as-is. templates/ holds every page template, the
+# landing pages' page-{slug}.php among them, so a new one ships by itself.
+foreach ($d in 'inc','templates','template-parts','dist','languages') {
 	$src = Join-Path $root $d
 	if (Test-Path $src) { Copy-Item $src (Join-Path $stage $d) -Recurse -Force }
 }

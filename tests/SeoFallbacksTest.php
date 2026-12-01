@@ -216,7 +216,52 @@ namespace Theme\Tests {
 				static fn( string $path ): object => (object) array( 'ID' => 'hello-world' === $path ? 1 : 2 )
 			);
 
-			$this->assertSame( array( 5, 1, 2, 11, 12 ), ( new SeoFallbacks() )->exclude_from_sitemap( array( 5 ) ) );
+			// 7: the WooCommerce pages (shop, cart, checkout, account) — one id in the stub.
+			$this->assertSame( array( 5, 1, 2, 7, 11, 12 ), ( new SeoFallbacks() )->exclude_from_sitemap( array( 5 ) ) );
+		}
+
+		/**
+		 * The shop is a catch-all the landing pages do better: noindexed.
+		 *
+		 * @return void
+		 */
+		public function test_the_shop_is_noindexed(): void {
+			Functions\when( 'is_shop' )->justReturn( true );
+
+			$this->assertSame( 'noindex, follow', ( new SeoFallbacks() )->robots( 'index, follow' ) );
+		}
+
+		/**
+		 * The package tiers' category leaves the category sitemap.
+		 *
+		 * @return void
+		 */
+		public function test_the_package_category_leaves_the_sitemap(): void {
+			Functions\when( 'get_term_by' )->justReturn( (object) array( 'term_id' => 42 ) );
+			$this->assertSame( array( 3, 42 ), ( new SeoFallbacks() )->exclude_terms_from_sitemap( array( 3 ) ) );
+
+			Functions\when( 'get_term_by' )->justReturn( false );
+			$this->assertSame( array( 3 ), ( new SeoFallbacks() )->exclude_terms_from_sitemap( array( 3 ) ) );
+		}
+
+		/**
+		 * Yoast's second, empty "User-agent: *" group is dropped; its comments
+		 * and the Sitemap line stay, and a single group is left alone.
+		 *
+		 * @return void
+		 */
+		public function test_robots_txt_keeps_one_group(): void {
+			$wp    = "User-agent: *\nDisallow: /*?add-to-cart=\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\n";
+			$yoast = "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://cosypaw.rs/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK";
+
+			$out = ( new SeoFallbacks() )->robots_txt( $wp . $yoast );
+
+			$this->assertSame( 1, substr_count( $out, 'User-agent: *' ) );
+			$this->assertStringContainsString( 'Disallow: /*?add-to-cart=', $out );
+			$this->assertStringContainsString( 'Sitemap: https://cosypaw.rs/sitemap_index.xml', $out );
+			$this->assertDoesNotMatchRegularExpression( '/^Disallow:\s*$/m', $out );
+
+			$this->assertSame( $wp, ( new SeoFallbacks() )->robots_txt( $wp ) );
 		}
 	}
 }

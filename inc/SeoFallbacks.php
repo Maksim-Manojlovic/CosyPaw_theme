@@ -127,6 +127,10 @@ final class SeoFallbacks {
 		add_filter( 'wpseo_metadesc', array( $this, 'description' ), 20 );
 		add_filter( 'wpseo_robots', array( $this, 'robots' ), 20 );
 		add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', array( $this, 'exclude_from_sitemap' ), 20 );
+		add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', array( $this, 'exclude_terms_from_sitemap' ), 20 );
+
+		// After Yoast (99999), which appends a second "User-agent: *" group.
+		add_filter( 'robots_txt', array( $this, 'robots_txt' ), PHP_INT_MAX );
 	}
 
 	/**
@@ -218,7 +222,60 @@ final class SeoFallbacks {
 			}
 		}
 
+		// WooCommerce's own pages: the shop is a catch-all that the landing
+		// pages do better (it is noindexed, see is_left_out()), and the cart,
+		// checkout and account pages are noindexed by WooCommerce itself but
+		// were still listed.
+		foreach ( array( 'shop', 'cart', 'checkout', 'myaccount' ) as $page ) {
+			$id = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( $page ) : 0;
+			if ( $id > 0 ) {
+				$ids[] = $id;
+			}
+		}
+
 		return array_values( array_unique( array_merge( $ids, $this->package_ids() ) ) );
+	}
+
+	/**
+	 * The package tiers' category is noindexed (is_left_out()) but Yoast still
+	 * listed it in the category sitemap.
+	 *
+	 * @param mixed $ids Term ids already excluded.
+	 * @return int[]
+	 */
+	public function exclude_terms_from_sitemap( $ids ): array {
+		$ids  = array_map( 'intval', (array) $ids );
+		$term = get_term_by( 'slug', self::PACKAGE_CATEGORY, self::TAXONOMY );
+
+		if ( is_object( $term ) && ! empty( $term->term_id ) ) {
+			$ids[] = (int) $term->term_id;
+		}
+
+		return array_values( array_unique( $ids ) );
+	}
+
+	/**
+	 * One "User-agent: *" group in robots.txt.
+	 *
+	 * WordPress and WooCommerce write the rules in one group, and Yoast appends
+	 * its own block with a second "User-agent: *" and an empty "Disallow:".
+	 * Google merges groups for the same agent, but other crawlers may obey
+	 * only one of them — the empty one would allow everything. The empty group
+	 * is dropped; Yoast's comments and Sitemap line stay.
+	 *
+	 * @param mixed $output robots.txt as built so far.
+	 * @return mixed
+	 */
+	public function robots_txt( $output ) {
+		if ( ! is_string( $output ) || substr_count( $output, 'User-agent: *' ) < 2 ) {
+			return $output;
+		}
+
+		$first = strpos( $output, 'User-agent: *' );
+		$head  = substr( $output, 0, $first + 1 );
+		$tail  = (string) preg_replace( '/^User-agent: \*\r?\nDisallow:[ \t]*\r?\n/m', '', substr( $output, $first + 1 ) );
+
+		return $head . $tail;
 	}
 
 	/* ---------------------------------------------------------------------
@@ -237,6 +294,13 @@ final class SeoFallbacks {
 
 		if ( is_singular( 'product' ) ) {
 			return in_array( (int) get_queried_object_id(), $this->package_ids(), true );
+		}
+
+		// The shop lists everything the landing pages sell, in no order a
+		// search would want; nothing links to it but WooCommerce's own
+		// "return to shop" button.
+		if ( $this->is_shop() ) {
+			return true;
 		}
 
 		return is_tax( self::TAXONOMY, self::PACKAGE_CATEGORY );

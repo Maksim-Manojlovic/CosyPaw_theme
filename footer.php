@@ -64,6 +64,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 			</div>
 
+			<?php
+			// The landing pages, from every page of the shop: the hubs the
+			// header nav also links, under names that say what each sells. A
+			// page that does not exist yet is left out.
+			$cosypaw_hubs = array(
+				'motivi'  => __( 'Dečiji peškiri', 'cosypaw' ),
+				'dugi'    => __( 'Peškiri sa medom', 'cosypaw' ),
+				'jastuci' => __( 'Cuddle Puff jastuci', 'cosypaw' ),
+				'krpe'    => __( 'Magične krpe', 'cosypaw' ),
+				'paketi'  => __( 'Poklon paketi', 'cosypaw' ),
+				'pokloni' => __( 'Pokloni za bebu', 'cosypaw' ),
+			);
+			$cosypaw_hub_links = '';
+			foreach ( $cosypaw_hubs as $cosypaw_key => $cosypaw_label ) {
+				$cosypaw_url = class_exists( '\Theme\Pages' ) ? \Theme\Pages::url( $cosypaw_key ) : '';
+				if ( '' !== $cosypaw_url ) {
+					$cosypaw_hub_links .= sprintf( '<a href="%1$s">%2$s</a>', esc_url( $cosypaw_url ), esc_html( $cosypaw_label ) );
+				}
+			}
+			?>
+			<?php if ( '' !== $cosypaw_hub_links ) : ?>
+				<nav class="footer-col" aria-label="<?php esc_attr_e( 'Kategorije', 'cosypaw' ); ?>">
+					<div class="footer-col__title"><?php esc_html_e( 'Kategorije', 'cosypaw' ); ?></div>
+					<div class="footer-links">
+						<?php echo $cosypaw_hub_links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+					</div>
+				</nav>
+			<?php endif; ?>
+
 			<div class="footer-col">
 				<div class="footer-col__title"><?php esc_html_e( 'Poručivanje', 'cosypaw' ); ?></div>
 				<div class="footer-social">

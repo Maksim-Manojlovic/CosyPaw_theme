@@ -152,6 +152,18 @@ msgstr "Мягкий мир полотенец. Сшитые вручную зв
 msgid "Brzi linkovi"
 msgstr "Быстрые ссылки"
 
+msgid "Kategorije"
+msgstr "Категории"
+
+msgid "Dečiji peškiri"
+msgstr "Детские полотенца"
+
+msgid "Peškiri sa medom"
+msgstr "Полотенца с мишкой"
+
+msgid "Pokloni za bebu"
+msgstr "Подарки для малыша"
+
 msgid "Paketi"
 msgstr "Наборы"
 
@@ -227,14 +239,14 @@ msgstr "Ищешь детские полотенца — мягкие, впит�
 msgid "Svaki peškir ima alku za kačenje, pa visi na dečijoj visini — pored lavaboa, na kuki ili na vratima. Kad na kuki čeka drugar, pranje ruku postaje igra, a dete samo bira svoj peškir i samo ga koristi. Izaberi između %1$s: životinjice poput zeke, sove, pande i kapibare, zalogajčići i cvetići."
 msgstr "У каждого полотенца есть петелька, поэтому оно висит на высоте ребёнка — у раковины, на крючке или на двери. Когда на крючке ждёт друг, мытьё рук становится игрой, а ребёнок сам выбирает своё полотенце и сам им пользуется. Выбирай из %1$s: зверята — зайчик, сова, панда и капибара, вкусняшки и цветочки."
 
-msgid "%d jedinstvenih oblika"
-msgstr "%d уникальных форм"
+msgid "%d oblika dečijih peškira"
+msgstr "%d форм детских полотенец"
 
 msgid "CosyPaw peškiri su i %1$s — za rođenje bebe, krštenje, prvi rođendan ili bebi šauer. Svaki paket stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, a ručno rađene peškire šaljemo širom Srbije."
 msgstr "Полотенца CosyPaw — это ещё и %1$s: на рождение малыша, крестины, первый день рождения или бэби шауэр. Каждая посылка приходит в коробке CosyPaw, с приветственной запиской и ароматом лаванды, а наши полотенца ручной работы мы отправляем по всей Сербии."
 
-msgid "praktičan i lep poklon"
-msgstr "практичный и красивый подарок"
+msgid "praktičan poklon za bebu i decu"
+msgstr "практичный подарок для малышей и детей"
 
 msgid "A kako ime CosyPaw kaže, nisu samo za decu: mnogi ih drže pored vrata kao peškir za pse, za brisanje šapa posle šetnje. Mikrofibra brzo upije vlagu i blato, a peškir se pere u mašini na 40°C."
 msgstr "А как подсказывает название CosyPaw, они не только для детей: многие держат их у двери как полотенце для собаки — вытирать лапы после прогулки. Микрофибра быстро впитывает влагу и грязь, а полотенце стирается в машине при 40°C."

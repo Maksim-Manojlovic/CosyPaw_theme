@@ -41,7 +41,7 @@ New-Item -ItemType Directory -Force -Path $stage | Out-Null
 # these are the ones WordPress only finds in the root.
 $files = @(
 	'style.css','index.php','functions.php','theme.json',
-	'header.php','footer.php','searchform.php',
+	'header.php','footer.php','sidebar.php','comments.php','searchform.php',
 	'.htaccess'
 )
 foreach ($f in $files) {

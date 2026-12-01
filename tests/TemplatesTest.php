@@ -60,7 +60,10 @@ final class TemplatesTest extends TestCase {
 	public function test_the_root_keeps_only_what_wordpress_needs(): void {
 		$root = dirname( __DIR__ );
 
-		foreach ( array( 'index.php', 'header.php', 'footer.php', 'searchform.php', 'functions.php', 'style.css' ) as $file ) {
+		// sidebar.php: without it WordPress prints its default widgets under every
+		// product (WooCommerce calls get_sidebar()). comments.php: single.php
+		// calls comments_template().
+		foreach ( array( 'index.php', 'header.php', 'footer.php', 'sidebar.php', 'comments.php', 'searchform.php', 'functions.php', 'style.css' ) as $file ) {
 			$this->assertFileExists( $root . '/' . $file );
 		}
 

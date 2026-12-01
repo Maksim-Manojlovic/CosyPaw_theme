@@ -11,8 +11,12 @@
  * template parts are untouched.
  *
  * Only index.php has to stay in the root: WordPress refuses a theme without
- * it. header.php, footer.php and searchform.php stay too, because
- * get_header(), get_footer() and get_search_form() look for them there.
+ * it. header.php, footer.php, sidebar.php, comments.php and searchform.php
+ * stay too, because get_header(), get_footer(), get_sidebar(),
+ * comments_template() and get_search_form() look for them there. Without
+ * sidebar.php WordPress prints its own default widgets (search, pages,
+ * archives, categories) wherever get_sidebar() runs — and WooCommerce runs
+ * it under every product (woocommerce_sidebar).
  *
  * @package CosyPaw
  */

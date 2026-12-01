@@ -419,6 +419,18 @@ msgstr "Рельефная микрофибра впитывает воду и �
 msgid "Rebrasta mikrofibra upija vodu i hvata prašinu umesto da je razmazuje, pa je ista krpa jednako dobra kao kuhinjska krpa za radne površine i sudove i kao krpa za staklo, ogledala i tuš kabine. Briše bez tragova i dlačica, bez agresivnih sredstava. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa."
 msgstr "Рельефная микрофибра впитывает воду и собирает пыль, а не размазывает её, поэтому одна и та же салфетка одинаково хороша и как кухонная — для столешниц и посуды, — и как салфетка для стекла, зеркал и душевых кабин. Вытирает без разводов и ворса, без агрессивных средств. Многоразовая, стирается в машине при 40°C без кондиционера, чтобы сохранить впитываемость, — и заменяет гору бумажных полотенец."
 
+msgid "Magična krpa za stakla i kuhinju, od mikrofibera u jarkoj limeta zelenoj boji, sa vezenim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu."
+msgstr "Волшебная салфетка для стекла и кухни из микрофибры ярко-лаймового цвета с вышитым авокадо. Протирает окна, зеркала и душевые кабины без разводов и ворса, а на кухне впитывает воду и собирает пыль."
+
+msgid "Magična krpa za stakla i kuhinju, od mikrofibera u nežnoj žalfija zelenoj boji, sa vezenim nasmejanim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu."
+msgstr "Волшебная салфетка для стекла и кухни из микрофибры нежного шалфейно-зелёного цвета с вышитым улыбающимся авокадо. Протирает окна, зеркала и душевые кабины без разводов и ворса, а на кухне впитывает воду и собирает пыль."
+
+msgid "Obe magične krpe za stakla u jednom setu — limeta i žalfija zelena. Jednom, vlažnom, pereš prozore, ogledala i tuš kabine, a drugom, suvom, ih poliraš do sjaja bez tragova. U kuhinji upijaju vodu i hvataju prašinu."
+msgstr "Обе волшебные салфетки для стекла в одном наборе — лайм и шалфейно-зелёная. Одной, влажной, моешь окна, зеркала и душевые кабины, а другой, сухой, полируешь их до блеска без разводов. На кухне они впитывают воду и собирают пыль."
+
+msgid "Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu umesto da je razmazuje, pa je jednako dobra za prozore, ogledala i tuš kabine kao i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa."
+msgstr "Волшебная салфетка для стекла из рельефной микрофибры впитывает воду и собирает пыль, а не размазывает её, поэтому одинаково хороша и для окон, зеркал и душевых кабин, и для кухонных столешниц и посуды. Вытирает без разводов и ворса, без агрессивных средств. Размер — 29 см x 21 см. Многоразовая, стирается в машине при 40°C без кондиционера, чтобы сохранить впитываемость, — и заменяет гору бумажных полотенец."
+
 msgid "Namena"
 msgstr "Назначение"
 

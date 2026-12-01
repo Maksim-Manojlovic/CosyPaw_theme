@@ -35,7 +35,7 @@ final class Cloths extends ProductLine {
 	/**
 	 * Bump when a product is added to ITEMS.
 	 */
-	public const VERSION = 2;
+	public const VERSION = 3;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -95,27 +95,27 @@ final class Cloths extends ProductLine {
 			'slug'            => 'magicna-krpica-avokado-limeta',
 			'image'           => 'krpica-avokado-limeta.webp',
 			'alt'             => 'Magična krpa od mikrofibera u limeta zelenoj boji sa vezenim avokadom, na pultu u kupatilu',
-			'short'           => 'Magična krpa od mikrofibera u jarkoj limeta zelenoj boji, sa vezenim avokadom. Upija vodu, hvata prašinu i briše staklo bez tragova — za kuhinju, kupatilo i ogledala.',
-			'seo_title'       => 'Magična Krpica Avokado, Limeta | Krpa za Staklo i Kuhinju',
-			'seo_description' => 'Magična krpa od mikrofibera sa vezenim avokadom: upija vodu, hvata prašinu i briše staklo bez tragova. Za kuhinju i kupatilo. Poruči odmah!',
+			'short'           => 'Magična krpa za stakla i kuhinju, od mikrofibera u jarkoj limeta zelenoj boji, sa vezenim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu.',
+			'seo_title'       => 'Magična Krpa za Stakla Avokado, Limeta | Bez Tragova',
+			'seo_description' => 'Magična krpa za stakla od mikrofibera, limeta zelena sa vezenim avokadom: prozori, ogledala i tuš kabine bez tragova i dlačica. Pere se u mašini. Pouzećem!',
 		),
 		'avokado-zalfija' => array(
 			'name'            => 'Magična krpica Avokado, žalfija',
 			'slug'            => 'magicna-krpica-avokado-zalfija',
 			'image'           => 'krpica-avokado-zalfija.webp',
 			'alt'             => 'Magična krpa od mikrofibera u nežnoj žalfija zelenoj boji sa vezenim nasmejanim avokadom, na pultu u kupatilu',
-			'short'           => 'Magična krpa od mikrofibera u nežnoj žalfija zelenoj boji, sa vezenim nasmejanim avokadom. Upija vodu, hvata prašinu i briše staklo bez tragova — za kuhinju, kupatilo i ogledala.',
-			'seo_title'       => 'Magična Krpica Avokado, Žalfija | Krpa za Staklo i Kuhinju',
-			'seo_description' => 'Magična krpa od mikrofibera u žalfija zelenoj boji: upija vodu, hvata prašinu i briše staklo bez tragova. Za kuhinju i kupatilo. Poruči odmah!',
+			'short'           => 'Magična krpa za stakla i kuhinju, od mikrofibera u nežnoj žalfija zelenoj boji, sa vezenim nasmejanim avokadom. Briše prozore, ogledala i tuš kabine bez tragova i dlačica, a u kuhinji upija vodu i hvata prašinu.',
+			'seo_title'       => 'Magična Krpa za Stakla Avokado, Žalfija | Bez Tragova',
+			'seo_description' => 'Magična krpa za stakla od mikrofibera, žalfija zelena sa vezenim avokadom: prozori, ogledala i tuš kabine bez tragova i dlačica. Pere se u mašini. Pouzećem!',
 		),
 		self::SET         => array(
 			'name'            => 'Set od 2 magične krpice Avokado',
 			'slug'            => 'set-2-magicne-krpice-avokado',
 			'image'           => 'krpica-avokado-limeta.webp',
 			'alt'             => 'Magična krpa od mikrofibera u limeta zelenoj boji sa vezenim avokadom, na pultu u kupatilu',
-			'short'           => 'Obe magične krpice Avokado u jednom setu — limeta i žalfija zelena. Upijaju vodu, hvataju prašinu i brišu staklo bez tragova: jedna za kuhinju, druga za staklo i ogledala.',
-			'seo_title'       => 'Set 2 Magične Krpice Avokado | Krpe za Staklo i Kuhinju',
-			'seo_description' => 'Dve magične krpe od mikrofibera sa vezenim avokadom, limeta i žalfija, u jednom setu: upijaju vodu i brišu staklo bez tragova. Poruči set odmah!',
+			'short'           => 'Obe magične krpe za stakla u jednom setu — limeta i žalfija zelena. Jednom, vlažnom, pereš prozore, ogledala i tuš kabine, a drugom, suvom, ih poliraš do sjaja bez tragova. U kuhinji upijaju vodu i hvataju prašinu.',
+			'seo_title'       => 'Set 2 Magične Krpe za Stakla | Jedna za Pranje, Druga za Sjaj',
+			'seo_description' => 'Set od dve magične krpe za stakla: vlažnom pereš, suvom poliraš prozore, ogledala i tuš kabine do sjaja bez tragova. Mikrofiber, pere se u mašini. Pouzećem!',
 			'price'           => self::SET_PRICE,
 			'holds'           => array( 'avokado-limeta', 'avokado-zalfija' ),
 		),
@@ -124,7 +124,42 @@ final class Cloths extends ProductLine {
 	/**
 	 * Long description, shared by both colours.
 	 */
-	protected const DESCRIPTION = 'Rebrasta mikrofibra upija vodu i hvata prašinu umesto da je razmazuje, pa je ista krpa jednako dobra kao kuhinjska krpa za radne površine i sudove i kao krpa za staklo, ogledala i tuš kabine. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa.';
+	protected const DESCRIPTION = 'Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu umesto da je razmazuje, pa je jednako dobra za prozore, ogledala i tuš kabine kao i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa.';
+
+	/**
+	 * What the cloths' copy said before it led with "magična krpa za stakla",
+	 * the phrase people search for: ProductLine::reword() replaces a field
+	 * only while it still holds exactly this. The long description is the
+	 * same for all three; an earlier version had no dimensions.
+	 *
+	 * @var array<string,array<string,string|string[]>>
+	 */
+	protected const REWORDED = array(
+		'avokado-limeta' => array(
+			'short'           => 'Magična krpa od mikrofibera u jarkoj limeta zelenoj boji, sa vezenim avokadom. Upija vodu, hvata prašinu i briše staklo bez tragova — za kuhinju, kupatilo i ogledala.',
+			'seo_title'       => 'Magična Krpica Avokado, Limeta | Krpa za Staklo i Kuhinju',
+			'seo_description' => 'Magična krpa od mikrofibera sa vezenim avokadom: upija vodu, hvata prašinu i briše staklo bez tragova. Za kuhinju i kupatilo. Poruči odmah!',
+			'description'     => array( self::OLD_DESCRIPTION, self::OLDER_DESCRIPTION ),
+		),
+		'avokado-zalfija' => array(
+			'short'           => 'Magična krpa od mikrofibera u nežnoj žalfija zelenoj boji, sa vezenim nasmejanim avokadom. Upija vodu, hvata prašinu i briše staklo bez tragova — za kuhinju, kupatilo i ogledala.',
+			'seo_title'       => 'Magična Krpica Avokado, Žalfija | Krpa za Staklo i Kuhinju',
+			'seo_description' => 'Magična krpa od mikrofibera u žalfija zelenoj boji: upija vodu, hvata prašinu i briše staklo bez tragova. Za kuhinju i kupatilo. Poruči odmah!',
+			'description'     => array( self::OLD_DESCRIPTION, self::OLDER_DESCRIPTION ),
+		),
+		self::SET => array(
+			'short'           => 'Obe magične krpice Avokado u jednom setu — limeta i žalfija zelena. Upijaju vodu, hvataju prašinu i brišu staklo bez tragova: jedna za kuhinju, druga za staklo i ogledala.',
+			'seo_title'       => 'Set 2 Magične Krpice Avokado | Krpe za Staklo i Kuhinju',
+			'seo_description' => 'Dve magične krpe od mikrofibera sa vezenim avokadom, limeta i žalfija, u jednom setu: upijaju vodu i brišu staklo bez tragova. Poruči set odmah!',
+			'description'     => array( self::OLD_DESCRIPTION, self::OLDER_DESCRIPTION ),
+		),
+	);
+
+	/**
+	 * The long description as first written, and before it gave the size.
+	 */
+	private const OLD_DESCRIPTION   = 'Rebrasta mikrofibra upija vodu i hvata prašinu umesto da je razmazuje, pa je ista krpa jednako dobra kao kuhinjska krpa za radne površine i sudove i kao krpa za staklo, ogledala i tuš kabine. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa.';
+	private const OLDER_DESCRIPTION = 'Rebrasta mikrofibra upija vodu i hvata prašinu umesto da je razmazuje, pa je ista krpa jednako dobra kao kuhinjska krpa za radne površine i sudove i kao krpa za staklo, ogledala i tuš kabine. Briše bez tragova i dlačica, bez agresivnih sredstava. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa.';
 
 	/**
 	 * The set of both colours, when it is on sale and actually saves something.

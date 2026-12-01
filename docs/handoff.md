@@ -1,5 +1,24 @@
 # Handoff — CosyPaw theme: premium "Šarenko" pillow + swatch legend (2026-11-24), cart & checkout upsell (2026-10-14), promo clips, gift bundle picker, Cuddle Puff "Cvetić" pillows
 
+## Session of 2026-12-01 — read this first
+
+**Pushed and deployed (`29b8206`):** round "head" pictures in place of the colour dots for every pillow colour (`assets/pillows/glave/`) and penguin colour (`assets/penguins/glave/`), on the swatch cards, product pages, penguin card and the bundle picker's pillow row; the marquee and nav stick together (`.site-top` in `header.php`).
+
+**Committed on `feat/links-and-structure`, merged into `main` locally, NOT pushed** (the owner wants one push for all of it). One commit each:
+1. Phones get the announcement bar again: slim, one line at a time (`.announce__rotator`, rotation in `Marquee.js`), sticky with the nav.
+2. "Izaberi boju: Bež" — the legend names the colour on show (`[data-swatch-current]`, `Swatches::wrap()`, `ColourSwatches.js`, `MotifColours.js`).
+3. SEO hygiene (`SeoFallbacks`): shop/cart/checkout/account and the `paketi` category out of the sitemap, `/shop/` noindexed, robots.txt keeps one `User-agent: *` group, `rel="nofollow"` on the `?lang=` links, a "Kategorije" column in the footer, better anchors in the front page copy.
+4. `Theme\CategoryHubs`: the landing pages are the hubs. Breadcrumbs (WooCommerce and Yoast) point at them; the Peškiri, Dugi peškiri, Cuddle Puff jastuci and Magične krpe categories link to and 301 to their landing page; Poklon paketi is only noindexed (its landing page lists 10 of 17 bundles: six hold a motif no longer sold — e.g. `maca`, `lala` — and the penguin family is its own line). All five hub categories leave the sitemap.
+5. `Theme\ProductLinks`: "Šta je u paketu" on a bundle, "Ima ga i u poklon paketu" on a part, and the related products walk a ring of the deepest category instead of a shuffle.
+6. The motif landing page links each towel subcategory; a category with < 3 products is noindexed and out of the sitemap (Cvetići i listići).
+7. "Kategorije:" on a product page uses the hub name ("Dečiji peškiri").
+8. Root cleanup: `_ds/` and `uploads/` removed (uploads copied to `…\CosyPaw\Novi proizvodi\theme-uploads-arhiva\` first), `comments.php`/`sidebar.php` and `assets/lifestyle2*`/`lifestyle3*` deleted, this file and the design prototype moved to `docs/`, one-off scripts to `tools/one-off/`, PHPUnit cache to `.cache/`.
+9. `Theme\Templates`: every page template is in `templates/` (hierarchy filters); the root keeps `index.php`, `header.php`, `footer.php`, `searchform.php` and config.
+
+Tests: `OK (315 tests, 1884 assertions)`. Checked in headless Chrome against the live pages with the local CSS: the phone bar (26px at 390px, two lines at 360px), the product-links cards. **NEEDS VERIFICATION after the push:** that WordPress picks the templates from `templates/` (front page, a landing page, a product page); a 301 from `/product-category/cuddle-puff-jastuci/`; a product page's breadcrumb and "Kategorije:"; `robots.txt` and `sitemap_index.xml`; the footer's fourth column; the phone bar rotating on a real phone. Meda towels keep colour dots on purpose: head crops of their pale photographs were indistinguishable at 44px.
+
+## Earlier
+
 State as of 2026-11-24, `main` at `b374a06` (pushed; deploys of `bab1dc1` and `24f70ca` = `success`, the deploy of `b374a06` was being awaited when this was written). The swatch legend fix and the Smajli pillows are merged. This file is tracked but was left uncommitted by this session. The feature branches `feat/premium-sarenko-pillow` and `fix/swatch-legend-row` exist locally (merged). Everything below the *Šarenko* section dates from 2026-10-15; 38 commits from other sessions landed in between (Black Friday, mini-cart, free shipping from 2.500 RSD, sold-out, penguin variable product, sizes, SEO snippets — see `git log --first-parent 6d724ca..HEAD`); this file does not cover them.
 
 # Goal

@@ -46,13 +46,15 @@ final class Swatches {
 		foreach ( $variants as $variant ) {
 			$is_current = (string) ( $variant['key'] ?? '' ) === $current;
 			$colour     = (string) ( $variant['color'] ?? '' );
+			$head       = (string) ( $variant['head'] ?? '' );
 
 			$items .= sprintf(
-				'<a class="colour-swatch" href="%1$s" title="%2$s" aria-label="%2$s"%3$s>%4$s</a>',
+				'<a class="colour-swatch%5$s" href="%1$s" title="%2$s" aria-label="%2$s"%3$s>%4$s</a>',
 				esc_url( (string) ( $variant['permalink'] ?? '' ) ),
 				esc_attr( $colour ),
 				$is_current ? ' aria-current="true"' : '',
-				self::dot( (string) ( $variant['swatch'] ?? '' ) )
+				'' !== $head ? self::head( $head ) : self::dot( (string) ( $variant['swatch'] ?? '' ) ),
+				'' !== $head ? ' colour-swatch--head' : ''
 			);
 		}
 

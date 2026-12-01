@@ -877,6 +877,7 @@ final class GiftBundles extends ProductLine {
 				'key'      => $key,
 				'name'     => self::part_name( $line, $key ),
 				'swatch'   => (string) ( $item['swatch'] ?? '' ),
+				'head'     => $class::head_url( (string) ( $item['head'] ?? '' ) ),
 				'image'    => $row['image_id'] > 0 ? (string) wp_get_attachment_image_url( $row['image_id'], 'woocommerce_thumbnail' ) : '',
 				'price'    => $row['price'],
 				'sold_out' => $row['sold_out'],

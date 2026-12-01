@@ -2281,8 +2281,9 @@ a.testimonial__meta:focus-visible {
 	outline-offset: 5px;
 }
 
-/* The Dugonja's friends: a round crop of each one's head in place of the dot,
-   a size up so the face reads. Same ring when picked. */
+/* A round crop of each colour's photograph (the Dugonja's friends, the
+   pillows, the penguin) in place of the dot, a size up so the face reads.
+   Same ring when picked. */
 .swatch--head {
 	width: 52px;
 	height: 52px;
@@ -2297,6 +2298,17 @@ a.testimonial__meta:focus-visible {
 
 .swatch--head:hover .swatch__dot--head {
 	transform: translateY(-2px) scale(1.06);
+}
+
+/* Six penguin colours on a card a third of the page wide. */
+.motif-swatches .swatch--head {
+	width: 44px;
+	height: 44px;
+}
+
+.motif-swatches .swatch__dot--head {
+	width: 34px;
+	height: 34px;
 }
 
 @supports selector(:has(*)) {

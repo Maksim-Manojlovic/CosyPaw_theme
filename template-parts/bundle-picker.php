@@ -90,7 +90,7 @@ if ( ! $cosypaw_slots ) {
 						<?php echo $cosypaw_head; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
 						<span class="bundle-slot__swatches">
 							<?php foreach ( $cosypaw_choices as $cosypaw_c ) : ?>
-								<label class="bundle-swatch" title="<?php echo esc_attr( $cosypaw_c['name'] ); ?>">
+								<label class="bundle-swatch<?php echo ! empty( $cosypaw_c['head'] ) ? ' bundle-swatch--head' : ''; ?>" title="<?php echo esc_attr( $cosypaw_c['name'] ); ?>">
 									<input
 										type="radio"
 										class="bundle-swatch__input"
@@ -100,7 +100,11 @@ if ( ! $cosypaw_slots ) {
 										data-image="<?php echo esc_url( $cosypaw_c['image'] ); ?>"
 										<?php checked( $cosypaw_sel, $cosypaw_c['key'] ); ?>
 									>
-									<span class="bundle-swatch__dot" style="--swatch: <?php echo esc_attr( $cosypaw_c['swatch'] ); ?>" aria-hidden="true"></span>
+									<?php if ( ! empty( $cosypaw_c['head'] ) ) : ?>
+										<img class="bundle-swatch__dot bundle-swatch__dot--head" src="<?php echo esc_url( (string) $cosypaw_c['head'] ); ?>" alt="" width="40" height="40" loading="lazy" decoding="async">
+									<?php else : ?>
+										<span class="bundle-swatch__dot" style="--swatch: <?php echo esc_attr( $cosypaw_c['swatch'] ); ?>" aria-hidden="true"></span>
+									<?php endif; ?>
 									<span class="screen-reader-text"><?php echo esc_html( $cosypaw_c['name'] ); ?></span>
 								</label>
 							<?php endforeach; ?>

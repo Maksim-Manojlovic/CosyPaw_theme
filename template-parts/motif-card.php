@@ -178,7 +178,7 @@ $cosypaw_first   = $cosypaw_colours ? (array) $cosypaw_colours[0] : array();
 		<fieldset class="motif-swatches">
 			<legend class="motif-swatches__legend"><?php esc_html_e( 'Izaberi boju', 'cosypaw' ); ?></legend>
 			<?php foreach ( $cosypaw_colours as $cosypaw_i => $cosypaw_c ) : ?>
-				<label class="swatch" title="<?php echo esc_attr( $cosypaw_c['label'] ); ?>">
+				<label class="swatch<?php echo ! empty( $cosypaw_c['head'] ) ? ' swatch--head' : ''; ?>" title="<?php echo esc_attr( $cosypaw_c['label'] ); ?>">
 					<input
 						type="radio"
 						class="swatch__input"
@@ -190,7 +190,11 @@ $cosypaw_first   = $cosypaw_colours ? (array) $cosypaw_colours[0] : array();
 						data-srcset="<?php echo esc_attr( $cosypaw_c['srcset'] ); ?>"
 						<?php checked( 0, $cosypaw_i ); ?>
 					>
-					<span class="swatch__dot" style="--swatch: <?php echo esc_attr( $cosypaw_c['swatch'] ); ?>" aria-hidden="true"></span>
+					<?php if ( ! empty( $cosypaw_c['head'] ) ) : ?>
+						<img class="swatch__dot swatch__dot--head" src="<?php echo esc_url( (string) $cosypaw_c['head'] ); ?>" alt="" width="40" height="40" loading="lazy" decoding="async">
+					<?php else : ?>
+						<span class="swatch__dot" style="--swatch: <?php echo esc_attr( $cosypaw_c['swatch'] ); ?>" aria-hidden="true"></span>
+					<?php endif; ?>
 					<span class="screen-reader-text"><?php echo esc_html( $cosypaw_c['label'] ); ?></span>
 				</label>
 			<?php endforeach; ?>

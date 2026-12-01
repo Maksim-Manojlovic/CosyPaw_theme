@@ -67,47 +67,60 @@ final class PenguinColours {
 	private const IMAGE_DIR = 'assets/penguins/';
 
 	/**
+	 * Theme directory the swatch heads ship in.
+	 */
+	public const HEAD_DIR = 'assets/penguins/glave/';
+
+	/**
 	 * Colour on the product today, which keeps the product's own photograph.
 	 */
 	public const ORIGINAL = 'Plava';
 
 	/**
 	 * The colours, in the order the field lists them. Names are Serbian
-	 * msgids; `swatch` is the colour of its dot, `image` the photograph under IMAGE_DIR (none for the original
-	 * colour) and `alt` what it shows.
+	 * msgids; `swatch` is the colour of its dot (where no picture can be
+	 * shown), `head` a round crop of its photograph under HEAD_DIR shown in
+	 * place of the dot, `image` the photograph under IMAGE_DIR (none for the
+	 * original colour) and `alt` what it shows.
 	 *
-	 * @var array<string,array{swatch:string,image:string,alt:string}>
+	 * @var array<string,array{swatch:string,head:string,image:string,alt:string}>
 	 */
 	public const COLOURS = array(
 		'Plava'       => array(
 			'swatch' => '#5f86c9',
-			'image' => '',
-			'alt'   => '',
+			'head'   => 'pingvin-plavi.webp',
+			'image'  => '',
+			'alt'    => '',
 		),
 		'Braon'       => array(
 			'swatch' => '#b08a62',
-			'image' => 'pingvin-braon.webp',
-			'alt'   => 'Ručno šiven ukrasni peškir u obliku braon pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
+			'head'   => 'pingvin-braon.webp',
+			'image'  => 'pingvin-braon.webp',
+			'alt'    => 'Ručno šiven ukrasni peškir u obliku braon pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
 		),
 		'Roze'        => array(
 			'swatch' => '#efb9b9',
-			'image' => 'pingvin-roze.webp',
-			'alt'   => 'Ručno šiven ukrasni peškir u obliku roze pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
+			'head'   => 'pingvin-roze.webp',
+			'image'  => 'pingvin-roze.webp',
+			'alt'    => 'Ručno šiven ukrasni peškir u obliku roze pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
 		),
 		'Siva'        => array(
 			'swatch' => '#9b9594',
-			'image' => 'pingvin-sivi.webp',
-			'alt'   => 'Ručno šiven ukrasni peškir u obliku sivog pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
+			'head'   => 'pingvin-sivi.webp',
+			'image'  => 'pingvin-sivi.webp',
+			'alt'    => 'Ručno šiven ukrasni peškir u obliku sivog pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
 		),
 		'Tamno plava' => array(
 			'swatch' => '#35507f',
-			'image' => 'pingvin-tamno-plavi.webp',
-			'alt'   => 'Ručno šiven ukrasni peškir u obliku tamno plavog pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
+			'head'   => 'pingvin-tamno-plavi.webp',
+			'image'  => 'pingvin-tamno-plavi.webp',
+			'alt'    => 'Ručno šiven ukrasni peškir u obliku tamno plavog pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
 		),
 		'Tirkizna'    => array(
 			'swatch' => '#a9cdb9',
-			'image' => 'pingvin-tirkizni.webp',
-			'alt'   => 'Ručno šiven ukrasni peškir u obliku tirkiznog pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
+			'head'   => 'pingvin-tirkizni.webp',
+			'image'  => 'pingvin-tirkizni.webp',
+			'alt'    => 'Ručno šiven ukrasni peškir u obliku tirkiznog pingvina sa belim stopalima i žutim kljunom, na krem podlozi',
 		),
 	);
 
@@ -179,6 +192,7 @@ final class PenguinColours {
 					'value'  => $value,
 					'label'  => (string) $this->translate( $value ),
 					'swatch' => self::COLOURS[ $value ]['swatch'],
+					'image'  => self::head_url( $value ),
 				);
 			}
 		}
@@ -192,6 +206,18 @@ final class PenguinColours {
 
 		return Swatches::radios( $options, (string) ( $args['selected'] ?? '' ), $select )
 			. '<div class="colour-swatches__select">' . $html . '</div>';
+	}
+
+	/**
+	 * URL of a colour's swatch head, or '' (the dot is shown then).
+	 *
+	 * @param string $colour COLOURS key.
+	 * @return string
+	 */
+	public static function head_url( string $colour ): string {
+		$head = (string) ( self::COLOURS[ $colour ]['head'] ?? '' );
+
+		return '' === $head ? '' : get_template_directory_uri() . '/' . self::HEAD_DIR . $head;
 	}
 
 	/**
@@ -269,6 +295,7 @@ final class PenguinColours {
 			'value'        => $value,
 			'label'        => (string) $this->translate( $value ),
 			'swatch'       => self::COLOURS[ $value ]['swatch'],
+			'head'         => self::head_url( $value ),
 			'variation_id' => $id,
 			'image'        => is_array( $source ) ? (string) $source[0] : '',
 			'srcset'       => $image > 0 ? (string) wp_get_attachment_image_srcset( $image, 'woocommerce_single' ) : '',

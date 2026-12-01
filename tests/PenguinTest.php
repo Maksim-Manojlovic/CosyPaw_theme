@@ -81,6 +81,7 @@ namespace Theme\Tests {
 					'current_user_can'       => true,
 					'is_admin'               => false,
 					'get_template_directory' => '/nonexistent-theme',
+					'get_template_directory_uri' => 'https://cosypaw.test/wp-content/themes/cosypaw',
 				)
 			);
 
@@ -235,7 +236,8 @@ namespace Theme\Tests {
 			$this->assertStringContainsString( 'data-colour-swatches="boja"', $html );
 			$this->assertSame( 3, substr_count( $html, 'type="radio"' ), 'unknown colours get no dot' );
 			$this->assertStringContainsString( 'value="Braon" checked', $html );
-			$this->assertStringContainsString( '--swatch: #b08a62', $html );
+			$this->assertSame( 3, substr_count( $html, 'colour-swatch__dot--head' ), 'a head in place of each dot' );
+			$this->assertStringContainsString( 'assets/penguins/glave/pingvin-braon.webp', $html );
 			$this->assertStringContainsString( $select, $html );
 
 			$other = array(
@@ -324,6 +326,7 @@ namespace Theme\Tests {
 			$this->assertSame( 102, $colours[0]['variation_id'] );
 			$this->assertSame( 'https://x.test/img-1101.webp', $colours[1]['image'] );
 			$this->assertSame( '#b08a62', $colours[1]['swatch'] );
+			$this->assertSame( 'https://cosypaw.test/wp-content/themes/cosypaw/assets/penguins/glave/pingvin-braon.webp', $colours[1]['head'] );
 			$this->assertSame( '/?add-to-cart=10&variation_id=101&attribute_boja=Braon', $colours[1]['url'] );
 		}
 
@@ -340,6 +343,18 @@ namespace Theme\Tests {
 				}
 				$this->assertFileExists( dirname( __DIR__ ) . '/assets/penguins/' . $data['image'], $colour );
 				$this->assertNotSame( '', $data['alt'] );
+			}
+		}
+
+		/**
+		 * Every colour, the original too, has a head that ships with the theme.
+		 *
+		 * @return void
+		 */
+		public function test_every_colour_has_its_head(): void {
+			foreach ( PenguinColours::COLOURS as $colour => $data ) {
+				$this->assertNotSame( '', $data['head'], $colour );
+				$this->assertFileExists( dirname( __DIR__ ) . '/' . PenguinColours::HEAD_DIR . $data['head'], $colour );
 			}
 		}
 

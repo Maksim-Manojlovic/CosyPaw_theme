@@ -453,10 +453,17 @@ h1, h2, h3, h4 {
 }
 
 /* ---------- Header / nav ---------- */
-.site-header {
+/* The marquee and the nav stick together, so the bar stays in view while the
+   page scrolls. The header is still the containing block of the phone menu
+   panel (top: 100%). */
+.site-top {
 	position: sticky;
 	top: 0;
 	z-index: 40;
+}
+
+.site-header {
+	position: relative;
 	background: var(--glass-bg);
 	backdrop-filter: blur(12px);
 	-webkit-backdrop-filter: blur(12px);
@@ -470,12 +477,12 @@ h1, h2, h3, h4 {
 }
 
 /* Keep the sticky header below the WordPress admin bar when logged in. */
-.admin-bar .site-header {
+.admin-bar .site-top {
 	top: 32px;
 }
 
 @media screen and (max-width: 782px) {
-	.admin-bar .site-header {
+	.admin-bar .site-top {
 		top: 46px;
 	}
 }

@@ -80,6 +80,12 @@ final class Pillows extends ProductLine {
 	protected const IMAGE_DIR = 'assets/pillows/';
 
 	/**
+	 * Theme directory the swatch heads ship in: a small round crop of each
+	 * colour's photograph, shown in place of its colour dot (an item's `head`).
+	 */
+	protected const HEAD_DIR = 'assets/pillows/glave/';
+
+	/**
 	 * Group keys.
 	 */
 	public const ROUND   = 'kruzic';
@@ -133,6 +139,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::ROUND,
 			'color'           => 'Braon',
 			'swatch'          => '#b08a62',
+			'head'            => 'kruzic-braon.webp',
 			'image'           => 'cuddle-puff-jastuk-kruzic-braon.webp',
 			'alt'             => 'Braon Cuddle Puff jastuk u obliku kružića sa vezenim okicama, žutim kljunićem i zelenim listićem, na travi',
 			'gallery'         => self::ROUND_FAMILY,
@@ -146,6 +153,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::ROUND,
 			'color'           => 'Siva',
 			'swatch'          => '#9b9a97',
+			'head'            => 'kruzic-sivi.webp',
 			'image'           => 'cuddle-puff-jastuk-kruzic-sivi.webp',
 			'alt'             => 'Sivi Cuddle Puff jastuk u obliku kružića sa vezenim okicama, žutim kljunićem i zelenim listićem, na travi',
 			'gallery'         => self::ROUND_FAMILY,
@@ -159,6 +167,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::ROUND,
 			'color'           => 'Žuta',
 			'swatch'          => '#f0b417',
+			'head'            => 'kruzic-zuti.webp',
 			'image'           => 'cuddle-puff-jastuk-kruzic-zuti.webp',
 			'alt'             => 'Žuti Cuddle Puff jastuk u obliku kružića sa vezenim okicama, kljunićem i zelenim listićem, na travi',
 			'gallery'         => self::ROUND_FAMILY,
@@ -172,6 +181,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::ROUND,
 			'color'           => 'Zelena',
 			'swatch'          => '#a8bc55',
+			'head'            => 'kruzic-zeleni.webp',
 			'image'           => 'cuddle-puff-jastuk-kruzic-zeleni.webp',
 			'alt'             => 'Svetlozeleni Cuddle Puff jastuk u obliku kružića sa vezenim okicama, žutim kljunićem i listićem, na travi',
 			'gallery'         => self::ROUND_FAMILY,
@@ -185,6 +195,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::ROUND,
 			'color'           => 'Roze',
 			'swatch'          => '#e7a3a6',
+			'head'            => 'kruzic-roze.webp',
 			'image'           => 'cuddle-puff-jastuk-kruzic-roze.webp',
 			'alt'             => 'Roze Cuddle Puff jastuk u obliku kružića sa vezenim okicama, žutim kljunićem i zelenim listićem, na travi',
 			'gallery'         => self::ROUND_FAMILY,
@@ -198,6 +209,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::SQUARE,
 			'color'           => 'Roze',
 			'swatch'          => '#d690a4',
+			'head'            => 'kockasti-roze.webp',
 			'image'           => 'cuddle-puff-jastuk-kockasti-roze.webp',
 			'alt'             => 'Roze kockasti Cuddle Puff jastuk sa talasastim ivicama, vezenim okicama i zelenim listićem, na krem fotelji',
 			'gallery'         => self::SQUARE_FAMILY,
@@ -212,6 +224,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::SQUARE,
 			'color'           => 'Braon',
 			'swatch'          => '#b89a7c',
+			'head'            => 'kockasti-braon.webp',
 			'image'           => 'cuddle-puff-jastuk-kockasti-braon.webp',
 			'alt'             => 'Svetlobraon kockasti Cuddle Puff jastuk sa talasastim ivicama, vezenim okicama i zelenim listićem, na krem fotelji',
 			'gallery'         => self::SQUARE_FAMILY,
@@ -226,6 +239,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::SQUARE,
 			'color'           => 'Siva',
 			'swatch'          => '#9a9a9a',
+			'head'            => 'kockasti-sivi.webp',
 			'image'           => 'cuddle-puff-jastuk-kockasti-sivi.webp',
 			'alt'             => 'Sivi kockasti Cuddle Puff jastuk sa talasastim ivicama, vezenim okicama i zelenim listićem, na krem fotelji',
 			'gallery'         => self::SQUARE_FAMILY,
@@ -240,6 +254,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::FLOWER,
 			'color'           => 'Žuta',
 			'swatch'          => '#efd76a',
+			'head'            => 'cvetic-zuti.webp',
 			'image'           => 'cuddle-puff-jastuk-cvetic-zuti.webp',
 			'alt'             => 'Žuti Cuddle Puff jastuk u obliku cvetića sa lila sredinom, na travi',
 			'gallery'         => self::FLOWER_FAMILY,
@@ -254,6 +269,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::FLOWER,
 			'color'           => 'Roze',
 			'swatch'          => '#de9a93',
+			'head'            => 'cvetic-roze.webp',
 			'image'           => 'cuddle-puff-jastuk-cvetic-roze.webp',
 			'alt'             => 'Roze Cuddle Puff jastuk u obliku cvetića od rebrastog pliša, sa krem sredinom, na travi',
 			'gallery'         => self::FLOWER_FAMILY,
@@ -268,6 +284,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::FLOWER,
 			'color'           => 'Zelena',
 			'swatch'          => '#a9e6c1',
+			'head'            => 'cvetic-zeleni.webp',
 			'image'           => 'cuddle-puff-jastuk-cvetic-zeleni.webp',
 			'alt'             => 'Mint zeleni Cuddle Puff jastuk u obliku cvetića sa žutom sredinom, na travi',
 			'gallery'         => self::FLOWER_FAMILY,
@@ -282,6 +299,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::FLOWER,
 			'color'           => 'Siva',
 			'swatch'          => '#b3b5b1',
+			'head'            => 'cvetic-sivi.webp',
 			'image'           => 'cuddle-puff-jastuk-cvetic-sivi.webp',
 			'alt'             => 'Sivi Cuddle Puff jastuk u obliku cvetića sa belom sredinom, na travi',
 			'gallery'         => self::FLOWER_FAMILY,
@@ -296,6 +314,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::SMILEY,
 			'color'           => 'Žuta',
 			'swatch'          => '#f2b705',
+			'head'            => 'smajli-zuti.webp',
 			'image'           => 'cuddle-puff-jastuk-smajli-zuti.webp',
 			'alt'             => 'Žuti Cuddle Puff jastuk Smajli u obliku cveta sa krem licem, vezenim okicama i osmehom, na sofi pored karirastog jastuka',
 			'short'           => 'Mekani plišani jastuk u obliku cveta sa vezenim nasmejanim licem, u veseloj žutoj boji. Za sofu, fotelju, krevet ili dečiju sobu.',
@@ -309,6 +328,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::SMILEY,
 			'color'           => 'Bela',
 			'swatch'          => '#f3eee4',
+			'head'            => 'smajli-beli.webp',
 			'image'           => 'cuddle-puff-jastuk-smajli-beli.webp',
 			'alt'             => 'Beli Cuddle Puff jastuk Smajli u obliku cveta sa žutom sredinom i vezenim nasmejanim licem, na sivoj sofi pored žutog jastuka',
 			'short'           => 'Mekani plišani jastuk u obliku cveta sa vezenim nasmejanim licem, u beloj boji, sa žutom sredinom. Za sofu, fotelju, krevet ili dečiju sobu.',
@@ -322,6 +342,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::SMILEY,
 			'color'           => 'Roze',
 			'swatch'          => '#e08aa0',
+			'head'            => 'smajli-roze.webp',
 			'image'           => 'cuddle-puff-jastuk-smajli-roze.webp',
 			'alt'             => 'Roze Cuddle Puff jastuk Smajli u obliku cveta sa krem licem i vezenim osmehom, na sofi pored jastuka sa šapicama',
 			'short'           => 'Mekani plišani jastuk u obliku cveta sa vezenim nasmejanim licem, u nežnoj roze boji. Za sofu, fotelju, krevet ili dečiju sobu.',
@@ -335,6 +356,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::SMILEY,
 			'color'           => 'Braon',
 			'swatch'          => '#b98a56',
+			'head'            => 'smajli-braon.webp',
 			'image'           => 'cuddle-puff-jastuk-smajli-braon.webp',
 			'alt'             => 'Braon Cuddle Puff jastuk Smajli u obliku cveta sa krem licem i vezenim osmehom, na sofi pored karirastog jastuka',
 			'short'           => 'Mekani plišani jastuk u obliku cveta sa vezenim nasmejanim licem, u toploj braon boji. Za sofu, fotelju, krevet ili dečiju sobu.',
@@ -348,6 +370,7 @@ final class Pillows extends ProductLine {
 			'group'           => self::SMILEY,
 			'color'           => 'Lila',
 			'swatch'          => '#b79fd3',
+			'head'            => 'smajli-lila.webp',
 			'image'           => 'cuddle-puff-jastuk-smajli-lila.webp',
 			'alt'             => 'Lila Cuddle Puff jastuk Smajli u obliku cveta sa krem licem i vezenim osmehom, na sofi pored lila karirastog jastuka',
 			'short'           => 'Mekani plišani jastuk u obliku cveta sa vezenim nasmejanim licem, u nežnoj lila boji. Za sofu, fotelju, krevet ili dečiju sobu.',

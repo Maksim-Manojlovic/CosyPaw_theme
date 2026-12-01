@@ -404,7 +404,7 @@ export class BundleBuilder {
 		const reduce =
 			window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		requestAnimationFrame(() => {
-			const header = document.querySelector('.site-header');
+			const header = document.querySelector('.site-top') || document.querySelector('.site-header');
 			let offset = header ? header.getBoundingClientRect().height : 0;
 			if (document.body.classList.contains('admin-bar')) offset += 32;
 			const top = el.getBoundingClientRect().top + window.pageYOffset - offset - 16;

@@ -57,6 +57,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class ProductLine {
 
 	/**
+	 * Theme directory of the swatch heads (an item's optional `head`, a round
+	 * crop of its photograph shown in place of the colour dot). '' for a line
+	 * that has none.
+	 */
+	protected const HEAD_DIR = '';
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -340,10 +347,26 @@ abstract class ProductLine {
 
 			$row['color']                   = self::translate( (string) ( $item['color'] ?? '' ) );
 			$row['swatch']                  = (string) ( $item['swatch'] ?? '' );
+			$row['head']                    = static::head_url( (string) ( $item['head'] ?? '' ) );
 			$groups[ $group ]['variants'][] = $row;
 		}
 
 		return array_values( $groups );
+	}
+
+	/**
+	 * URL of a swatch head under HEAD_DIR, or '' when the line or the item has
+	 * none (the dot is shown then).
+	 *
+	 * @param string $file File name under HEAD_DIR.
+	 * @return string
+	 */
+	public static function head_url( string $file ): string {
+		if ( '' === $file || '' === static::HEAD_DIR ) {
+			return '';
+		}
+
+		return get_template_directory_uri() . '/' . static::HEAD_DIR . $file;
 	}
 
 	/**

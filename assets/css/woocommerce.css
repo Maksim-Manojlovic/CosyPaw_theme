@@ -978,6 +978,20 @@
 	outline-offset: 5px;
 }
 
+/* A pillow colour: a round crop of its photograph in place of the dot, a size
+   up so the face reads. Same ring when picked. */
+.bundle-swatch--head {
+	width: 48px;
+	height: 48px;
+}
+
+.bundle-swatch__dot--head {
+	width: 38px;
+	height: 38px;
+	object-fit: cover;
+	background: #fff;
+}
+
 /* Shapes: the row is the button that opens them. */
 .bundle-slot__summary {
 	display: flex;

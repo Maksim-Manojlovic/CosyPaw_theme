@@ -27,6 +27,10 @@ export class MotifColours {
 		const input = event.target;
 		if (!(input instanceof HTMLInputElement) || input.type !== 'radio' || !input.checked) return;
 
+		// "Izaberi boju: Roze" — the name is the label's title.
+		const current = this.card.querySelector('[data-swatch-current]');
+		if (current) current.textContent = input.closest('label')?.title || '';
+
 		if (this.img && input.dataset.image) {
 			this.img.src = input.dataset.image;
 			if (input.dataset.srcset) {

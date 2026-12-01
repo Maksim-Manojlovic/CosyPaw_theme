@@ -478,6 +478,19 @@ h1, h2, h3, h4 {
 	opacity: 0.6;
 }
 
+/* "Izaberi boju: Bež" — the colour on show, after a swatch row's legend
+   (product pages and the penguin's card). Empty while nothing is picked. */
+.swatch-current {
+	color: var(--ink);
+	font-weight: 700;
+}
+
+.swatch-current:not(:empty)::before {
+	content: ": ";
+	color: var(--muted);
+	font-weight: 600;
+}
+
 /* ---------- Header / nav ---------- */
 /* The marquee and the nav stick together, so the bar stays in view while the
    page scrolls. The header is still the containing block of the phone menu

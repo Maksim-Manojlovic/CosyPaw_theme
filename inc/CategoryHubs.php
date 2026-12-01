@@ -205,7 +205,79 @@ final class CategoryHubs {
 			}
 		}
 
+		return $this->product_trail( $links );
+	}
+
+	/**
+	 * On a product page Yoast's trail ran Home › Prodavnica (/shop/, now
+	 * noindexed) › the product, under the name its index stored — which can be
+	 * another language's, if an English admin session built it. The shop
+	 * crumb becomes the product's hub (or goes, without one), and the last
+	 * crumb carries the product's name as this page prints it.
+	 *
+	 * @param array<int,mixed> $links Yoast's trail.
+	 * @return array<int,mixed>
+	 */
+	private function product_trail( array $links ): array {
+		if ( ! function_exists( 'is_singular' ) || ! is_singular( 'product' ) ) {
+			return $links;
+		}
+
+		$product_id = (int) get_queried_object_id();
+		$shop       = function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : '';
+		$hub        = $this->product_hub( $product_id );
+
+		foreach ( $links as $i => $link ) {
+			if ( ! is_array( $link ) || '' === $shop || untrailingslashit( (string) ( $link['url'] ?? '' ) ) !== untrailingslashit( $shop ) ) {
+				continue;
+			}
+
+			if ( null === $hub ) {
+				unset( $links[ $i ] );
+			} else {
+				$links[ $i ] = array(
+					'url'  => $hub['url'],
+					'text' => $hub['label'],
+				);
+			}
+		}
+
+		$links = array_values( $links );
+		$last  = count( $links ) - 1;
+		if ( $last > 0 && is_array( $links[ $last ] ) && $product_id > 0 ) {
+			$links[ $last ]['text'] = (string) get_the_title( $product_id );
+		}
+
 		return $links;
+	}
+
+	/**
+	 * The hub a product's categories belong to, or null.
+	 *
+	 * @param int $product_id Product id.
+	 * @return array{url:string,label:string}|null
+	 */
+	private function product_hub( int $product_id ): ?array {
+		$terms = $product_id > 0 ? get_the_terms( $product_id, self::TAXONOMY ) : false;
+
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			if ( ! $term instanceof \WP_Term ) {
+				continue;
+			}
+
+			$slug = (string) $term->slug;
+			if ( ! isset( self::HUBS[ $slug ] ) && ! empty( $term->parent ) ) {
+				$parent = get_term( (int) $term->parent, self::TAXONOMY );
+				$slug   = $parent instanceof \WP_Term ? (string) $parent->slug : $slug;
+			}
+
+			$hub = $this->hub( $slug );
+			if ( null !== $hub ) {
+				return $hub;
+			}
+		}
+
+		return null;
 	}
 
 	/**

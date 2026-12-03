@@ -768,6 +768,9 @@ $sr_source = array(
 	'Prikazuj popup i dodaj poklone u korpu'                                                  => array( 'Show the popup and add the gifts to the cart', 'Показывать всплывающее окно и добавлять подарки в корзину' ),
 	'Pokloni uz porudžbinu od 1.490, 2.500 i 3.500 RSD. Akcija se sama završava %s; ovde je možete ugasiti ranije.' => array( 'Gifts with orders from 1.490, 2.500 and 3.500 RSD. The offer ends by itself on %s; you can switch it off earlier here.', 'Подарки к заказам от 1.490, 2.500 и 3.500 RSD. Акция завершится сама %s; здесь её можно выключить раньше.' ),
 	'Svi pokloni su vaši: %s.'                                                              => array( 'Every gift is yours: %s.', 'Все подарки ваши: %s.' ),
+	// The shop page (Theme\ShopLoop).
+	'Ručno šiveni peškiri, Cuddle Puff jastuci i pokloni koji greju. Izaberite kolekciju ili pogledajte sve.' => array( 'Hand-sewn towels, Cuddle Puff pillows and gifts that warm the heart. Pick a collection or browse them all.', 'Полотенца ручной работы, подушки Cuddle Puff и подарки, которые согревают. Выберите коллекцию или смотрите всё.' ),
+	'Kolekcije'                                                                               => array( 'Collections', 'Коллекции' ),
 );
 
 // English-source msgid => [ serbian, russian ].

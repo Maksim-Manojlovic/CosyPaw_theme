@@ -1142,6 +1142,12 @@ final class BlackFriday {
 
 		$on_till = ( function_exists( 'is_cart' ) && is_cart() ) || ( function_exists( 'is_checkout' ) && is_checkout() );
 
+		// Over the shop it hid the very products it is about before a single
+		// one was seen. There it waits for the launcher, or for the strip
+		// above the loop (ShopLoop::intro()); it still opens on its own on
+		// the next page that is not a list of products.
+		$browsing = ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() );
+
 		$steps = '';
 		foreach ( $this->step_labels() as $step => $label ) {
 			$steps .= sprintf(
@@ -1190,7 +1196,7 @@ final class BlackFriday {
 					'<p class="gift-popup__fine">%15$s</p>' .
 				'</div>' .
 			'</dialog>',
-			$on_till ? '0' : '1',
+			$on_till || $browsing ? '0' : '1',
 			esc_attr( self::PROMO_ID ),
 			esc_url( \WC_AJAX::get_endpoint( self::AJAX_ACTION ) ),
 			esc_attr__( 'Izabrano ✓', 'cosypaw' ),

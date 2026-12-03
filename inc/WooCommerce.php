@@ -908,9 +908,11 @@ final class WooCommerce {
 		// Add a custom CSS class to every loop "add to cart" button.
 		add_filter( 'woocommerce_loop_add_to_cart_args', array( $this, 'loop_add_to_cart_args' ), 10, 2 );
 
-		// Tune products-per-row / per-page for the grid layout.
-		add_filter( 'loop_shop_columns', static fn(): int => 3 );
-		add_filter( 'loop_shop_per_page', static fn(): int => 12 );
+		// Tune products-per-row / per-page for the grid layout. The grid itself
+		// is CSS (two, three or four across by width); 24 fills whole rows at
+		// every one of those.
+		add_filter( 'loop_shop_columns', static fn(): int => 4 );
+		add_filter( 'loop_shop_per_page', static fn(): int => 24 );
 
 		// Related products: 3 across, 3 total — matches the motif grid rhythm.
 		add_filter( 'woocommerce_output_related_products_args', array( $this, 'related_products_args' ) );

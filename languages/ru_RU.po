@@ -2027,6 +2027,12 @@ msgstr "Подарки к заказам от 1.490, 2.500 и 3.500 RSD. Акц�
 msgid "Svi pokloni su vaši: %s."
 msgstr "Все подарки ваши: %s."
 
+msgid "Ručno šiveni peškiri, Cuddle Puff jastuci i pokloni koji greju. Izaberite kolekciju ili pogledajte sve."
+msgstr "Полотенца ручной работы, подушки Cuddle Puff и подарки, которые согревают. Выберите коллекцию или смотрите всё."
+
+msgid "Kolekcije"
+msgstr "Коллекции"
+
 msgid "Nothing found."
 msgstr "Ничего не найдено."
 

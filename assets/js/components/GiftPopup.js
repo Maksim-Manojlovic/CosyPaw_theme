@@ -73,7 +73,9 @@ export class GiftPopup {
 	 * pill stays.
 	 */
 	tuckBesideHero() {
-		const hero = document.querySelector('.bf-hero');
+		// The shop's own strip (.shop-promo) opens the same picker, so the
+		// pill steps aside beside it too.
+		const hero = document.querySelector('.bf-hero, .shop-promo');
 		if (!hero || !this.fab || !('IntersectionObserver' in window)) return;
 
 		new IntersectionObserver((entries) => {

@@ -1450,6 +1450,26 @@ h1, h2, h3, h4 {
 	}
 }
 
+/* Over a list of products on a phone the pill sat on the cards of the left
+   column; the round icon alone covers less of them. */
+@media (max-width: 699px) {
+	body.post-type-archive-product .gift-fab,
+	body.tax-product_cat .gift-fab,
+	body.tax-product_tag .gift-fab {
+		padding: 6px;
+	}
+
+	body.post-type-archive-product .gift-fab__text,
+	body.tax-product_cat .gift-fab__text,
+	body.tax-product_tag .gift-fab__text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+
 .gift-popup {
 	width: min(560px, calc(100vw - 32px));
 	max-width: none;

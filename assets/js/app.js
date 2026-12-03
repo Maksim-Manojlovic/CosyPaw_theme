@@ -19,6 +19,7 @@ import { CartUpsell } from './components/CartUpsell.js';
 import { CartQuantity } from './components/CartQuantity.js';
 import { BundlePicker } from './components/BundlePicker.js';
 import { MotifColours } from './components/MotifColours.js';
+import { LoopSwatches } from './components/LoopSwatches.js';
 import { ColourSwatches } from './components/ColourSwatches.js';
 import { GalleryThumbs } from './components/GalleryThumbs.js';
 import { GiftPopup } from './components/GiftPopup.js';
@@ -90,6 +91,10 @@ const boot = () => {
 	});
 	document.querySelectorAll('[data-colour-swatches]').forEach((swatches) => {
 		new ColourSwatches(swatches);
+	});
+	// A shop card that stands for every colour of a design.
+	document.querySelectorAll('[data-loop-swatches]').forEach((row) => {
+		new LoopSwatches(row);
 	});
 
 	// A product gallery's thumbnail strip, which has to scroll by touch.

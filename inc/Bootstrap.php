@@ -224,6 +224,13 @@ final class Bootstrap {
 	private ?CategoryHubs $category_hubs = null;
 
 	/**
+	 * The shop page and its cards: one card per design (WooCommerce only).
+	 *
+	 * @var ShopLoop|null
+	 */
+	private ?ShopLoop $shop_loop = null;
+
+	/**
 	 * Bundle ⇄ part links and the related-products ring (WooCommerce only).
 	 *
 	 * @var ProductLinks|null
@@ -324,6 +331,10 @@ final class Bootstrap {
 
 			// Breadcrumbs and category links lead to the landing pages.
 			$this->category_hubs = new CategoryHubs();
+
+			// One card per design in the shop, a range line over its name,
+			// the ranges above the loop.
+			$this->shop_loop = new ShopLoop();
 
 			// A bundle links its parts, a part its bundles; related products
 			// walk the category ring instead of a shuffle.

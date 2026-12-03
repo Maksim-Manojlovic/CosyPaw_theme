@@ -2027,3 +2027,9 @@ msgstr "Gifts with orders from 1.490, 2.500 and 3.500 RSD. The offer ends by its
 msgid "Svi pokloni su vaši: %s."
 msgstr "Every gift is yours: %s."
 
+msgid "Ručno šiveni peškiri, Cuddle Puff jastuci i pokloni koji greju. Izaberite kolekciju ili pogledajte sve."
+msgstr "Hand-sewn towels, Cuddle Puff pillows and gifts that warm the heart. Pick a collection or browse them all."
+
+msgid "Kolekcije"
+msgstr "Collections"
+

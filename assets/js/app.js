@@ -16,6 +16,7 @@ import { Marquee } from './components/Marquee.js';
 import { CartDrawer } from './components/CartDrawer.js';
 import { InViewVideo } from './components/InViewVideo.js';
 import { CartUpsell } from './components/CartUpsell.js';
+import { CheckoutUpsell } from './components/CheckoutUpsell.js';
 import { CartQuantity } from './components/CartQuantity.js';
 import { BundlePicker } from './components/BundlePicker.js';
 import { MotifColours } from './components/MotifColours.js';
@@ -69,9 +70,17 @@ const boot = () => {
 	// The cart / checkout package offer: its motif strip, and the re-render
 	// that keeps it in step with WooCommerce's AJAX cart. Those two views load
 	// no entry of their own beyond this one, so it boots from here.
-	document.querySelectorAll('[data-upsell-panel]').forEach((slot) => {
-		new CartUpsell(slot);
-	});
+	//
+	// The checkout's strip lives under the form and is redrawn by the order
+	// review's own refresh, so it gets the component that adds over AJAX
+	// instead of the cart's re-render.
+	if (document.querySelector('form.checkout')) {
+		new CheckoutUpsell();
+	} else {
+		document.querySelectorAll('[data-upsell-panel]').forEach((slot) => {
+			new CartUpsell(slot);
+		});
+	}
 
 	// The cart's quantity fields, which post themselves now that the update
 	// button is hidden.

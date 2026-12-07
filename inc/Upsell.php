@@ -112,12 +112,21 @@ final class Upsell {
 		// which is the order the stacked grid then reads top to bottom.
 		add_action( 'woocommerce_cart_collaterals', array( $this, 'cart_panel' ), 20 );
 
-		// Above the checkout form, not above the Place order button. The offer
-		// is a link, and following a link from the middle of a half-typed
-		// checkout costs the buyer their address — a nudge that expensive is
-		// not worth the towel it sells. Here it is read before any typing has
-		// started, when leaving costs nothing.
-		add_action( 'woocommerce_before_checkout_form', array( $this, 'checkout_panel' ), 5 );
+		// Under the checkout form, not above it. Above, the strip and the gift
+		// ladder together pushed the first field below the fold on a phone,
+		// and the form is what the buyer came to this page to fill in. Down
+		// here the offer is read by whoever scrolls past the order.
+		//
+		// The tiles are still links, and following one reloads the page and
+		// drops a half-typed name and phone. CheckoutUpsell.js adds the towel
+		// over AJAX instead and asks the checkout to refresh, so the form is
+		// never left; the link is only what a visitor without script gets.
+		add_action( 'woocommerce_after_checkout_form', array( $this, 'checkout_panel' ), 5 );
+
+		// The refresh that follows an add (or any change to the order) brings
+		// a fresh strip back with it: the towel just added leaves the rail, and
+		// the next-towel price moves on.
+		add_filter( 'woocommerce_update_order_review_fragments', array( $this, 'checkout_fragment' ) );
 
 		// An empty cart offers one thing: a link back to the shop. The towels
 		// themselves answer better than a link to the page that lists them.
@@ -327,6 +336,25 @@ final class Upsell {
 	 */
 	public function checkout_panel(): void {
 		$this->panel( self::STAY_CHECKOUT, false );
+	}
+
+	/**
+	 * The checkout strip, as an order-review fragment.
+	 *
+	 * The slot is printed even when it is empty, so the key always has an
+	 * element on the page to replace.
+	 *
+	 * @param mixed $fragments Fragments (selector => HTML).
+	 * @return array<string,string>
+	 */
+	public function checkout_fragment( $fragments ): array {
+		$fragments = is_array( $fragments ) ? $fragments : array();
+
+		ob_start();
+		$this->checkout_panel();
+		$fragments['div[data-upsell-panel]'] = (string) ob_get_clean();
+
+		return $fragments;
 	}
 
 	/**

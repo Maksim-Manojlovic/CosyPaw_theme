@@ -594,6 +594,30 @@ final class UpsellTest extends TestCase {
 	}
 
 	/**
+	 * The checkout strip rides the order review's refresh, so a towel added
+	 * from it leaves the rail without a reload.
+	 */
+	public function test_the_checkout_strip_is_an_order_review_fragment(): void {
+		$this->cart = new \WC_Cart(
+			array(
+				array(
+					'product_id' => self::MOTIF_ID,
+					'quantity'   => 2,
+					'data'       => new \WC_Product( 'Žirafa', (string) self::LIVE_PRICES['solo'], true, self::MOTIF_ID ),
+				),
+			)
+		);
+
+		$pricing   = new BundlePricing( 'cosypaw', new Catalog() );
+		$upsell    = new Upsell( 'cosypaw', $pricing, new Catalog() );
+		$fragments = $upsell->checkout_fragment( array( 'keep' => 'x' ) );
+
+		$this->assertSame( 'x', $fragments['keep'] );
+		$this->assertStringStartsWith( '<div class="cosypaw-upsell-slot" data-upsell-panel>', $fragments['div[data-upsell-panel]'] );
+		$this->assertStringContainsString( Upsell::STAY_PARAM . '=' . Upsell::STAY_CHECKOUT, $fragments['div[data-upsell-panel]'] );
+	}
+
+	/**
 	 * The thank-you page offers the rest of the range — never the towel the
 	 * order it is confirming already contains.
 	 */

@@ -2118,6 +2118,12 @@
 	transition: box-shadow 0.15s ease;
 }
 
+/* Adding over AJAX on the checkout (CheckoutUpsell.js). */
+.cosypaw-upsell__pick.is-busy {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
 .cosypaw-upsell__pick:hover,
 .cosypaw-upsell__pick:focus-visible {
 	box-shadow: inset 0 0 0 1.5px var(--color-border-control);
@@ -2621,6 +2627,99 @@
 
 	.gift-ladder__steps {
 		font-size: 12px;
+	}
+}
+
+/* The checkout's ladder: the same parts in about half the height, so the form
+   starts on the first screen. The button sits beside the sentence instead of
+   under the steps, and everything is a size smaller. */
+.gift-ladder--compact {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	column-gap: 14px;
+	align-items: center;
+	margin: 0 0 18px;
+	padding: 10px 14px 12px;
+	border-width: 1px;
+}
+
+.gift-ladder--compact .gift-ladder__eyebrow {
+	grid-column: 1;
+	justify-self: start;
+	margin: 0 0 4px;
+	padding: 2px 9px;
+	font-size: 10px;
+}
+
+.gift-ladder--compact .gift-ladder__status {
+	grid-column: 1;
+	margin: 0 0 8px;
+	font-size: 14px;
+	line-height: 1.35;
+}
+
+.gift-ladder--compact .gift-ladder__change {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	margin: 0 0 8px;
+	padding: 6px 14px;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.gift-ladder--compact .gift-ladder__bar,
+.gift-ladder--compact .gift-ladder__steps {
+	grid-column: 1 / -1;
+}
+
+.gift-ladder--compact .gift-ladder__bar {
+	height: 6px;
+}
+
+.gift-ladder--compact .gift-ladder__steps {
+	margin-top: 6px;
+	font-size: 12px;
+	line-height: 1.25;
+}
+
+.gift-ladder--compact .gift-ladder__step {
+	gap: 0;
+}
+
+.gift-ladder--compact .gift-ladder__step strong {
+	font-size: 12px;
+}
+
+/* On a phone the step labels wrapped to three lines each. The amounts stay,
+   under their thirds of the bar; the sentence names the next gift and the
+   button opens all of them. */
+@media (max-width: 560px) {
+	.gift-ladder--compact {
+		padding: 10px 12px;
+	}
+
+	/* The pill gets the whole first row, or it wraps beside the button. */
+	.gift-ladder--compact .gift-ladder__eyebrow {
+		grid-column: 1 / -1;
+	}
+
+	.gift-ladder--compact .gift-ladder__status {
+		font-size: 13px;
+	}
+
+	.gift-ladder--compact .gift-ladder__change {
+		grid-row: 2;
+		padding: 6px 12px;
+	}
+
+	/* Visually hidden, still read out. */
+	.gift-ladder--compact .gift-ladder__step span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
 	}
 }
 

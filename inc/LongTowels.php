@@ -39,7 +39,7 @@ final class LongTowels extends ProductLine {
 	/**
 	 * Bump when a product is added to ITEMS.
 	 */
-	public const VERSION = 1;
+	public const VERSION = 2;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -141,7 +141,14 @@ final class LongTowels extends ProductLine {
 	/**
 	 * Long description, shared by every colour.
 	 */
-	protected const DESCRIPTION = 'Peškir od mekane, upijajuće tkanine, sa vezenim medom, šapicom i natpisom GOODLUCK na tkanoj borduri. Dimenzije peškira su 50 cm x 25 cm. Duži je od peškira za ruke, pa je zgodan i za lice i kosu — na držaču pored lavaboa ili prebačen preko merdevina za peškire. Nežne boje lako se uklope u svako kupatilo, a stiže kao i ostali CosyPaw proizvodi: uz plaćanje pouzećem i dostavu širom Srbije.';
+	protected const DESCRIPTION = 'Peškir od mekane, upijajuće tkanine, sa vezenim medom, šapicom i natpisom GOODLUCK na tkanoj borduri. Dimenzije su 50 cm x 25 cm. Duži je od peškira za ruke, pa ga koristiš i za lice i kosu. Lepo stoji na držaču pored lavaboa ili prebačen preko merdevina za peškire. Šaljemo ga širom Srbije, uz plaćanje pouzećem.';
+
+	/**
+	 * See ProductLine::OLD_DESCRIPTIONS. The text before 2026-12-07.
+	 */
+	protected const OLD_DESCRIPTIONS = array(
+		'Peškir od mekane, upijajuće tkanine, sa vezenim medom, šapicom i natpisom GOODLUCK na tkanoj borduri. Dimenzije peškira su 50 cm x 25 cm. Duži je od peškira za ruke, pa je zgodan i za lice i kosu — na držaču pored lavaboa ili prebačen preko merdevina za peškire. Nežne boje lako se uklope u svako kupatilo, a stiže kao i ostali CosyPaw proizvodi: uz plaćanje pouzećem i dostavu širom Srbije.',
+	);
 
 	/**
 	 * The spec list under a long towel's summary.

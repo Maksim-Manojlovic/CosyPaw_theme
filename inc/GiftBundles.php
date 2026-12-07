@@ -46,7 +46,7 @@ final class GiftBundles extends ProductLine {
 	/**
 	 * Bump when a bundle is added to ITEMS.
 	 */
-	public const VERSION = 3;
+	public const VERSION = 4;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -343,7 +343,14 @@ final class GiftBundles extends ProductLine {
 	/**
 	 * Long description, shared by every bundle.
 	 */
-	protected const DESCRIPTION = 'Poklon paket CosyPaw: sve iz paketa stiže zajedno, u jednoj porudžbini, uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije. Svaki deo je isti kao kad ga kupuješ posebno — dečiji peškiri sa alkom za kačenje, peškiri sa vezenim medom, Cuddle Puff jastuci sa okicama i magične krpice od mikrofibera — samo složen za jednu priliku i jeftiniji u paketu.';
+	protected const DESCRIPTION = 'Poklon paket CosyPaw stiže u jednoj porudžbini, uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije. U njemu su isti proizvodi koje prodajemo i pojedinačno: dečiji peškiri sa alkom za kačenje, peškiri sa vezenim medom, Cuddle Puff jastuci i magične krpice od mikrofibera. Složeni su za jednu priliku, a u paketu su jeftiniji.';
+
+	/**
+	 * See ProductLine::OLD_DESCRIPTIONS. The text before 2026-12-07.
+	 */
+	protected const OLD_DESCRIPTIONS = array(
+		'Poklon paket CosyPaw: sve iz paketa stiže zajedno, u jednoj porudžbini, uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije. Svaki deo je isti kao kad ga kupuješ posebno — dečiji peškiri sa alkom za kačenje, peškiri sa vezenim medom, Cuddle Puff jastuci sa okicama i magične krpice od mikrofibera — samo složen za jednu priliku i jeftiniji u paketu.',
+	);
 
 	/**
 	 * Per-request memo of towel tiers.

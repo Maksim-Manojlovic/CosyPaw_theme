@@ -32,7 +32,7 @@ final class PenguinFamily extends ProductLine {
 	/**
 	 * Bump when a product is added to ITEMS.
 	 */
-	public const VERSION = 1;
+	public const VERSION = 2;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -88,7 +88,14 @@ final class PenguinFamily extends ProductLine {
 	/**
 	 * Long description.
 	 */
-	protected const DESCRIPTION = 'Porodica pingvina je šest mekanih peškira u obliku pingvina, po jedan u svakoj boji: plava, tamno plava, braon, roze, siva i tirkizna. Svaki pingvin ima vezeno lice sa žutim kljunom i belim stopalima, i alku za kačenje pored lavaboa, kade ili kuhinje. Odličan su poklon za dečiju sobu, za porodicu i za svakoga ko voli da u kupatilu ima malo osmeha — jer svaki član porodice dobija svog pingvina.';
+	protected const DESCRIPTION = 'Porodica pingvina je šest mekanih peškira u obliku pingvina, po jedan u svakoj boji: plava, tamno plava, braon, roze, siva i tirkizna. Svaki pingvin ima vezeno lice sa žutim kljunom i belim stopalima i alku za kačenje pored lavaboa, kade ili u kuhinji. Dobar je poklon za porodicu, jer svako dobije svog pingvina.';
+
+	/**
+	 * See ProductLine::OLD_DESCRIPTIONS. The text before 2026-12-07.
+	 */
+	protected const OLD_DESCRIPTIONS = array(
+		'Porodica pingvina je šest mekanih peškira u obliku pingvina, po jedan u svakoj boji: plava, tamno plava, braon, roze, siva i tirkizna. Svaki pingvin ima vezeno lice sa žutim kljunom i belim stopalima, i alku za kačenje pored lavaboa, kade ili kuhinje. Odličan su poklon za dečiju sobu, za porodicu i za svakoga ko voli da u kupatilu ima malo osmeha — jer svaki član porodice dobija svog pingvina.',
+	);
 
 	/**
 	 * The spec list under the package's summary.

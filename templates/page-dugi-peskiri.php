@@ -89,7 +89,7 @@ $cosypaw_collection = \Theme\Pages::url( 'motivi' );
 		<div class="seo-copy__body">
 			<p><?php esc_html_e( 'Ovo je peškir koji uzmeš svakog jutra: za lice posle umivanja, za ruke pored lavaboa i za kosu posle tuširanja. Duži je od peškira za ruke, pa jednim potezom obrišeš i lice i kosu, a mekana, upijajuća tkanina brzo pokupi vodu.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Na tkanoj borduri izvezen je mali meda sa šapicom i natpis GOODLUCK — sitan detalj koji kupatilo čini toplijim. Krem, roze, plava i bež su nežne boje koje se lako uklope uz pločice, mermer ili drvo, a lepo stoje i kada ih kombinuješ.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Na tkanoj borduri je izvezen mali meda sa šapicom i natpis GOODLUCK. Ima ih u krem, roze, plavoj i bež boji, koje se lako uklope uz pločice, mermer ili drvo, a mogu i da se kombinuju.', 'cosypaw' ); ?></p>
 
 			<p>
 				<?php
@@ -97,20 +97,20 @@ $cosypaw_collection = \Theme\Pages::url( 'motivi' );
 					echo wp_kses(
 						sprintf(
 							/* translators: %s: link "dečije peškire u obliku životinja", to the motif collection. */
-							__( 'Ako tražiš peškir za lice ili peškir za ruke koji lepo izgleda i na držaču i na merdevinama za peškire, ovo je taj. A za najmlađe imamo i %s — ručno rađene, sa alkom za kačenje.', 'cosypaw' ),
+							__( 'Kao peškir za lice ili peškir za ruke lepo stoji i na držaču i na merdevinama za peškire. Za najmlađe imamo i ručno rađene %s, sa alkom za kačenje.', 'cosypaw' ),
 							'<a href="' . esc_url( $cosypaw_collection ) . '">' . esc_html__( 'dečije peškire u obliku životinja', 'cosypaw' ) . '</a>'
 						),
 						array( 'a' => array( 'href' => array() ) )
 					);
 				} else {
-					esc_html_e( 'Ako tražiš peškir za lice ili peškir za ruke koji lepo izgleda i na držaču i na merdevinama za peškire, ovo je taj.', 'cosypaw' );
+					esc_html_e( 'Kao peškir za lice ili peškir za ruke lepo stoji i na držaču i na merdevinama za peškire.', 'cosypaw' );
 				}
 				?>
 			</p>
 
 			<p>
 				<?php
-				esc_html_e( 'Peškiri stižu kao i ostali CosyPaw proizvodi — uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije.', 'cosypaw' );
+				esc_html_e( 'Peškire šaljemo širom Srbije za 2–4 dana, a plaćaš pouzećem.', 'cosypaw' );
 
 				// Only while free delivery is switched on — derived, like every
 				// other delivery claim on the site.

@@ -97,13 +97,13 @@ if ( null !== $cosypaw_dugonja ) {
 		</div>
 
 		<div class="seo-copy__body">
-			<p><?php esc_html_e( 'Cuddle Puff jastuk je onaj koji svi požele da zagrle. Rebrasta plišana tkanina mekana je na dodir, a punašni, prošiveni oblik čini ga udobnim kao jastuk za stolicu ili fotelju — u kuhinji, za radnim stolom ili u dnevnoj sobi.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Cuddle Puff je od rebrastog pliša, mekan i punašan, pa je udoban kao jastuk za stolicu ili fotelju. Koristi ga u kuhinji, za radnim stolom ili u dnevnoj sobi.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Biraš između pet oblika. Kružić ima talasaste ivice, a Kockasti je četvrtast, sa istim talasastim obrubom — oba imaju vezene okice, žuti kljunić, zeleni plišani listić i omčicu za kačenje. Cvetić je pravi mali cvet: punašne latice oko okrugle sredine u drugoj boji. Smajli je takođe cvet, ali mu je sredina vezeno nasmejano lice. Premium Šarenko je cvet sa pet šarenih latica i slatkim vezenim licem, sa srcem na stomaku. Kružić, Kockasti, Cvetić i Smajli dolaze u nežnim bojama — od roze i žute do sive, braon i lila.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Ima pet oblika. Kružić ima talasaste ivice, a Kockasti je četvrtast sa istim obrubom. Oba imaju vezene okice, žuti kljunić, zeleni listić i omčicu za kačenje. Cvetić ima punašne latice oko sredine u drugoj boji. Smajli je isti cvet, samo mu je na sredini vezeno nasmejano lice. Premium Šarenko ima pet šarenih latica, vezeno lice i srce na stomaku. Kružić, Kockasti, Cvetić i Smajli imaju po nekoliko nežnih boja.', 'cosypaw' ); ?></p>
 
 			<p><?php esc_html_e( 'Dugonja je dugi plišani jastuk od 100 cm za grljenje, spavanje na boku i odmor, od mekanog antialergijskog pliša koji zadržava oblik. Biraš svog drugara po glavici: lav Lavko, žuti mačak Žuća, sivi mačak Sivko ili roze prasence Slatkiš.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Kao ukrasni jastuk na sofi ili krevetu unose boju i osmeh, a u dečijoj sobi postaju plišani drug za maženje, čitanje i igru. Lepi su i kao poklon — za useljenje, rođendan ili bez povoda.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Na sofi ili krevetu služe kao ukrasni jastuk, a u dečijoj sobi brzo postanu plišani drug za maženje i igru. Dobar su i poklon za useljenje ili rođendan.', 'cosypaw' ); ?></p>
 
 			<p>
 				<?php
@@ -111,13 +111,13 @@ if ( null !== $cosypaw_dugonja ) {
 					echo wp_kses(
 						sprintf(
 							/* translators: %s: link "peškirima sa vezenim medom", to the long towel page. */
-							__( 'Cuddle Puff jastuke šaljemo kao i ostale CosyPaw proizvode — uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije. Uz jastuk lepo idu i naši mekani proizvodi za kupatilo, poput %s.', 'cosypaw' ),
+							__( 'Jastuke šaljemo širom Srbije za 2–4 dana, a plaćaš pouzećem. Uz jastuk lepo ide i nešto za kupatilo, recimo jedan od %s.', 'cosypaw' ),
 							'<a href="' . esc_url( $cosypaw_long ) . '">' . esc_html__( 'peškira sa vezenim medom', 'cosypaw' ) . '</a>'
 						),
 						array( 'a' => array( 'href' => array() ) )
 					);
 				} else {
-					esc_html_e( 'Cuddle Puff jastuke šaljemo kao i ostale CosyPaw proizvode — uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije.', 'cosypaw' );
+					esc_html_e( 'Jastuke šaljemo širom Srbije za 2–4 dana, a plaćaš pouzećem.', 'cosypaw' );
 				}
 
 				// Only while free delivery is switched on — derived, like every

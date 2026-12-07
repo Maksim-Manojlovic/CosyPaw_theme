@@ -165,11 +165,11 @@ $cosypaw_home_link = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html_
 		</div>
 
 		<div class="seo-copy__body">
-			<p><?php esc_html_e( 'Dečiji peškiri u obliku životinja su mnogo više od običnog tekstila za kupatilo. Kad dete vidi omiljenog drugara kako ga čeka na kuki, baš na njegovoj visini, pranje ruku prestaje da bude obaveza i postaje igra.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Dečiji peškir u obliku životinje visi na kuki na visini deteta. Kad ga tamo čeka omiljeni drugar, dete lakše samo opere i obriše ruke.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Zato je peškir za ruke zeka jedan od najomiljenijih: mekan je, prijateljski i deca ga odmah prepoznaju. Sovica podseća na mirne večernje rutine, a panda i kapibarica unose malo smeha u svako jutro.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Peškir za ruke zeka deca odmah prepoznaju, pa je među najomiljenijima. Sovica lepo ide uz večernje kupanje, a panda i kapibarica uz jutarnje umivanje.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Svi peškiri su od plišane mikrofibre, nežne prema koži, koja se brzo suši i ostaje meka i posle mnogo pranja. Alka za kačenje drži peškir uvek nadohvat ruke, pa dete samo briše ruke i gradi higijenske navike koje ostaju. Svaki je šiven ručno, pa nema dva potpuno ista — baš kao ni dece.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Svi su od plišane mikrofibre koja je nežna prema koži, brzo se suši i ostaje meka i posle mnogo pranja. Zbog alke je peškir uvek nadohvat ruke, pa se dete navikne da samo briše ruke. Šijemo ih ručno, pa ni dva nisu potpuno ista.', 'cosypaw' ); ?></p>
 
 			<p>
 				<?php
@@ -195,7 +195,7 @@ $cosypaw_home_link = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html_
 					echo wp_kses(
 						sprintf(
 							/* translators: %s: link "poklon setove peškira", to the gift-set page. */
-							__( 'Tražiš poklon za bebu ili dete? Pogledaj naše %s — spakovane u CosyPaw kutiju, spremne za predaju.', 'cosypaw' ),
+							__( 'Za poklon za bebu ili dete pogledaj naše %s. Stižu spakovani u CosyPaw kutiju, pa ne moraš ništa da pakuješ.', 'cosypaw' ),
 							'<a href="' . esc_url( $cosypaw_gifts_href ) . '">' . esc_html__( 'poklon setove peškira', 'cosypaw' ) . '</a>'
 						),
 						array( 'a' => array( 'href' => array() ) )

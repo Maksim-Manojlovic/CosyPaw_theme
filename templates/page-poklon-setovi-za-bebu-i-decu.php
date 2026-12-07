@@ -153,9 +153,9 @@ $cosypaw_motifs_href = \Theme\Pages::url( 'motivi' );
 		</div>
 
 		<div class="seo-copy__body">
-			<p><?php esc_html_e( 'Pronaći unikatan poklon nije lako, ali poklon set peškira za bebu to rešava jednostavno: praktičan je, lep i pamti se. Svaki set stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, spreman da se preda bez dodatnog pakovanja.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Poklon set peškira za bebu je unikatan poklon koji se koristi svaki dan. Stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, tako da ga predaješ bez dodatnog pakovanja.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Bilo da biraš poklon set za bebu za krštenje, poklon za rođenje bebe — devojčica ili dečak — ili poklone za prvi rođendan, roditelji će peškire koristiti svaki dan. Svaki put kad vide drugara na kuki, na dečijoj visini, setiće se tvog gesta. Kao poklon za baby shower naši setovi su posebno omiljeni, jer spajaju lepo i korisno.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Set je dobar poklon za krštenje, poklon za rođenje bebe (devojčice ili dečaka), za prvi rođendan ili kao poklon za baby shower. Peškir visi na kuki na dečijoj visini, pa roditelji tvoj poklon vide svaki dan.', 'cosypaw' ); ?></p>
 
 			<p>
 				<?php

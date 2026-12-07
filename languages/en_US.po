@@ -245,26 +245,26 @@ msgstr "Children’s microfiber towel, %s shape"
 msgid "O našim peškirima"
 msgstr "About our towels"
 
-msgid "Ručno rađeni peškiri za decu — i za šape"
-msgstr "Handmade towels for children — and for paws"
+msgid "Ručno rađeni peškiri za decu i za šape"
+msgstr "Handmade towels for children and for paws"
 
-msgid "Tražiš dečije peškire koji su mekani, upijajući i dovoljno slatki da dete samo poželi da obriše ruke? CosyPaw peškiri od mikrofibera šiju se ručno, jedan po jedan. Plišana mikrofibra je nežna prema dečijoj koži, upija u trenu, brzo se suši i ostaje meka i posle mnogo pranja."
-msgstr "Looking for children’s towels that are soft, absorbent and cute enough that a child wants to dry their hands? CosyPaw microfiber towels are sewn by hand, one at a time. Plush microfiber is gentle on a child’s skin, absorbs in an instant, dries fast and stays soft wash after wash."
+msgid "CosyPaw dečije peškire od mikrofibera šijemo ručno, jedan po jedan. Plišana mikrofibra je nežna prema dečijoj koži, brzo upija vodu i brzo se suši, a ostaje meka i posle mnogo pranja."
+msgstr "We sew CosyPaw children’s microfiber towels by hand, one at a time. Plush microfiber is gentle on a child’s skin, soaks up water and dries quickly, and stays soft after many washes."
 
-msgid "Svaki peškir ima alku za kačenje, pa visi na dečijoj visini — pored lavaboa, na kuki ili na vratima. Kad na kuki čeka drugar, pranje ruku postaje igra, a dete samo bira svoj peškir i samo ga koristi. Izaberi između %1$s: životinjice poput zeke, sove, pande i kapibare, zalogajčići i cvetići."
-msgstr "Every towel has a hanging loop, so it hangs at a child’s height — by the sink, on a hook or on a door. When a friend is waiting on the hook, washing hands becomes a game, and the child picks and uses their own towel. Choose from %1$s: little animals like the bunny, owl, panda and capybara, treats and flowers."
+msgid "Svaki peškir ima alku, pa može da visi na dečijoj visini, pored lavaboa ili na vratima. Kad na kuki visi zeka ili sova, deca rado sama brišu ruke. Trenutno imamo %1$s: životinjice (zeka, sova, panda, kapibara), zalogajčiće i cvetiće."
+msgstr "Every towel has a loop, so it can hang at a child’s height, next to the sink or on a door. When a bunny or an owl hangs on the hook, children happily dry their hands on their own. Right now we have %1$s: animals (bunny, owl, panda, capybara), treats and flowers."
 
 msgid "%d oblika dečijih peškira"
 msgstr "%d children’s towel shapes"
 
-msgid "CosyPaw peškiri su i %1$s — za rođenje bebe, krštenje, prvi rođendan ili bebi šauer. Svaki paket stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, a ručno rađene peškire šaljemo širom Srbije."
-msgstr "CosyPaw towels are also %1$s — for a new baby, a christening, a first birthday or a baby shower. Every package arrives in a CosyPaw box, with a welcome note and a hint of lavender, and we ship our handmade towels all across Serbia."
+msgid "Peškiri su i %1$s, za rođenje bebe, krštenje, prvi rođendan ili bebi šauer. Pakujemo ih u CosyPaw kutiju sa porukom i mirisom lavande i šaljemo širom Srbije."
+msgstr "The towels also make %1$s, for a new baby, a christening, a first birthday or a baby shower. We pack them in a CosyPaw box with a note and a scent of lavender and ship them across Serbia."
 
 msgid "praktičan poklon za bebu i decu"
 msgstr "a practical gift for babies and children"
 
-msgid "A kako ime CosyPaw kaže, nisu samo za decu: mnogi ih drže pored vrata kao peškir za pse, za brisanje šapa posle šetnje. Mikrofibra brzo upije vlagu i blato, a peškir se pere u mašini na 40°C."
-msgstr "And as the name CosyPaw says, they are not just for children: many people keep one by the door as a dog towel, for wiping paws after a walk. Microfiber soaks up damp and mud quickly, and the towel goes in the washing machine at 40°C."
+msgid "Paw u imenu nije slučajno. Mnogi ih drže pored vrata kao peškir za pse i brišu šape posle šetnje. Mikrofibra brzo pokupi vlagu i blato, a peškir posle toga ide u mašinu na 40°C."
+msgstr "The “paw” in the name is no accident. Many people keep them by the door as a dog towel and wipe paws after a walk. Microfiber quickly picks up moisture and mud, and the towel then goes in the machine at 40°C."
 
 msgid "Putanja"
 msgstr "Breadcrumb"
@@ -311,14 +311,14 @@ msgstr "Why shapes"
 msgid "Dečija higijena kroz igru"
 msgstr "Children’s hygiene through play"
 
-msgid "Dečiji peškiri u obliku životinja su mnogo više od običnog tekstila za kupatilo. Kad dete vidi omiljenog drugara kako ga čeka na kuki, baš na njegovoj visini, pranje ruku prestaje da bude obaveza i postaje igra."
-msgstr "Children’s towels in animal shapes are much more than ordinary bathroom textiles. When a child sees a favourite friend waiting on the hook, right at their height, washing hands stops being a chore and becomes a game."
+msgid "Dečiji peškir u obliku životinje visi na kuki na visini deteta. Kad ga tamo čeka omiljeni drugar, dete lakše samo opere i obriše ruke."
+msgstr "A children’s towel in an animal shape hangs on a hook at the child’s height. When a favourite friend is waiting there, a child finds it easier to wash and dry their hands alone."
 
-msgid "Zato je peškir za ruke zeka jedan od najomiljenijih: mekan je, prijateljski i deca ga odmah prepoznaju. Sovica podseća na mirne večernje rutine, a panda i kapibarica unose malo smeha u svako jutro."
-msgstr "That is why the bunny hand towel is one of the favourites: it is soft, friendly and children recognise it at once. The little owl is a reminder of calm evening routines, while the panda and the capybara bring a little laughter to every morning."
+msgid "Peškir za ruke zeka deca odmah prepoznaju, pa je među najomiljenijima. Sovica lepo ide uz večernje kupanje, a panda i kapibarica uz jutarnje umivanje."
+msgstr "Children recognise the bunny hand towel straight away, so it is one of the favourites. The little owl suits the evening bath, and the panda and the capybara the morning wash."
 
-msgid "Svi peškiri su od plišane mikrofibre, nežne prema koži, koja se brzo suši i ostaje meka i posle mnogo pranja. Alka za kačenje drži peškir uvek nadohvat ruke, pa dete samo briše ruke i gradi higijenske navike koje ostaju. Svaki je šiven ručno, pa nema dva potpuno ista — baš kao ni dece."
-msgstr "Every towel is made of plush microfiber that is gentle on skin, dries quickly and stays soft wash after wash. The hanging loop keeps the towel always within reach, so the child dries their own hands and builds hygiene habits that last. Each one is sewn by hand, so no two are exactly alike — just like children."
+msgid "Svi su od plišane mikrofibre koja je nežna prema koži, brzo se suši i ostaje meka i posle mnogo pranja. Zbog alke je peškir uvek nadohvat ruke, pa se dete navikne da samo briše ruke. Šijemo ih ručno, pa ni dva nisu potpuno ista."
+msgstr "They are all made of plush microfiber that is gentle on skin, dries quickly and stays soft after many washes. Thanks to the loop the towel is always within reach, so a child gets used to drying their hands alone. We sew them by hand, so no two are exactly alike."
 
 msgid "Kako nastaju naši %s i šta sve stiže u paketu, pročitaj na početnoj strani."
 msgstr "How our %s are made, and everything that arrives in the package, is on the home page."
@@ -326,8 +326,8 @@ msgstr "How our %s are made, and everything that arrives in the package, is on t
 msgid "ručno rađeni peškiri"
 msgstr "handmade towels"
 
-msgid "Tražiš poklon za bebu ili dete? Pogledaj naše %s — spakovane u CosyPaw kutiju, spremne za predaju."
-msgstr "Looking for a gift for a baby or a child? See our %s — packed in a CosyPaw box, ready to hand over."
+msgid "Za poklon za bebu ili dete pogledaj naše %s. Stižu spakovani u CosyPaw kutiju, pa ne moraš ništa da pakuješ."
+msgstr "For a gift for a baby or a child, see our %s. They arrive packed in a CosyPaw box, so there is nothing left for you to wrap."
 
 msgid "poklon setove peškira"
 msgstr "towel gift sets"
@@ -374,11 +374,11 @@ msgstr "Why a CosyPaw gift"
 msgid "Unikatni pokloni za bebu i decu"
 msgstr "Unique gifts for babies and children"
 
-msgid "Pronaći unikatan poklon nije lako, ali poklon set peškira za bebu to rešava jednostavno: praktičan je, lep i pamti se. Svaki set stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, spreman da se preda bez dodatnog pakovanja."
-msgstr "Finding a unique gift is not easy, but a baby towel gift set makes it simple: it is practical, lovely and remembered. Every set arrives in a CosyPaw box, with a welcome note and a hint of lavender, ready to hand over without any extra wrapping."
+msgid "Poklon set peškira za bebu je unikatan poklon koji se koristi svaki dan. Stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, tako da ga predaješ bez dodatnog pakovanja."
+msgstr "A gift set of baby towels is a unique gift that gets used every day. It arrives in a CosyPaw box with a welcome note and a scent of lavender, so you can hand it over without extra wrapping."
 
-msgid "Bilo da biraš poklon set za bebu za krštenje, poklon za rođenje bebe — devojčica ili dečak — ili poklone za prvi rođendan, roditelji će peškire koristiti svaki dan. Svaki put kad vide drugara na kuki, na dečijoj visini, setiće se tvog gesta. Kao poklon za baby shower naši setovi su posebno omiljeni, jer spajaju lepo i korisno."
-msgstr "Whether you are choosing a baby gift set for a christening, a gift for a new baby — girl or boy — or first-birthday gifts, the parents will use the towels every day. Every time they see the friend on the hook, at a child’s height, they will remember your gesture. As a baby shower gift our sets are especially loved, because they are both lovely and useful."
+msgid "Set je dobar poklon za krštenje, poklon za rođenje bebe (devojčice ili dečaka), za prvi rođendan ili kao poklon za baby shower. Peškir visi na kuki na dečijoj visini, pa roditelji tvoj poklon vide svaki dan."
+msgstr "The set makes a good christening gift, a gift for a newborn (girl or boy), a first birthday present or a baby shower gift. The towel hangs on a hook at the child’s height, so the parents see your gift every day."
 
 msgid "dečijih peškira u obliku životinja"
 msgstr "children’s towels in animal shapes"
@@ -506,14 +506,14 @@ msgstr "Magic glass cloths"
 msgid "Kako da staklo zasija bez tragova"
 msgstr "How to make glass shine without streaks"
 
-msgid "Navlaži jednu krpu i dobro je iscedi — dovoljno je malo vode, bez sredstva za staklo."
-msgstr "Dampen one cloth and wring it out well — a little water is enough, no glass cleaner."
+msgid "Navlaži jednu krpu i dobro je iscedi. Dovoljno je malo vode, sredstvo za staklo ne treba."
+msgstr "Dampen one cloth and wring it out well. A little water is enough, no glass cleaner needed."
 
 msgid "Prebriši staklo ravnim potezima, odozgo nadole, da pokupiš mrlje i prašinu."
 msgstr "Wipe the glass in straight strokes, top to bottom, to lift smudges and dust."
 
-msgid "Drugom, suvom krpom ispoliraj površinu dok ne zasija — bez tragova i dlačica."
-msgstr "Polish the surface with the second, dry cloth until it shines — no streaks, no lint."
+msgid "Drugom, suvom krpom ispoliraj površinu dok ne zasija. Ne ostaju ni tragovi ni dlačice."
+msgstr "Polish the surface with the second, dry cloth until it shines. No streaks or lint are left."
 
 msgid "Zato je za prozore, ogledala i tuš kabine najpraktičniji %s: jedna za vlažno brisanje, druga za poliranje. Posle upotrebe operi ih u mašini na 40°C, bez omekšivača, da zadrže upijanje."
 msgstr "That is why the most practical choice for windows, mirrors and shower screens is %s: one for wiping damp, the other for polishing. After use, machine-wash them at 40°C without fabric softener so they stay absorbent."
@@ -530,17 +530,17 @@ msgstr "Streak-free cleaning"
 msgid "Kuhinjske krpe i krpe za staklo u jednoj"
 msgstr "Kitchen cloths and glass cloths in one"
 
-msgid "Želiš li da čišćenje bude brže, lakše i potpuno bez tragova? Magična krpa je upravo to. Ova mikrofiber krpa spaja mekoću, izdržljivost i praktičnost: kao kuhinjska krpa upija vodu sa radnih površina i sudova, a kao krpa za prašinu zadržava čestice umesto da ih razbacuje po vazduhu."
-msgstr "Have you ever wished cleaning were quicker, easier and completely streak-free? The magic cloth is exactly that. This microfiber cloth combines softness, durability and practicality: as a kitchen cloth it soaks up water from worktops and dishes, and as a dust cloth it holds on to particles instead of scattering them into the air."
+msgid "Magična krpa je mikrofiber krpa za celu kuću. Kao kuhinjska krpa upija vodu sa radnih površina i sudova, a kao krpa za prašinu zadržava čestice umesto da ih diže u vazduh."
+msgstr "The magic cloth is a microfiber cloth for the whole home. As a kitchen cloth it soaks up water from worktops and dishes, and as a dust cloth it holds on to particles instead of stirring them into the air."
 
-msgid "Posebno je dobra na staklu. Magične krpe za stakla ostavljaju blistav sjaj bez mrlja, tragova i dlačica, bez agresivnih hemijskih sredstava. Nisu samo za prozore: ista krpa za staklo briše ogledala u kupatilu, staklene vitrine, tuš kabine, pa i ekran televizora."
-msgstr "It is especially good on glass. Magic glass cloths leave a brilliant shine with no smudges, streaks or lint, and no harsh chemicals. They are not only for windows: the same glass cloth wipes bathroom mirrors, glass cabinets, shower screens and even a TV screen."
+msgid "Najbolje se pokaže na staklu. Magične krpe za stakla ostavljaju staklo bez mrlja i dlačica, i to bez hemije. Osim prozora, istom krpom za staklo možeš da obrišeš ogledalo u kupatilu, tuš kabinu ili ekran televizora."
+msgstr "It does best on glass. Magic glass cloths leave glass free of smudges and lint, with no chemicals. Besides windows, you can use the same glass cloth on the bathroom mirror, the shower cabin or the TV screen."
 
-msgid "Ako tražiš najbolju krpu za staklo, onu kakvu očekuješ od profesionalnih krpa za stakla, a da ostane i u kuhinji, ovo je ta. Krpe su višekratne, peru se u mašini na 40°C i zamenjuju gomilu papirnih ubrusa."
-msgstr "If you are looking for the best glass cloth — the kind you expect from professional glass cloths, that also earns its place in the kitchen — this is it. The cloths are reusable, machine-washable at 40°C and replace a pile of paper towels."
+msgid "Ako tražiš krpu za staklo kao kod profesionalnih krpa za stakla, a da može i u kuhinji, probaj ovu. Krpe se peru u mašini na 40°C i koriste iznova, pa trošiš mnogo manje papirnih ubrusa."
+msgstr "If you want a glass cloth like the professional ones that also works in the kitchen, try this one. The cloths go in the machine at 40°C and are reused, so you go through far fewer paper towels."
 
-msgid "Magične krpice šaljemo kao i %s peškire — u CosyPaw paketu, uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije."
-msgstr "We send the magic cloths just like %s towels — in a CosyPaw package, cash on delivery, delivered across Serbia in 2–4 days."
+msgid "Magične krpice pakujemo i šaljemo isto kao %s peškire: širom Srbije za 2–4 dana, uz plaćanje pouzećem."
+msgstr "We pack and ship the magic cloths just like %s towels: across Serbia in 2–4 days, cash on delivery."
 
 msgid "Dodaj ih uz paket peškira i lakše stigni do besplatne dostave preko %s."
 msgstr "Add them to a towel package and reach free delivery over %s more easily."
@@ -872,20 +872,20 @@ msgstr "Soft towels for face, hands and hair"
 msgid "Ovo je peškir koji uzmeš svakog jutra: za lice posle umivanja, za ruke pored lavaboa i za kosu posle tuširanja. Duži je od peškira za ruke, pa jednim potezom obrišeš i lice i kosu, a mekana, upijajuća tkanina brzo pokupi vodu."
 msgstr "This is the towel you reach for every morning: for your face after washing, your hands at the basin and your hair after a shower. It is longer than a hand towel, so one go dries both face and hair, and the soft, absorbent fabric takes up water quickly."
 
-msgid "Na tkanoj borduri izvezen je mali meda sa šapicom i natpis GOODLUCK — sitan detalj koji kupatilo čini toplijim. Krem, roze, plava i bež su nežne boje koje se lako uklope uz pločice, mermer ili drvo, a lepo stoje i kada ih kombinuješ."
-msgstr "A little teddy with a paw and the word GOODLUCK are embroidered on the woven border — a small detail that makes a bathroom feel warmer. Cream, pink, blue and beige are soft colours that sit easily with tiles, marble or wood, and look good mixed together too."
+msgid "Na tkanoj borduri je izvezen mali meda sa šapicom i natpis GOODLUCK. Ima ih u krem, roze, plavoj i bež boji, koje se lako uklope uz pločice, mermer ili drvo, a mogu i da se kombinuju."
+msgstr "The woven border is embroidered with a little teddy with a paw and the word GOODLUCK. They come in cream, pink, blue and beige, which fit easily with tiles, marble or wood, and can be mixed too."
 
-msgid "Ako tražiš peškir za lice ili peškir za ruke koji lepo izgleda i na držaču i na merdevinama za peškire, ovo je taj. A za najmlađe imamo i %s — ručno rađene, sa alkom za kačenje."
-msgstr "If you are looking for a face towel or hand towel that looks good on the rail and on a towel ladder alike, this is it. And for the little ones we also have %s — handmade towels with a hanging loop."
+msgid "Kao peškir za lice ili peškir za ruke lepo stoji i na držaču i na merdevinama za peškire. Za najmlađe imamo i ručno rađene %s, sa alkom za kačenje."
+msgstr "As a face towel or hand towel it looks good on a rail or on a towel ladder. For the youngest we also have handmade %s, with a hanging loop."
 
-msgid "Ako tražiš peškir za lice ili peškir za ruke koji lepo izgleda i na držaču i na merdevinama za peškire, ovo je taj."
-msgstr "If you are looking for a face towel or hand towel that looks good on the rail and on a towel ladder alike, this is it."
+msgid "Kao peškir za lice ili peškir za ruke lepo stoji i na držaču i na merdevinama za peškire."
+msgstr "As a face towel or hand towel it looks good on a rail or on a towel ladder."
 
 msgid "dečije peškire u obliku životinja"
 msgstr "children’s towels in animal shapes"
 
-msgid "Peškiri stižu kao i ostali CosyPaw proizvodi — uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije."
-msgstr "The towels arrive like every CosyPaw product — cash on delivery, delivered across Serbia in 2–4 days."
+msgid "Peškire šaljemo širom Srbije za 2–4 dana, a plaćaš pouzećem."
+msgstr "We ship the towels across Serbia in 2–4 days, cash on delivery."
 
 msgid "Poruči peškir"
 msgstr "Order a towel"
@@ -902,23 +902,23 @@ msgstr "Pillows for the home"
 msgid "Jastuk za stolicu, ukrasni jastuk i plišani drug u jednom"
 msgstr "A chair cushion, a decorative pillow and a plush friend in one"
 
-msgid "Cuddle Puff jastuk je onaj koji svi požele da zagrle. Rebrasta plišana tkanina mekana je na dodir, a punašni, prošiveni oblik čini ga udobnim kao jastuk za stolicu ili fotelju — u kuhinji, za radnim stolom ili u dnevnoj sobi."
-msgstr "A Cuddle Puff pillow is the one everyone wants to hug. The ribbed plush is soft to the touch, and the plump, quilted shape makes it a comfortable chair or armchair cushion — in the kitchen, at the desk or in the living room."
+msgid "Cuddle Puff je od rebrastog pliša, mekan i punašan, pa je udoban kao jastuk za stolicu ili fotelju. Koristi ga u kuhinji, za radnim stolom ili u dnevnoj sobi."
+msgstr "Cuddle Puff is made of ribbed plush, soft and chubby, so it is comfortable as a chair or armchair cushion. Use it in the kitchen, at your desk or in the living room."
 
-msgid "Biraš između pet oblika. Kružić ima talasaste ivice, a Kockasti je četvrtast, sa istim talasastim obrubom — oba imaju vezene okice, žuti kljunić, zeleni plišani listić i omčicu za kačenje. Cvetić je pravi mali cvet: punašne latice oko okrugle sredine u drugoj boji. Smajli je takođe cvet, ali mu je sredina vezeno nasmejano lice. Premium Šarenko je cvet sa pet šarenih latica i slatkim vezenim licem, sa srcem na stomaku. Kružić, Kockasti, Cvetić i Smajli dolaze u nežnim bojama — od roze i žute do sive, braon i lila."
-msgstr "You choose between five shapes. The round one has wavy edges, and the square one has the same wavy trim — both have embroidered eyes, a yellow beak, a green plush leaf and a hanging loop. The flower is a real little bloom: plump petals around a round centre in another colour. Smajli is a flower too, but its centre is an embroidered smiling face. The premium Šarenko is a flower with five colourful petals and a sweet embroidered face, with a heart on its tummy. The round, the square, the flower and Smajli come in soft colours — from pink and yellow to grey, brown and lilac."
+msgid "Ima pet oblika. Kružić ima talasaste ivice, a Kockasti je četvrtast sa istim obrubom. Oba imaju vezene okice, žuti kljunić, zeleni listić i omčicu za kačenje. Cvetić ima punašne latice oko sredine u drugoj boji. Smajli je isti cvet, samo mu je na sredini vezeno nasmejano lice. Premium Šarenko ima pet šarenih latica, vezeno lice i srce na stomaku. Kružić, Kockasti, Cvetić i Smajli imaju po nekoliko nežnih boja."
+msgstr "There are five shapes. The round one has wavy edges, and the square one has the same trim. Both have embroidered eyes, a yellow beak, a green leaf and a hanging loop. The flower has plump petals around a centre in another colour. Smajli is the same flower, only with an embroidered smiling face in the middle. Premium Šarenko has five colourful petals, an embroidered face and a heart on its tummy. The round, square, flower and Smajli pillows each come in several soft colours."
 
 msgid "Dugonja je dugi plišani jastuk od 100 cm za grljenje, spavanje na boku i odmor, od mekanog antialergijskog pliša koji zadržava oblik. Biraš svog drugara po glavici: lav Lavko, žuti mačak Žuća, sivi mačak Sivko ili roze prasence Slatkiš."
 msgstr "Dugonja is a long 100 cm plush pillow for hugging, sleeping on your side and resting, made of soft antiallergenic plush that keeps its shape. You pick your friend by its head: Lavko the lion, Žuća the ginger cat, Sivko the grey cat or Slatkiš the pink piglet."
 
-msgid "Kao ukrasni jastuk na sofi ili krevetu unose boju i osmeh, a u dečijoj sobi postaju plišani drug za maženje, čitanje i igru. Lepi su i kao poklon — za useljenje, rođendan ili bez povoda."
-msgstr "As a decorative pillow on the sofa or bed they bring colour and a smile, and in a child’s room they become a plush friend for cuddles, reading and play. They make a lovely gift too — for a housewarming, a birthday or no reason at all."
+msgid "Na sofi ili krevetu služe kao ukrasni jastuk, a u dečijoj sobi brzo postanu plišani drug za maženje i igru. Dobar su i poklon za useljenje ili rođendan."
+msgstr "On a sofa or bed they work as a decorative cushion, and in a child’s room they soon become a plush friend for cuddles and play. They also make a good housewarming or birthday gift."
 
-msgid "Cuddle Puff jastuke šaljemo kao i ostale CosyPaw proizvode — uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije. Uz jastuk lepo idu i naši mekani proizvodi za kupatilo, poput %s."
-msgstr "We send the Cuddle Puff pillows like every CosyPaw product — cash on delivery, delivered across Serbia in 2–4 days. They pair nicely with our soft bathroom pieces too, such as %s."
+msgid "Jastuke šaljemo širom Srbije za 2–4 dana, a plaćaš pouzećem. Uz jastuk lepo ide i nešto za kupatilo, recimo jedan od %s."
+msgstr "We ship the pillows across Serbia in 2–4 days, cash on delivery. A pillow goes nicely with something for the bathroom, say one of our %s."
 
-msgid "Cuddle Puff jastuke šaljemo kao i ostale CosyPaw proizvode — uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije."
-msgstr "We send the Cuddle Puff pillows like every CosyPaw product — cash on delivery, delivered across Serbia in 2–4 days."
+msgid "Jastuke šaljemo širom Srbije za 2–4 dana, a plaćaš pouzećem."
+msgstr "We ship the pillows across Serbia in 2–4 days, cash on delivery."
 
 msgid "peškira sa vezenim medom"
 msgstr "the towels with an embroidered teddy"
@@ -1202,20 +1202,20 @@ msgstr "Practical gifts"
 msgid "Poklon koji se koristi svaki dan"
 msgstr "A gift that gets used every day"
 
-msgid "Najbolji pokloni su oni koji ne završe u ormaru. Zato su naši poklon paketi sastavljeni od stvari koje se koriste svaki dan: dečijih peškira u obliku životinja sa alkom za kačenje, peškira sa vezenim medom, mekanih Cuddle Puff jastuka i magičnih krpica od mikrofibera."
-msgstr "The best gifts are the ones that don’t end up in a cupboard. That is why our gift bundles are made of things used every day: children’s towels in animal shapes with a hanging loop, towels with an embroidered teddy, soft Cuddle Puff pillows and microfiber magic cloths."
+msgid "U poklon pakete smo stavili stvari koje se koriste svaki dan: dečije peškire u obliku životinja sa alkom za kačenje, peškire sa vezenim medom, Cuddle Puff jastuke i magične krpice od mikrofibera. Ništa od toga ne stoji u ormaru."
+msgstr "We filled our gift bundles with things that get used every day: children’s towels in animal shapes with a hanging loop, towels with an embroidered teddy, Cuddle Puff pillows and microfiber magic cloths. None of it sits in a cupboard."
 
-msgid "Tražiš poklon za bebu, poklon za krštenje ili rođendan? Paketi za bebu i decu spajaju peškire koje dete prepozna na prvi pogled i jastuk za dečiju sobu. Ako želiš da sam biraš svaki oblik, pogledaj i naše %s."
-msgstr "Looking for a baby gift, a christening gift or a birthday present? The bundles for babies and children pair towels a child recognises at a glance with a pillow for their room. If you would rather choose every shape yourself, see our %s too."
+msgid "Za poklon za bebu, krštenje ili prvi rođendan uzmi neki od paketa za decu. U njima su peškiri sa životinjama koje dete brzo prepozna i jastuk za dečiju sobu. Ako želiš sam da biraš oblike, pogledaj naše %s."
+msgstr "For a baby gift, a christening or a first birthday, pick one of the bundles for children. They hold animal towels a child quickly recognises and a pillow for their room. If you want to choose the shapes yourself, see our %s."
 
-msgid "Tražiš poklon za bebu, poklon za krštenje ili rođendan? Paketi za bebu i decu spajaju peškire koje dete prepozna na prvi pogled i jastuk za dečiju sobu."
-msgstr "Looking for a baby gift, a christening gift or a birthday present? The bundles for babies and children pair towels a child recognises at a glance with a pillow for their room."
+msgid "Za poklon za bebu, krštenje ili prvi rođendan uzmi neki od paketa za decu. U njima su peškiri sa životinjama koje dete brzo prepozna i jastuk za dečiju sobu."
+msgstr "For a baby gift, a christening or a first birthday, pick one of the bundles for children. They hold animal towels a child quickly recognises and a pillow for their room."
 
 msgid "poklon setove za bebu i decu"
 msgstr "gift sets for babies and children"
 
-msgid "Za poklon za useljenje ili poklon za mladence tu su paketi sa jastucima, peškirima i krpicama — po nešto za dnevnu sobu, kupatilo i kuhinju. A kad ti treba mali znak pažnje za vaspitačicu, učiteljicu ili koleginicu, ili novogodišnji paketić za celu porodicu, i za to imamo gotov paket."
-msgstr "For a housewarming or wedding gift there are bundles with pillows, towels and cloths — something for the living room, the bathroom and the kitchen. And when you need a small token for a kindergarten teacher, a teacher or a colleague, or a New Year’s gift box for the whole family, there is a ready-made bundle for that too."
+msgid "Za useljenje ili za mladence tu su paketi sa jastukom, peškirima i krpicama, pa svaka prostorija dobije po nešto. Imamo i manje pakete kao znak pažnje za vaspitačicu, učiteljicu ili koleginicu, a pred praznike i novogodišnje paketiće za celu porodicu."
+msgstr "For a housewarming or a newlywed couple there are bundles with a pillow, towels and cloths, so every room gets something. We also have smaller bundles as a token for a kindergarten teacher, a teacher or a colleague, and before the holidays, New Year’s gift boxes for the whole family."
 
 msgid "Svaki paket stiže u jednoj porudžbini, uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije."
 msgstr "Every bundle arrives in one order, cash on delivery, delivered anywhere in Serbia in 2–4 days."
@@ -1225,6 +1225,33 @@ msgstr "Bundles from %s up ship free."
 
 msgid "Izaberi poklon paket"
 msgstr "Choose a gift bundle"
+
+msgid "Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu, a ne razmazuje je. Koristi je za prozore, ogledala i tuš kabine, ali i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez hemije. Dimenzije su 29 cm x 21 cm. Pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje, i služi dugo, pa trošiš manje papirnih ubrusa."
+msgstr "The magic glass cloth of ribbed microfiber soaks up water and catches dust instead of smearing it. Use it on windows, mirrors and shower cabins, and on kitchen worktops and dishes too. It wipes without streaks or lint, with no chemicals. It measures 29 cm x 21 cm. Machine wash at 40°C without fabric softener so it stays absorbent; it lasts a long time, so you use fewer paper towels."
+
+msgid "Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice su obrubljene svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kružića su 41 cm x 45 cm. Možeš ga staviti na stolicu ili fotelju, na sofu kao ukrasni jastuk ili u dečiju sobu kao plišanog druga."
+msgstr "Cuddle Puff pillows are plump, soft pillows of ribbed plush, with embroidered eyes, a yellow beak and a green plush leaf on top. The wavy edges are trimmed with a light, fluffy fabric, and there is a hanging loop on the side. The round pillow measures 41 cm x 45 cm. Put it on a chair or armchair, on the sofa as a decorative cushion, or in a child’s room as a plush friend."
+
+msgid "Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice su obrubljene svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kockastog jastuka su 41 cm x 41 cm. Možeš ga staviti na stolicu ili fotelju, na sofu kao ukrasni jastuk ili u dečiju sobu kao plišanog druga."
+msgstr "Cuddle Puff pillows are plump, soft pillows of ribbed plush, with embroidered eyes, a yellow beak and a green plush leaf on top. The wavy edges are trimmed with a light, fluffy fabric, and there is a hanging loop on the side. The square pillow measures 41 cm x 41 cm. Put it on a chair or armchair, on the sofa as a decorative cushion, or in a child’s room as a plush friend."
+
+msgid "Cuddle Puff jastuk Cvetić je punašan, mekan plišani jastuk u obliku cveta, sa prošivenim laticama i okruglom sredinom u drugoj boji. Možeš ga staviti na stolicu ili fotelju, na sofu ili krevet kao ukrasni jastuk ili u dečiju sobu kao plišanog druga."
+msgstr "The Cuddle Puff Cvetić is a plump, soft plush pillow shaped like a flower, with stitched petals and a round centre in another colour. Put it on a chair or armchair, on the sofa or bed as a decorative cushion, or in a child’s room as a plush friend."
+
+msgid "Cuddle Puff jastuk Smajli je punašan, mekan plišani jastuk u obliku cveta, sa prošivenim laticama. Na okrugloj sredini je vezeno nasmejano lice sa okicama i rumenim obrazima. Možeš ga staviti na stolicu ili fotelju, na sofu ili krevet kao ukrasni jastuk ili u dečiju sobu kao plišanog druga."
+msgstr "The Cuddle Puff Smajli is a plump, soft plush pillow shaped like a flower, with stitched petals. Its round centre has an embroidered smiling face with little eyes and rosy cheeks. Put it on a chair or armchair, on the sofa or bed as a decorative cushion, or in a child’s room as a plush friend."
+
+msgid "Cuddle Puff Premium jastuk Šarenko je punašan, mekan plišani jastuk u obliku cveta. Ima pet šarenih latica (fuksija, tirkizna, žuta, lila i breskva) oko okrugle braon sredine, koja mu je i lice: krem njuškica, vezene okice, isplažen roze jezičak i rumeni obrazi. Na stomaku ima vezeno roze srce sa brkicama, a mali ušići i nožice ga drže uspravno. Možeš ga staviti na sofu ili krevet kao ukrasni jastuk, na stolicu ili fotelju ili u dečiju sobu kao plišanog druga."
+msgstr "The Cuddle Puff Premium Šarenko is a plump, soft plush pillow shaped like a flower. It has five colourful petals (fuchsia, turquoise, yellow, lilac and peach) around a round brown centre that is also its face: a cream snout, embroidered eyes, a pink tongue sticking out and rosy cheeks. On its tummy is an embroidered pink heart with whiskers, and small ears and feet keep it upright. Put it on the sofa or bed as a decorative cushion, on a chair or armchair, or in a child’s room as a plush friend."
+
+msgid "Peškir od mekane, upijajuće tkanine, sa vezenim medom, šapicom i natpisom GOODLUCK na tkanoj borduri. Dimenzije su 50 cm x 25 cm. Duži je od peškira za ruke, pa ga koristiš i za lice i kosu. Lepo stoji na držaču pored lavaboa ili prebačen preko merdevina za peškire. Šaljemo ga širom Srbije, uz plaćanje pouzećem."
+msgstr "A towel of soft, absorbent fabric with an embroidered teddy, a paw and the word GOODLUCK on the woven border. It measures 50 cm x 25 cm. It is longer than a hand towel, so you can use it for your face and hair too. It looks good on a rail by the sink or draped over a towel ladder. We ship it across Serbia, cash on delivery."
+
+msgid "Porodica pingvina je šest mekanih peškira u obliku pingvina, po jedan u svakoj boji: plava, tamno plava, braon, roze, siva i tirkizna. Svaki pingvin ima vezeno lice sa žutim kljunom i belim stopalima i alku za kačenje pored lavaboa, kade ili u kuhinji. Dobar je poklon za porodicu, jer svako dobije svog pingvina."
+msgstr "The penguin family is six soft penguin-shaped towels, one in each colour: blue, navy, brown, pink, grey and turquoise. Every penguin has an embroidered face with a yellow beak and white feet, and a loop for hanging by the sink, the bath or in the kitchen. It makes a good gift for a family, because everyone gets their own penguin."
+
+msgid "Poklon paket CosyPaw stiže u jednoj porudžbini, uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije. U njemu su isti proizvodi koje prodajemo i pojedinačno: dečiji peškiri sa alkom za kačenje, peškiri sa vezenim medom, Cuddle Puff jastuci i magične krpice od mikrofibera. Složeni su za jednu priliku, a u paketu su jeftiniji."
+msgstr "A CosyPaw gift bundle arrives in one order, cash on delivery, delivered across Serbia in 2–4 days. It holds the same products we sell on their own: children’s towels with a hanging loop, towels with an embroidered teddy, Cuddle Puff pillows and microfiber magic cloths. They are put together for one occasion and cost less in a bundle."
 
 msgid "Glavna navigacija"
 msgstr "Main navigation"

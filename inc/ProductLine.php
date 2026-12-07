@@ -76,6 +76,16 @@ abstract class ProductLine {
 	protected const REWORDED = array();
 
 	/**
+	 * Long descriptions the line used before, for any of its items. reword()
+	 * treats a product whose description is exactly one of these as unedited
+	 * and gives it the item's current description, as it would for a
+	 * REWORDED['description'] entry, without one per item.
+	 *
+	 * @var string[]
+	 */
+	protected const OLD_DESCRIPTIONS = array();
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -133,7 +143,17 @@ abstract class ProductLine {
 		$map     = (array) get_option( static::MAP_OPTION, array() );
 		$updated = 0;
 
-		foreach ( static::REWORDED as $key => $fields ) {
+		// Every item, not just those in REWORDED: OLD_DESCRIPTIONS covers them all.
+		$reworded = static::REWORDED + array_fill_keys( array_keys( static::ITEMS ), array() );
+
+		foreach ( $reworded as $key => $fields ) {
+			if ( static::OLD_DESCRIPTIONS ) {
+				$fields['description'] = array_merge( (array) ( $fields['description'] ?? array() ), static::OLD_DESCRIPTIONS );
+			}
+			if ( ! $fields ) {
+				continue;
+			}
+
 			$id   = (int) ( $map[ $key ] ?? 0 );
 			$item = static::ITEMS[ $key ] ?? null;
 			$post = $id > 0 && null !== $item ? get_post( $id ) : null;

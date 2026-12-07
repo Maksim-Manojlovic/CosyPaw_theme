@@ -88,7 +88,7 @@ $cosypaw_heads = array(
 		</div>
 
 		<div class="seo-copy__body">
-			<p><?php esc_html_e( 'Najbolji pokloni su oni koji ne završe u ormaru. Zato su naši poklon paketi sastavljeni od stvari koje se koriste svaki dan: dečijih peškira u obliku životinja sa alkom za kačenje, peškira sa vezenim medom, mekanih Cuddle Puff jastuka i magičnih krpica od mikrofibera.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'U poklon pakete smo stavili stvari koje se koriste svaki dan: dečije peškire u obliku životinja sa alkom za kačenje, peškire sa vezenim medom, Cuddle Puff jastuke i magične krpice od mikrofibera. Ništa od toga ne stoji u ormaru.', 'cosypaw' ); ?></p>
 
 			<p>
 				<?php
@@ -96,18 +96,18 @@ $cosypaw_heads = array(
 					echo wp_kses(
 						sprintf(
 							/* translators: %s: link "poklon setove za bebu i decu", to the baby gift page. */
-							__( 'Tražiš poklon za bebu, poklon za krštenje ili rođendan? Paketi za bebu i decu spajaju peškire koje dete prepozna na prvi pogled i jastuk za dečiju sobu. Ako želiš da sam biraš svaki oblik, pogledaj i naše %s.', 'cosypaw' ),
+							__( 'Za poklon za bebu, krštenje ili prvi rođendan uzmi neki od paketa za decu. U njima su peškiri sa životinjama koje dete brzo prepozna i jastuk za dečiju sobu. Ako želiš sam da biraš oblike, pogledaj naše %s.', 'cosypaw' ),
 							'<a href="' . esc_url( $cosypaw_baby ) . '">' . esc_html__( 'poklon setove za bebu i decu', 'cosypaw' ) . '</a>'
 						),
 						array( 'a' => array( 'href' => array() ) )
 					);
 				} else {
-					esc_html_e( 'Tražiš poklon za bebu, poklon za krštenje ili rođendan? Paketi za bebu i decu spajaju peškire koje dete prepozna na prvi pogled i jastuk za dečiju sobu.', 'cosypaw' );
+					esc_html_e( 'Za poklon za bebu, krštenje ili prvi rođendan uzmi neki od paketa za decu. U njima su peškiri sa životinjama koje dete brzo prepozna i jastuk za dečiju sobu.', 'cosypaw' );
 				}
 				?>
 			</p>
 
-			<p><?php esc_html_e( 'Za poklon za useljenje ili poklon za mladence tu su paketi sa jastucima, peškirima i krpicama — po nešto za dnevnu sobu, kupatilo i kuhinju. A kad ti treba mali znak pažnje za vaspitačicu, učiteljicu ili koleginicu, ili novogodišnji paketić za celu porodicu, i za to imamo gotov paket.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Za useljenje ili za mladence tu su paketi sa jastukom, peškirima i krpicama, pa svaka prostorija dobije po nešto. Imamo i manje pakete kao znak pažnje za vaspitačicu, učiteljicu ili koleginicu, a pred praznike i novogodišnje paketiće za celu porodicu.', 'cosypaw' ); ?></p>
 
 			<p>
 				<?php

@@ -35,7 +35,7 @@ final class Cloths extends ProductLine {
 	/**
 	 * Bump when a product is added to ITEMS.
 	 */
-	public const VERSION = 4;
+	public const VERSION = 5;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -124,7 +124,17 @@ final class Cloths extends ProductLine {
 	/**
 	 * Long description, shared by both colours.
 	 */
-	protected const DESCRIPTION = 'Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu umesto da je razmazuje, pa je jednako dobra za prozore, ogledala i tuš kabine kao i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa.';
+	protected const DESCRIPTION = 'Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu, a ne razmazuje je. Koristi je za prozore, ogledala i tuš kabine, ali i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez hemije. Dimenzije su 29 cm x 21 cm. Pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje, i služi dugo, pa trošiš manje papirnih ubrusa.';
+
+	/**
+	 * The long description before it was reworded (2026-12-07, humanized).
+	 */
+	private const PREVIOUS_DESCRIPTION = 'Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu umesto da je razmazuje, pa je jednako dobra za prozore, ogledala i tuš kabine kao i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Višekratna je i pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje — i zamenjuje gomilu papirnih ubrusa.';
+
+	/**
+	 * See ProductLine::OLD_DESCRIPTIONS.
+	 */
+	protected const OLD_DESCRIPTIONS = array( self::PREVIOUS_DESCRIPTION );
 
 	/**
 	 * What the cloths' copy said before: first as "krpica Avokado, limeta /

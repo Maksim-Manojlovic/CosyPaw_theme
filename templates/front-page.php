@@ -934,18 +934,18 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 	<section id="o-peskirima" class="section seo-copy">
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'O našim peškirima', 'cosypaw' ); ?></span>
-			<h2 class="section__title"><?php esc_html_e( 'Ručno rađeni peškiri za decu — i za šape', 'cosypaw' ); ?></h2>
+			<h2 class="section__title"><?php esc_html_e( 'Ručno rađeni peškiri za decu i za šape', 'cosypaw' ); ?></h2>
 		</div>
 
 		<div class="seo-copy__body">
-			<p><?php esc_html_e( 'Tražiš dečije peškire koji su mekani, upijajući i dovoljno slatki da dete samo poželi da obriše ruke? CosyPaw peškiri od mikrofibera šiju se ručno, jedan po jedan. Plišana mikrofibra je nežna prema dečijoj koži, upija u trenu, brzo se suši i ostaje meka i posle mnogo pranja.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'CosyPaw dečije peškire od mikrofibera šijemo ručno, jedan po jedan. Plišana mikrofibra je nežna prema dečijoj koži, brzo upija vodu i brzo se suši, a ostaje meka i posle mnogo pranja.', 'cosypaw' ); ?></p>
 
 			<p>
 				<?php
 				echo wp_kses(
 					sprintf(
 						/* translators: 1: link "N oblika dečijih peškira", to the motif collection page. */
-						__( 'Svaki peškir ima alku za kačenje, pa visi na dečijoj visini — pored lavaboa, na kuki ili na vratima. Kad na kuki čeka drugar, pranje ruku postaje igra, a dete samo bira svoj peškir i samo ga koristi. Izaberi između %1$s: životinjice poput zeke, sove, pande i kapibare, zalogajčići i cvetići.', 'cosypaw' ),
+						__( 'Svaki peškir ima alku, pa može da visi na dečijoj visini, pored lavaboa ili na vratima. Kad na kuki visi zeka ili sova, deca rado sama brišu ruke. Trenutno imamo %1$s: životinjice (zeka, sova, panda, kapibara), zalogajčiće i cvetiće.', 'cosypaw' ),
 						$cosypaw_link(
 							$cosypaw_motifs_href,
 							sprintf(
@@ -965,7 +965,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 				echo wp_kses(
 					sprintf(
 						/* translators: 1: link "praktičan poklon za bebu i decu", to the gift-set page. */
-						__( 'CosyPaw peškiri su i %1$s — za rođenje bebe, krštenje, prvi rođendan ili bebi šauer. Svaki paket stiže u CosyPaw kutiji, sa porukom dobrodošlice i mirisom lavande, a ručno rađene peškire šaljemo širom Srbije.', 'cosypaw' ),
+						__( 'Peškiri su i %1$s, za rođenje bebe, krštenje, prvi rođendan ili bebi šauer. Pakujemo ih u CosyPaw kutiju sa porukom i mirisom lavande i šaljemo širom Srbije.', 'cosypaw' ),
 						$cosypaw_link( $cosypaw_gifts_href, __( 'praktičan poklon za bebu i decu', 'cosypaw' ) )
 					),
 					$cosypaw_kses
@@ -973,7 +973,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 				?>
 			</p>
 
-			<p><?php esc_html_e( 'A kako ime CosyPaw kaže, nisu samo za decu: mnogi ih drže pored vrata kao peškir za pse, za brisanje šapa posle šetnje. Mikrofibra brzo upije vlagu i blato, a peškir se pere u mašini na 40°C.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Paw u imenu nije slučajno. Mnogi ih drže pored vrata kao peškir za pse i brišu šape posle šetnje. Mikrofibra brzo pokupi vlagu i blato, a peškir posle toga ide u mašinu na 40°C.', 'cosypaw' ); ?></p>
 		</div>
 
 		<div class="seo-copy__cta">

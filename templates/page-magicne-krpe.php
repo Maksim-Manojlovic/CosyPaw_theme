@@ -82,9 +82,9 @@ $cosypaw_home   = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 
 
 		<div class="seo-copy__body">
 			<ol class="seo-copy__steps">
-				<li><?php esc_html_e( 'Navlaži jednu krpu i dobro je iscedi — dovoljno je malo vode, bez sredstva za staklo.', 'cosypaw' ); ?></li>
+				<li><?php esc_html_e( 'Navlaži jednu krpu i dobro je iscedi. Dovoljno je malo vode, sredstvo za staklo ne treba.', 'cosypaw' ); ?></li>
 				<li><?php esc_html_e( 'Prebriši staklo ravnim potezima, odozgo nadole, da pokupiš mrlje i prašinu.', 'cosypaw' ); ?></li>
-				<li><?php esc_html_e( 'Drugom, suvom krpom ispoliraj površinu dok ne zasija — bez tragova i dlačica.', 'cosypaw' ); ?></li>
+				<li><?php esc_html_e( 'Drugom, suvom krpom ispoliraj površinu dok ne zasija. Ne ostaju ni tragovi ni dlačice.', 'cosypaw' ); ?></li>
 			</ol>
 
 			<p>
@@ -113,18 +113,18 @@ $cosypaw_home   = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 
 		</div>
 
 		<div class="seo-copy__body">
-			<p><?php esc_html_e( 'Želiš li da čišćenje bude brže, lakše i potpuno bez tragova? Magična krpa je upravo to. Ova mikrofiber krpa spaja mekoću, izdržljivost i praktičnost: kao kuhinjska krpa upija vodu sa radnih površina i sudova, a kao krpa za prašinu zadržava čestice umesto da ih razbacuje po vazduhu.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Magična krpa je mikrofiber krpa za celu kuću. Kao kuhinjska krpa upija vodu sa radnih površina i sudova, a kao krpa za prašinu zadržava čestice umesto da ih diže u vazduh.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Posebno je dobra na staklu. Magične krpe za stakla ostavljaju blistav sjaj bez mrlja, tragova i dlačica, bez agresivnih hemijskih sredstava. Nisu samo za prozore: ista krpa za staklo briše ogledala u kupatilu, staklene vitrine, tuš kabine, pa i ekran televizora.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Najbolje se pokaže na staklu. Magične krpe za stakla ostavljaju staklo bez mrlja i dlačica, i to bez hemije. Osim prozora, istom krpom za staklo možeš da obrišeš ogledalo u kupatilu, tuš kabinu ili ekran televizora.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Ako tražiš najbolju krpu za staklo, onu kakvu očekuješ od profesionalnih krpa za stakla, a da ostane i u kuhinji, ovo je ta. Krpe su višekratne, peru se u mašini na 40°C i zamenjuju gomilu papirnih ubrusa.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Ako tražiš krpu za staklo kao kod profesionalnih krpa za stakla, a da može i u kuhinji, probaj ovu. Krpe se peru u mašini na 40°C i koriste iznova, pa trošiš mnogo manje papirnih ubrusa.', 'cosypaw' ); ?></p>
 
 			<p>
 				<?php
 				echo wp_kses(
 					sprintf(
 						/* translators: %s: link "CosyPaw", to the home page. */
-						__( 'Magične krpice šaljemo kao i %s peškire — u CosyPaw paketu, uz plaćanje pouzećem i dostavu 2–4 dana širom Srbije.', 'cosypaw' ),
+						__( 'Magične krpice pakujemo i šaljemo isto kao %s peškire: širom Srbije za 2–4 dana, uz plaćanje pouzećem.', 'cosypaw' ),
 						$cosypaw_home
 					),
 					array( 'a' => array( 'href' => array() ) )

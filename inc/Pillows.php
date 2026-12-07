@@ -41,7 +41,7 @@ final class Pillows extends ProductLine {
 	/**
 	 * Bump when a product is added to ITEMS.
 	 */
-	public const VERSION = 4;
+	public const VERSION = 5;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -104,26 +104,38 @@ final class Pillows extends ProductLine {
 	/**
 	 * Long description of the square pillows: DESCRIPTION plus their size.
 	 */
-	private const SQUARE_DESCRIPTION = 'Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice obrubljene su svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kockastog jastuka su 41 cm x 41 cm. Jednako lepo stoje kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi i kao plišani drug u dečijoj sobi — i unose osmeh u svaki kutak doma.';
+	private const SQUARE_DESCRIPTION = 'Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice su obrubljene svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kockastog jastuka su 41 cm x 41 cm. Možeš ga staviti na stolicu ili fotelju, na sofu kao ukrasni jastuk ili u dečiju sobu kao plišanog druga.';
 
 	/**
 	 * Long description of the flowers, which have none of what DESCRIPTION
 	 * lists: no eyes, beak, leaf, trimmed edge or hanging loop.
 	 */
-	private const FLOWER_DESCRIPTION = 'Cuddle Puff jastuk Cvetić je punašan, mekan plišani jastuk u obliku cveta, sa prošivenim laticama i okruglom sredinom u drugoj boji. Jednako lepo stoji kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi ili krevetu i kao plišani drug u dečijoj sobi — i unosi boju i osmeh u svaki kutak doma.';
+	private const FLOWER_DESCRIPTION = 'Cuddle Puff jastuk Cvetić je punašan, mekan plišani jastuk u obliku cveta, sa prošivenim laticama i okruglom sredinom u drugoj boji. Možeš ga staviti na stolicu ili fotelju, na sofu ili krevet kao ukrasni jastuk ili u dečiju sobu kao plišanog druga.';
 
 	/**
 	 * Long description of the Smajli: a flower whose round centre is an embroidered
 	 * smiling face. No beak, leaf, trimmed edge or hanging loop; no size or fibre.
 	 */
-	private const SMILEY_DESCRIPTION = 'Cuddle Puff jastuk Smajli je punašan, mekan plišani jastuk u obliku cveta, sa prošivenim laticama i okruglom sredinom na kojoj je vezeno nasmejano lice — okice, osmeh i rumeni obrazi. Jednako lepo stoji kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi ili krevetu i kao plišani drug u dečijoj sobi — i unosi osmeh u svaki kutak doma.';
+	private const SMILEY_DESCRIPTION = 'Cuddle Puff jastuk Smajli je punašan, mekan plišani jastuk u obliku cveta, sa prošivenim laticama. Na okrugloj sredini je vezeno nasmejano lice sa okicama i rumenim obrazima. Možeš ga staviti na stolicu ili fotelju, na sofu ili krevet kao ukrasni jastuk ili u dečiju sobu kao plišanog druga.';
 
 	/**
 	 * Long description of the premium Šarenko: a flower of five colourful
 	 * petals around a face, with none of what DESCRIPTION lists (beak, leaf,
 	 * trimmed edge, hanging loop). Sizes and fibre are not stated.
 	 */
-	private const RAINBOW_DESCRIPTION = 'Cuddle Puff Premium jastuk Šarenko je punašan, mekan plišani jastuk u obliku cveta, sa pet šarenih latica — fuksija, tirkiznom, žutom, lila i breskva — oko okrugle braon sredine koja je ujedno i slatko lice. Ima krem njuškicu, vezene okice, isplažen roze jezičak i rumene obraze, a na stomaku vezeno roze srce sa brkicama. Mali ušići i nožice drže ga uspravno, kao pravog plišanog drugara. Jednako lepo stoji kao ukrasni jastuk na sofi ili krevetu, kao jastuk za stolicu ili fotelju i kao plišani drug u dečijoj sobi — i unosi boju i osmeh u svaki kutak doma.';
+	private const RAINBOW_DESCRIPTION = 'Cuddle Puff Premium jastuk Šarenko je punašan, mekan plišani jastuk u obliku cveta. Ima pet šarenih latica (fuksija, tirkizna, žuta, lila i breskva) oko okrugle braon sredine, koja mu je i lice: krem njuškica, vezene okice, isplažen roze jezičak i rumeni obrazi. Na stomaku ima vezeno roze srce sa brkicama, a mali ušići i nožice ga drže uspravno. Možeš ga staviti na sofu ili krevet kao ukrasni jastuk, na stolicu ili fotelju ili u dečiju sobu kao plišanog druga.';
+
+	/**
+	 * See ProductLine::OLD_DESCRIPTIONS. The round/square, flower, Smajli and
+	 * Šarenko descriptions before 2026-12-07.
+	 */
+	protected const OLD_DESCRIPTIONS = array(
+		'Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice obrubljene su svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kružića su 41 cm x 45 cm. Jednako lepo stoje kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi i kao plišani drug u dečijoj sobi — i unose osmeh u svaki kutak doma.',
+		'Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice obrubljene su svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kockastog jastuka su 41 cm x 41 cm. Jednako lepo stoje kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi i kao plišani drug u dečijoj sobi — i unose osmeh u svaki kutak doma.',
+		'Cuddle Puff jastuk Cvetić je punašan, mekan plišani jastuk u obliku cveta, sa prošivenim laticama i okruglom sredinom u drugoj boji. Jednako lepo stoji kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi ili krevetu i kao plišani drug u dečijoj sobi — i unosi boju i osmeh u svaki kutak doma.',
+		'Cuddle Puff jastuk Smajli je punašan, mekan plišani jastuk u obliku cveta, sa prošivenim laticama i okruglom sredinom na kojoj je vezeno nasmejano lice — okice, osmeh i rumeni obrazi. Jednako lepo stoji kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi ili krevetu i kao plišani drug u dečijoj sobi — i unosi osmeh u svaki kutak doma.',
+		'Cuddle Puff Premium jastuk Šarenko je punašan, mekan plišani jastuk u obliku cveta, sa pet šarenih latica — fuksija, tirkiznom, žutom, lila i breskva — oko okrugle braon sredine koja je ujedno i slatko lice. Ima krem njuškicu, vezene okice, isplažen roze jezičak i rumene obraze, a na stomaku vezeno roze srce sa brkicama. Mali ušići i nožice drže ga uspravno, kao pravog plišanog drugara. Jednako lepo stoji kao ukrasni jastuk na sofi ili krevetu, kao jastuk za stolicu ili fotelju i kao plišani drug u dečijoj sobi — i unosi boju i osmeh u svaki kutak doma.',
+	);
 
 	/**
 	 * Key => product definition. Names, colours and copy are Serbian database
@@ -398,7 +410,7 @@ final class Pillows extends ProductLine {
 	/**
 	 * Long description, shared by every pillow that does not bring its own.
 	 */
-	protected const DESCRIPTION = 'Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice obrubljene su svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kružića su 41 cm x 45 cm. Jednako lepo stoje kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi i kao plišani drug u dečijoj sobi — i unose osmeh u svaki kutak doma.';
+	protected const DESCRIPTION = 'Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice su obrubljene svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kružića su 41 cm x 45 cm. Možeš ga staviti na stolicu ili fotelju, na sofu kao ukrasni jastuk ili u dečiju sobu kao plišanog druga.';
 
 	/**
 	 * The spec list under a pillow's summary.

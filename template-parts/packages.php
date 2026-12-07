@@ -3,7 +3,10 @@
  * The "Napravi svoj paket" section: gift banner, package sizes and the bundle
  * builder.
  *
- * Shared by the front page and the motif collection page. The builder's
+ * Shared by the front page, the landing pages and the builder's own page
+ * (page-napravi-paket.php), which passes `as_page`: the heading is then the
+ * page's H1, and the gift banner's clip moves under the builder so the first
+ * screen is the package sizes rather than a video. The builder's
  * script (BundleBuilder, booted from landing.js) finds it by
  * [data-bundle-builder], and every [data-add-to-bundle] button on the page
  * drops its motif in here.
@@ -24,6 +27,8 @@ $packages    = (array) ( $args['packages'] ?? array() );
 $default_pkg = (string) ( $args['default_pkg'] ?? '' );
 $selected    = (array) ( $args['selected'] ?? array() );
 $free_min    = (int) ( $args['free_min'] ?? 0 );
+$as_page     = ! empty( $args['as_page'] );
+$title_tag   = $as_page ? 'h1' : 'h2';
 
 if ( ! $packages ) {
 	return;
@@ -33,11 +38,15 @@ if ( ! $packages ) {
 	<div class="packages__inner">
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'Napravi svoj paket', 'cosypaw' ); ?></span>
-			<h2 class="section__title"><?php esc_html_e( 'Što više peškira, veća ušteda', 'cosypaw' ); ?></h2>
+			<<?php echo esc_attr( $title_tag ); ?> class="section__title"><?php esc_html_e( 'Što više peškira, veća ušteda', 'cosypaw' ); ?></<?php echo esc_attr( $title_tag ); ?>>
 			<p class="section__lead"><?php esc_html_e( 'Izaberi veličinu paketa, pa ubaci omiljene peškire. Cena po komadu pada sa svakim sledećim.', 'cosypaw' ); ?></p>
 		</div>
 
-		<?php get_template_part( 'template-parts/gift-banner' ); ?>
+		<?php
+		if ( ! $as_page ) {
+			get_template_part( 'template-parts/gift-banner' );
+		}
+		?>
 
 		<?php
 		// The builder opens on data-default-package already selected, with
@@ -289,5 +298,11 @@ if ( ! $packages ) {
 			<span class="pkg-note"><?php esc_html_e( 'Plaćanje pouzećem • Dostava 2–4 radna dana', 'cosypaw' ); ?></span>
 			</div><!-- /.builder__reveal -->
 		</div>
+
+		<?php
+		if ( $as_page ) {
+			get_template_part( 'template-parts/gift-banner' );
+		}
+		?>
 	</div>
 </section>

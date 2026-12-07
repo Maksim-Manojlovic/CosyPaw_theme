@@ -13,6 +13,22 @@
 
 declare(strict_types=1);
 
+if ( ! class_exists( 'WP_Post' ) ) {
+	/**
+	 * Minimal WP_Post: an id and a status. Same shape as ClothsTest's,
+	 * whichever loads first.
+	 */
+	class WP_Post {
+		public int $ID;
+
+		public string $post_status = 'publish';
+
+		public function __construct( int $id ) {
+			$this->ID = $id;
+		}
+	}
+}
+
 if ( ! class_exists( 'WC_Product' ) ) {
 	/**
 	 * Minimal stand-in for WooCommerce's product class.

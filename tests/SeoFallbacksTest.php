@@ -189,6 +189,18 @@ namespace Theme\Tests {
 		}
 
 		/**
+		 * The builder's own page repeats the front page's builder: for buyers,
+		 * not for search.
+		 *
+		 * @return void
+		 */
+		public function test_the_builder_page_is_noindexed(): void {
+			Functions\when( 'is_page' )->alias( static fn( $slug = '' ): bool => 'napravi-paket' === $slug );
+
+			$this->assertSame( 'noindex, follow', ( new SeoFallbacks() )->robots( 'index, follow' ) );
+		}
+
+		/**
 		 * @return void
 		 */
 		public function test_the_package_tiers_and_their_category_are_noindexed_but_other_products_are_not(): void {

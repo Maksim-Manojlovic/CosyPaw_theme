@@ -222,6 +222,7 @@ final class SeoFallbacks {
 		$sample = array(
 			get_page_by_path( self::SAMPLE_POST, OBJECT, 'post' ),
 			get_page_by_path( self::SAMPLE_PAGE ),
+			get_page_by_path( Pages::REGISTRY['builder']['slug'] ),
 		);
 		foreach ( $sample as $post ) {
 			if ( is_object( $post ) && ! empty( $post->ID ) ) {
@@ -309,6 +310,12 @@ final class SeoFallbacks {
 	 */
 	private function is_left_out(): bool {
 		if ( is_single( self::SAMPLE_POST ) || is_page( self::SAMPLE_PAGE ) ) {
+			return true;
+		}
+
+		// The builder's own page is the front page's builder again: a page
+		// for buyers, not for search.
+		if ( is_page( Pages::REGISTRY['builder']['slug'] ) ) {
 			return true;
 		}
 

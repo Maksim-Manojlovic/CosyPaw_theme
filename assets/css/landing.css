@@ -2960,3 +2960,18 @@ a.testimonial__meta:focus-visible {
 		font-size: 12.5px;
 	}
 }
+
+/* The builder's own page (page-napravi-paket.php) puts the unboxing banner
+   under the builder instead of above it. */
+.builder + .pkg-banner {
+	margin: 44px 0 0;
+}
+
+/* Nothing above the section on its own page: less of a run-up to the sizes. */
+.builder-page .packages {
+	padding-top: 32px;
+}
+
+.builder-page .packages .section__head {
+	margin-bottom: 28px;
+}

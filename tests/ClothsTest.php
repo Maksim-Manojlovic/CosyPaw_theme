@@ -10,10 +10,13 @@ declare(strict_types=1);
 namespace {
 	if ( ! class_exists( 'WP_Post' ) ) {
 		/**
-		 * Minimal WP_Post: an id is all Cloths::ensure() reads.
+		 * Minimal WP_Post: an id is all Cloths::ensure() reads. Kept the
+		 * same shape as the one in stubs.php, whichever loads first.
 		 */
 		class WP_Post {
 			public int $ID;
+
+			public string $post_status = 'publish';
 
 			public function __construct( int $id ) {
 				$this->ID = $id;

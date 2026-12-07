@@ -997,7 +997,7 @@ final class WooCommerce {
 	}
 
 	/**
-	 * The landing's builder, with a motif already chosen and, optionally, a size.
+	 * The builder's page, with a motif already chosen and, optionally, a size.
 	 *
 	 * @param string $motif_id Motif id to carry along.
 	 * @param string $package  Package id to open on, or '' for the default.
@@ -1010,7 +1010,7 @@ final class WooCommerce {
 			$args['package'] = rawurlencode( $package );
 		}
 
-		return add_query_arg( $args, home_url( '/' ) ) . '#napravi-paket';
+		return Pages::builder_url( $args );
 	}
 
 	/**

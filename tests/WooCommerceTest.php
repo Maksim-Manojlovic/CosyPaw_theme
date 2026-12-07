@@ -76,6 +76,10 @@ final class WooCommerceTest extends TestCase {
 		parent::setUp();
 		Monkey\setUp();
 
+		// The builder's own page does not exist here, so links fall back to
+		// the front page's builder (Pages::builder_url()).
+		Functions\when( 'get_page_by_path' )->justReturn( null );
+
 		// No-op stubs for the WP hook/registration functions used in constructors.
 		Functions\stubs(
 			array(

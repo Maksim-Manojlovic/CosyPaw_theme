@@ -36,7 +36,7 @@ final class Pages {
 	 * Bump when a page is added to REGISTRY or reworded (REWORDED), so
 	 * installs that already ran ensure() look again.
 	 */
-	public const VERSION = 10;
+	public const VERSION = 11;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -88,7 +88,22 @@ final class Pages {
 			'seo_title'       => 'Poklon Paketi | Pokloni za Bebu, Useljenje i Praznike',
 			'seo_description' => 'Gotovi poklon paketi peškira, jastuka i krpica: za bebu, vrtić, useljenje, mladence, vaspitačicu i Novu godinu. Jeftinije u paketu, pouzećem!',
 		),
+		// The package builder on a page of its own, for the hero's buy button
+		// and every link from outside the front page. The front page keeps its
+		// copy; this one is noindexed (\Theme\SeoFallbacks) so the two do not
+		// compete in search.
+		'builder' => array(
+			'slug'            => 'napravi-paket',
+			'title'           => 'Napravi svoj paket',
+			'seo_title'       => 'Napravi Svoj Paket Peškira | Što Više Peškira, Veća Ušteda',
+			'seo_description' => 'Izaberi veličinu paketa i ubaci omiljene dečije peškire. Cena po komadu pada sa svakim sledećim. Plaćanje pouzećem, dostava 2–4 dana.',
+		),
 	);
+
+	/**
+	 * Where the builder lives on the front page, as a fragment.
+	 */
+	public const BUILDER_ANCHOR = 'napravi-paket';
 
 	/**
 	 * Constructor.
@@ -308,6 +323,23 @@ final class Pages {
 		$url = get_permalink( $page );
 
 		return is_string( $url ) ? $url : '';
+	}
+
+	/**
+	 * The package builder's own page, or the front page's builder while that
+	 * page does not exist yet (it is created the first time an administrator
+	 * opens wp-admin after a deploy).
+	 *
+	 * @param array<string,string> $args Query args to carry, e.g. a motif to
+	 *                                   preselect; BundleBuilder reads them.
+	 * @return string
+	 */
+	public static function builder_url( array $args = array() ): string {
+		$page = self::url( 'builder' );
+		$base = '' !== $page ? $page : home_url( '/' );
+		$url  = $args ? add_query_arg( $args, $base ) : $base;
+
+		return '' !== $page ? $url : $url . '#' . self::BUILDER_ANCHOR;
 	}
 
 	/**

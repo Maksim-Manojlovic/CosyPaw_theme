@@ -459,6 +459,25 @@ final class BlackFridayTest extends TestCase {
 		$this->assertStringNotContainsString( 'is-reached', $html );
 	}
 
+	/**
+	 * The checkout prints the short ladder, and hands it to the order review's
+	 * refresh so a gift picked there moves it on.
+	 */
+	public function test_the_checkout_ladder_is_compact_and_refreshes(): void {
+		$cart = new \WC_Cart( array( 'paid' => self::paid_line( 1000 ) ) );
+		Functions\when( 'WC' )->justReturn( new \WC_Mock_WC( $cart ) );
+
+		$bf = new BlackFriday( $this->pricing() );
+
+		$this->assertStringNotContainsString( 'gift-ladder--compact', $bf->ladder() );
+		$this->assertStringContainsString( '<section class="gift-ladder gift-ladder--compact"', $bf->ladder( true ) );
+
+		$fragments = $bf->checkout_ladder_fragment( array( 'keep' => 'x' ) );
+
+		$this->assertSame( 'x', $fragments['keep'] );
+		$this->assertStringContainsString( 'Još 490 RSD do prvog poklona', $fragments['section.gift-ladder--compact'] );
+	}
+
 	public function test_the_popup_offers_both_gifts_and_states_the_steps(): void {
 		Functions\when( 'is_cart' )->justReturn( false );
 		Functions\when( 'is_checkout' )->justReturn( false );

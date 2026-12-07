@@ -210,6 +210,11 @@ final class BlackFriday {
 		add_action( 'woocommerce_before_cart_table', array( $this, 'cart_ladder' ) );
 		add_action( 'woocommerce_before_checkout_form', array( $this, 'checkout_ladder' ), 4 );
 
+		// The checkout's ladder is outside the order review, so its own refresh
+		// never reached it: a gift picked in the popup, or a towel added from
+		// the strip under the form, left it on the old step.
+		add_filter( 'woocommerce_update_order_review_fragments', array( $this, 'checkout_ladder_fragment' ) );
+
 		add_action( 'wp_footer', array( $this, 'render_popup' ) );
 	}
 
@@ -926,15 +931,42 @@ final class BlackFriday {
 	 * @return void
 	 */
 	public function checkout_ladder(): void {
-		echo $this->ladder(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ladder() escapes every part it interpolates.
+		echo $this->ladder( true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ladder() escapes every part it interpolates.
+	}
+
+	/**
+	 * The checkout ladder, as an order-review fragment.
+	 *
+	 * Only while there is a ladder to print: an empty fragment would remove
+	 * the element, and the next refresh would have nothing to replace.
+	 *
+	 * @param mixed $fragments Fragments (selector => HTML).
+	 * @return array<string,string>
+	 */
+	public function checkout_ladder_fragment( $fragments ): array {
+		$fragments = is_array( $fragments ) ? $fragments : array();
+		$html      = $this->ladder( true );
+
+		if ( '' !== $html ) {
+			$fragments['section.gift-ladder--compact'] = $html;
+		}
+
+		return $fragments;
 	}
 
 	/**
 	 * Three steps, a bar, and one sentence saying where this cart is.
 	 *
+	 * Compact on the checkout: the same parts in about half the height, so
+	 * the first field of the form is on screen without a scroll. The button
+	 * moves up beside the sentence, and on a phone the steps keep their
+	 * amounts and drop their labels (the sentence names the next gift, and
+	 * the button opens all of them).
+	 *
+	 * @param bool $compact Whether to print the checkout's short variant.
 	 * @return string
 	 */
-	public function ladder(): string {
+	public function ladder( bool $compact = false ): string {
 		$cart = $this->cart();
 
 		if ( null === $cart || ! self::active() || $cart->is_empty() ) {
@@ -968,7 +1000,7 @@ final class BlackFriday {
 		);
 
 		return sprintf(
-			'<section class="gift-ladder" aria-labelledby="gift-ladder-title">' .
+			'<section class="gift-ladder%6$s" aria-labelledby="gift-ladder-title">' .
 				'<p class="gift-ladder__eyebrow" id="gift-ladder-title">%1$s</p>' .
 				'<p class="gift-ladder__status">%2$s</p>' .
 				'<span class="gift-ladder__bar" aria-hidden="true"><span class="gift-ladder__fill" style="width:%3$s%%"></span></span>' .
@@ -979,7 +1011,8 @@ final class BlackFriday {
 			esc_html( $this->status( $tier, $amount, $gifts ) ),
 			esc_attr( (string) self::progress( $amount ) ),
 			$steps,
-			$button
+			$button,
+			$compact ? ' gift-ladder--compact' : ''
 		);
 	}
 

@@ -18,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', __DIR__ . '/' );
 }
 
+require_once __DIR__ . '/stubs.php';
+
 require_once dirname( __DIR__ ) . '/inc/Pages.php';
 
 final class PagesTest extends TestCase {
@@ -178,6 +180,26 @@ final class PagesTest extends TestCase {
 	public function test_url_is_empty_until_the_page_is_published(): void {
 		$this->assertSame( '', Pages::url( 'motivi' ) );
 		$this->assertSame( '', Pages::url( 'nepostojeca' ) );
+	}
+
+	/**
+	 * Links to the builder go to its own page once it is published, carrying
+	 * a preselected motif; until then, to the front page's builder.
+	 *
+	 * @return void
+	 */
+	public function test_builder_url_prefers_the_page_and_falls_back_to_the_anchor(): void {
+		Functions\when( 'home_url' )->justReturn( 'https://example.test/' );
+		Functions\when( 'add_query_arg' )->alias( fn( array $args, string $url ) => $url . '?' . http_build_query( $args ) );
+
+		$this->assertSame( 'https://example.test/#napravi-paket', Pages::builder_url() );
+		$this->assertSame( 'https://example.test/?motif=zeka#napravi-paket', Pages::builder_url( array( 'motif' => 'zeka' ) ) );
+
+		$this->pages['napravi-paket'] = new \WP_Post( 9 );
+		Functions\when( 'get_permalink' )->justReturn( 'https://example.test/napravi-paket/' );
+
+		$this->assertSame( 'https://example.test/napravi-paket/', Pages::builder_url() );
+		$this->assertSame( 'https://example.test/napravi-paket/?motif=zeka', Pages::builder_url( array( 'motif' => 'zeka' ) ) );
 	}
 
 	/**

@@ -94,6 +94,10 @@ final class MiniCartTest extends TestCase {
 		parent::setUp();
 		Monkey\setUp();
 
+		// The builder's own page does not exist here, so links fall back to
+		// the front page's builder (Pages::builder_url()).
+		Functions\when( 'get_page_by_path' )->justReturn( null );
+
 		$this->session = array();
 
 		Functions\stubs(

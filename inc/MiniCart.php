@@ -380,7 +380,7 @@ final class MiniCart {
 				esc_html__( 'Izaberite peškire za paket ili dodajte neki od ovih:', 'cosypaw' ),
 				$this->progress( $offer ),
 				$this->picks( $offer ),
-				esc_url( home_url( '/' ) . '#napravi-paket' ),
+				esc_url( Pages::builder_url() ),
 				esc_html__( 'Izaberi paket', 'cosypaw' )
 			);
 		}

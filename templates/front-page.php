@@ -198,12 +198,13 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 			?>
 			<div class="hero__cta">
 				<?php
-				// #napravi-paket, not #paketi: the section opens on its heading
-				// and a full-width gift photo, so landing on the section left a
-				// visitor who pressed a priced buy button looking at neither a
-				// price nor a button. This lands on the builder itself.
+				// To the builder's own page, not down this one: a visitor who
+				// pressed a priced buy button wants the sizes and the towels,
+				// not a scroll past everything between here and the builder.
+				// The builder further down stays for whoever reads on. Falls
+				// back to #napravi-paket until the page exists.
 				?>
-				<a href="#napravi-paket" class="btn btn--primary hero__buy">
+				<a href="<?php echo esc_url( \Theme\Pages::builder_url() ); ?>" class="btn btn--primary hero__buy">
 					<span class="hero__buy-label"><?php echo esc_html( $hero_buy_label ); ?></span>
 					<span class="hero__buy-price"><?php echo esc_html( $hero_buy_price ); ?></span>
 				</a>

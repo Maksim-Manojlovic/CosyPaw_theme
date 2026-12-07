@@ -1286,7 +1286,7 @@ final class BlackFriday {
 					str_replace( ' ', " ", Catalog::format_price( self::TIERS[ self::CHOICE_TIER ] ) )
 				)
 			),
-			esc_url( home_url( '/' ) . '#napravi-paket' ),
+			esc_url( Pages::builder_url() ),
 			esc_html( $button['label'] ),
 			esc_html( $button['price'] )
 		);
@@ -1490,7 +1490,7 @@ final class BlackFriday {
 				'<div class="bf-hero__gifts">%4$s</div>' .
 				'<ol class="bf-hero__steps" aria-label="%5$s">%6$s</ol>' .
 				'<div class="bf-hero__cta">' .
-					'<a href="#napravi-paket" class="btn btn--primary hero__buy"><span class="hero__buy-label">%7$s</span><span class="hero__buy-price">%8$s</span></a>' .
+					'<a href="%10$s" class="btn btn--primary hero__buy"><span class="hero__buy-label">%7$s</span><span class="hero__buy-price">%8$s</span></a>' .
 					'<button type="button" class="hero__link bf-hero__pick" data-gift-open>%9$s<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' .
 				'</div>' .
 			'</div>',
@@ -1515,7 +1515,8 @@ final class BlackFriday {
 			$steps,
 			esc_html( $buy_label ),
 			esc_html( $buy_price ),
-			esc_html__( 'Izaberite poklon', 'cosypaw' )
+			esc_html__( 'Izaberite poklon', 'cosypaw' ),
+			esc_url( Pages::builder_url() )
 		);
 	}
 

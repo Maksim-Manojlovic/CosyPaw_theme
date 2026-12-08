@@ -124,7 +124,7 @@ final class Cloths extends ProductLine {
 	/**
 	 * Long description, shared by both colours.
 	 */
-	protected const DESCRIPTION = 'Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu, a ne razmazuje je. Koristi je za prozore, ogledala i tuš kabine, ali i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez hemije. Dimenzije su 29 cm x 21 cm. Pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje, i služi dugo, pa trošiš manje papirnih ubrusa.';
+	protected const DESCRIPTION = 'Magična krpa za stakla od rebraste mikrofibre upija vodu i hvata prašinu, a ne razmazuje je. Koristi je za prozore, ogledala i tuš kabine, ali i za kuhinjske radne površine i sudove. Briše bez tragova i dlačica, bez agresivnih sredstava. Dimenzije su 29 cm x 21 cm. Pere se u mašini na 40°C, bez omekšivača, da zadrži upijanje, i služi dugo, pa trošiš manje papirnih ubrusa.';
 
 	/**
 	 * The long description before it was reworded (2026-12-07, humanized).

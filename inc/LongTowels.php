@@ -141,7 +141,7 @@ final class LongTowels extends ProductLine {
 	/**
 	 * Long description, shared by every colour.
 	 */
-	protected const DESCRIPTION = 'Peškir od mekane, upijajuće tkanine, sa vezenim medom, šapicom i natpisom GOODLUCK na tkanoj borduri. Dimenzije su 50 cm x 25 cm. Duži je od peškira za ruke, pa ga koristiš i za lice i kosu. Lepo stoji na držaču pored lavaboa ili prebačen preko merdevina za peškire. Šaljemo ga širom Srbije, uz plaćanje pouzećem.';
+	protected const DESCRIPTION = 'Peškir od mekane, upijajuće tkanine, sa vezenim medom, šapicom i natpisom GOODLUCK na tkanoj borduri. Dimenzije peškira su 50 cm x 25 cm. Duži je od peškira za ruke, pa ga koristiš i za lice i kosu. Lepo stoji na držaču pored lavaboa ili prebačen preko merdevina za peškire. Šaljemo ga širom Srbije, uz plaćanje pouzećem.';
 
 	/**
 	 * See ProductLine::OLD_DESCRIPTIONS. The text before 2026-12-07.

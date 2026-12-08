@@ -114,7 +114,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 
 		<div class="footer-bottom">
-			<span><?php printf( /* translators: %d: current year. */ esc_html__( '© %d CosyPaw — Mekani svet peškira', 'cosypaw' ), (int) gmdate( 'Y' ) ); ?></span>
+			<span><?php printf( /* translators: %d: current year. */ esc_html__( '© %d CosyPaw · Mekani svet peškira', 'cosypaw' ), (int) gmdate( 'Y' ) ); ?></span>
 			<span><?php esc_html_e( 'Ručni rad • Made with love', 'cosypaw' ); ?></span>
 		</div>
 	</div>

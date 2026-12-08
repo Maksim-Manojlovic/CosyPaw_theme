@@ -37,7 +37,7 @@ $cosypaw_occasions = array(
 	array(
 		'motif' => 'zeka',
 		'title' => __( 'Za rođenje bebe', 'cosypaw' ),
-		'text'  => __( 'Devojčica ili dečak — mekani drugar za dečiju sobu ili kupatilo, spreman da dočeka bebu.', 'cosypaw' ),
+		'text'  => __( 'Za devojčicu ili dečaka: mekani drugar za dečiju sobu ili kupatilo, koji čeka bebu kod kuće.', 'cosypaw' ),
 	),
 	array(
 		'motif' => 'sova',
@@ -69,7 +69,7 @@ $cosypaw_offer  = array();
 if ( $cosypaw_qty > 1 && $cosypaw_gratis > 0 && $cosypaw_pay > 0 ) {
 	$cosypaw_offer[] = sprintf(
 		/* translators: 1: towels in the package, 2: towels paid for. */
-		__( 'U paketu od %1$d peškira plaćaš %2$d — pokloni za decu ne moraju biti skupi da bi bili nezaboravni.', 'cosypaw' ),
+		__( 'U paketu od %1$d peškira plaćaš %2$d, pa poklon za dete ne mora skupo da košta.', 'cosypaw' ),
 		$cosypaw_qty,
 		$cosypaw_pay
 	);
@@ -100,7 +100,7 @@ $cosypaw_motifs_href = \Theme\Pages::url( 'motivi' );
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'Pokloni', 'cosypaw' ); ?></span>
 			<h1 class="section__title"><?php esc_html_e( 'Poklon setovi peškira za decu i bebe', 'cosypaw' ); ?></h1>
-			<p class="section__lead"><?php esc_html_e( 'Ručno rađeni dečiji peškiri od mikrofibre, složeni u set po tvom izboru i spakovani u CosyPaw kutiju — poklon za bebu i decu koji se otvara uz osmeh i koristi svaki dan.', 'cosypaw' ); ?></p>
+			<p class="section__lead"><?php esc_html_e( 'Ručno rađeni dečiji peškiri od mikrofibre, složeni u set po tvom izboru i spakovani u CosyPaw kutiju. Poklon za bebu i decu koji se koristi svaki dan.', 'cosypaw' ); ?></p>
 		</div>
 	</section>
 

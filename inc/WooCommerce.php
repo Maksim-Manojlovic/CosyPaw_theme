@@ -1544,8 +1544,8 @@ final class WooCommerce {
 		$specs = (array) apply_filters(
 			'cosypaw_product_specs',
 			array(
-				__( 'Materijal', 'cosypaw' )  => __( 'Plišana mikrofibra — mekana, lagana i jako upijajuća.', 'cosypaw' ),
-				__( 'Dimenzije', 'cosypaw' )  => __( 'Prosečno 22 cm x 18 cm — tačna veličina zavisi od oblika i motiva.', 'cosypaw' ),
+				__( 'Materijal', 'cosypaw' )  => __( 'Plišana mikrofibra: mekana, lagana i jako upijajuća.', 'cosypaw' ),
+				__( 'Dimenzije', 'cosypaw' )  => __( 'Prosečno 22 cm x 18 cm. Tačna veličina zavisi od oblika i motiva.', 'cosypaw' ),
 				__( 'Kačenje', 'cosypaw' )    => __( 'Alka za kačenje, da peškir uvek stoji na svom mestu.', 'cosypaw' ),
 				__( 'Održavanje', 'cosypaw' ) => __( 'Mašinsko pranje na 40°C, bez omekšivača. Suši se brzo i ne gubi oblik.', 'cosypaw' ),
 				__( 'Dostava', 'cosypaw' )    => __( 'Plaćanje pouzećem, isporuka 2–4 dana širom Srbije.', 'cosypaw' ),

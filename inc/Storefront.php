@@ -121,7 +121,7 @@ final class Storefront {
 	}
 
 	/**
-	 * The hero's buy button: "Uzmi 3 — plati 2" and the package price.
+	 * The hero's buy button: "Uzmi 3, plati 2" and the package price.
 	 *
 	 * Derived from the package the builder opens on, never typed: reprice it in
 	 * wp-admin and the button stops making the promise instead of making a false
@@ -139,8 +139,8 @@ final class Storefront {
 		return array(
 			'label' => $qty > 1 && $gratis > 0 && $pay > 0
 				? sprintf(
-					/* translators: 1: towels in the package, 2: towels paid for, e.g. "Uzmi 3 — plati 2". */
-					__( 'Uzmi %1$d — plati %2$d', 'cosypaw' ),
+					/* translators: 1: towels in the package, 2: towels paid for, e.g. "Uzmi 3, plati 2". */
+					__( 'Uzmi %1$d, plati %2$d', 'cosypaw' ),
 					$qty,
 					$pay
 				)

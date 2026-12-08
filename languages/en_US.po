@@ -17,8 +17,8 @@ msgstr "Next"
 msgid "Ova stranica se sakrila"
 msgstr "This page is hiding"
 
-msgid "Stranicu nismo našli — možda je premeštena. Probaj pretragu ili se vrati na početnu."
-msgstr "We couldn't find the page — it may have moved. Try a search or head back home."
+msgid "Stranicu nismo našli, možda je premeštena. Probaj pretragu ili se vrati na početnu."
+msgstr "We couldn't find the page, it may have moved. Try a search or head back home."
 
 msgid "Nazad na početnu"
 msgstr "Back to home"
@@ -176,8 +176,8 @@ msgstr "You can look at and buy every part of the bundle on its own, too."
 msgid "Ima ga i u poklon paketu"
 msgstr "Also in a gift bundle"
 
-msgid "Gotovi paketi u kojima je i ovaj proizvod — jeftinije nego kad ih kupuješ posebno."
-msgstr "Ready-made bundles with this product in them — cheaper than buying each part on its own."
+msgid "Gotovi paketi u kojima je i ovaj proizvod. U paketu je jeftinije."
+msgstr "Ready-made bundles that include this product. It costs less in a bundle."
 
 msgid "Paketi"
 msgstr "Packages"
@@ -191,8 +191,8 @@ msgstr "Ordering"
 msgid "Poruči preko DM-a ili korpe.<br>Plaćanje pouzećem."
 msgstr "Order via DM or the cart.<br>Cash on delivery."
 
-msgid "© %d CosyPaw — Mekani svet peškira"
-msgstr "© %d CosyPaw — A soft world of towels"
+msgid "© %d CosyPaw · Mekani svet peškira"
+msgstr "© %d CosyPaw · A soft world of towels"
 
 msgid "Ručni rad • Made with love"
 msgstr "Handmade • Made with love"
@@ -278,20 +278,20 @@ msgstr "Collection"
 msgid "Dečiji peškiri u obliku životinja"
 msgstr "Children’s towels in animal shapes"
 
-msgid "%1$d ručno rađenih peškira od mikrofibre, sa alkom za kačenje, od %2$s po komadu. Izaberi drugara za svoje dete — kupi jedan ili ih spoji u paket i uštedi."
-msgstr "%1$d handmade microfiber towels with a hanging loop, from %2$s each. Pick a friend for your child — buy one, or bundle them and save."
+msgid "%1$d ručno rađenih peškira od mikrofibre, sa alkom za kačenje, od %2$s po komadu. Izaberi drugara za svoje dete. Možeš uzeti jedan, a u paketu su jeftiniji."
+msgstr "%1$d handmade microfiber towels with a hanging loop, from %2$s each. Pick a friend for your child. You can take just one, and they cost less in a bundle."
 
 msgid "Peškiri životinjice"
 msgstr "Little animal towels"
 
-msgid "Meki drugari koji čekaju na kuki — dete samo bira svog i raduje mu se posle svakog pranja ruku."
-msgstr "Soft friends waiting on the hook — a child picks their own and looks forward to it after every hand wash."
+msgid "Meki drugari koji čekaju na kuki. Dete samo bira svog."
+msgstr "Soft friends waiting on the hook. A child picks their own."
 
 msgid "Zalogajčići"
 msgstr "Little treats"
 
-msgid "Voće i poslastice od mikrofibre — vesela sitnica za kupatilo ili kuhinju."
-msgstr "Fruit and sweets in microfiber — a cheerful little thing for the bathroom or the kitchen."
+msgid "Voće i poslastice od mikrofibre, za kupatilo ili kuhinju."
+msgstr "Fruit and treats made of microfiber, for the bathroom or the kitchen."
 
 msgid "Cvetići i listići"
 msgstr "Flowers and leaves"
@@ -338,8 +338,8 @@ msgstr "Towel gift sets for children and babies"
 msgid "Pokloni"
 msgstr "Gifts"
 
-msgid "Ručno rađeni dečiji peškiri od mikrofibre, složeni u set po tvom izboru i spakovani u CosyPaw kutiju — poklon za bebu i decu koji se otvara uz osmeh i koristi svaki dan."
-msgstr "Handmade children’s microfiber towels, put together into a set of your choosing and packed in a CosyPaw box — a gift for babies and children that is opened with a smile and used every day."
+msgid "Ručno rađeni dečiji peškiri od mikrofibre, složeni u set po tvom izboru i spakovani u CosyPaw kutiju. Poklon za bebu i decu koji se koristi svaki dan."
+msgstr "Handmade children’s microfiber towels, put together in a set of your choice and packed in a CosyPaw box. A gift for babies and children that gets used every day."
 
 msgid "Poklon za svaku priliku"
 msgstr "A gift for every occasion"
@@ -347,8 +347,8 @@ msgstr "A gift for every occasion"
 msgid "Za rođenje bebe"
 msgstr "For a new baby"
 
-msgid "Devojčica ili dečak — mekani drugar za dečiju sobu ili kupatilo, spreman da dočeka bebu."
-msgstr "A girl or a boy — a soft friend for the nursery or the bathroom, ready to welcome the baby."
+msgid "Za devojčicu ili dečaka: mekani drugar za dečiju sobu ili kupatilo, koji čeka bebu kod kuće."
+msgstr "For a girl or a boy: a soft friend for the nursery or bathroom, waiting for the baby at home."
 
 msgid "Za krštenje"
 msgstr "For a christening"
@@ -386,8 +386,8 @@ msgstr "children’s towels in animal shapes"
 msgid "Ako tražiš personalizovane poklone za decu, set sastavljaš sam: izaberi oblike po ukusu deteta iz naše kolekcije %s, zalogajčića i cvetića."
 msgstr "If you are looking for personalised gifts for children, you put the set together yourself: choose shapes to the child’s taste from our collection of %s, treats and flowers."
 
-msgid "U paketu od %1$d peškira plaćaš %2$d — pokloni za decu ne moraju biti skupi da bi bili nezaboravni."
-msgstr "In a package of %1$d towels you pay for %2$d — gifts for children do not have to be expensive to be unforgettable."
+msgid "U paketu od %1$d peškira plaćaš %2$d, pa poklon za dete ne mora skupo da košta."
+msgstr "In a bundle of %1$d towels you pay for %2$d, so a gift for a child doesn’t have to cost much."
 
 msgid "Za porudžbine preko %s dostava je besplatna, a plaćaš pouzećem."
 msgstr "Orders over %s ship free, and you pay cash on delivery."
@@ -893,8 +893,8 @@ msgstr "Order a towel"
 msgid "Mekani Cuddle Puff jastuci sa okicama"
 msgstr "Soft Cuddle Puff pillows with little eyes"
 
-msgid "Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa šarenim laticama i vezenim licem — i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, fotelju, sofu, krevet ili dečiju sobu, od %s."
-msgstr "Plump plush pillows in five shapes: round and square with embroidered eyes, a little beak and a leaf, a flower with colourful petals, the smiling Smajli and the premium Šarenko with rainbow petals and an embroidered face — and the new 100 cm long pillow Dugonja, in four characters. For a chair, an armchair, the sofa, the bed or a child’s room, from %s."
+msgid "Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Tu je i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
+msgstr "Plump plush pillows in five shapes: the round and square ones with embroidered eyes, a beak and a leaf, the flower with coloured petals, the smiling Smajli and the premium Šarenko with an embroidered face. There is also the new long Dugonja pillow, 100 cm, in four characters. For a chair, a sofa, a bed or a child’s room, from %s."
 
 msgid "Jastuci za dom"
 msgstr "Pillows for the home"
@@ -1121,20 +1121,20 @@ msgstr "When you would rather not choose yourself: towels and a pillow, already 
 msgid "Peškiri u poklon paketu"
 msgstr "Towels in a gift bundle"
 
-msgid "Uz dečije peškire, jastuke ili krpice — jeftinije nego posebno."
-msgstr "With children’s towels, pillows or cloths — cheaper than separately."
+msgid "Uz dečije peškire, jastuke ili krpice, jeftinije nego posebno."
+msgstr "With children’s towels, pillows or cloths, cheaper than separately."
 
 msgid "Cuddle Puff jastuci u poklon paketu"
 msgstr "Cuddle Puff pillows in a gift bundle"
 
-msgid "Uz peškire i krpice — jeftinije nego posebno."
-msgstr "With towels and cloths — cheaper than separately."
+msgid "Uz peškire i krpice, jeftinije nego posebno."
+msgstr "With towels and cloths, cheaper than separately."
 
 msgid "Složi svoj paket"
 msgstr "Build your own bundle"
 
-msgid "Ovo je naš predlog. Promeni boju ili oblik bilo kog dela — cena paketa ostaje ista."
-msgstr "This is our suggestion. Change the colour or shape of any part — the bundle price stays the same."
+msgid "Ovo je naš predlog. Promeni boju ili oblik bilo kog dela, cena paketa ostaje ista."
+msgstr "This is our suggestion. Change the colour or shape of any part, the bundle price stays the same."
 
 msgid "Promeni"
 msgstr "Change"
@@ -1145,8 +1145,8 @@ msgstr "%s: choose a colour"
 msgid "%s: izaberi oblik"
 msgstr "%s: choose a shape"
 
-msgid "Nešto iz paketa trenutno nije dostupno — izaberi drugu boju ili oblik."
-msgstr "Something in the bundle is not available right now — choose another colour or shape."
+msgid "Nešto iz paketa trenutno nije dostupno. Izaberi drugu boju ili oblik."
+msgstr "Something in the bundle isn’t available right now. Choose another colour or shape."
 
 msgid "Peškir"
 msgstr "Towel"
@@ -1166,8 +1166,8 @@ msgstr "Flower pillow"
 msgid "Poklon paketi"
 msgstr "Gift bundles"
 
-msgid "Gotove kombinacije peškira, Cuddle Puff jastuka i magičnih krpica, složene za jednu priliku — i jeftinije nego kad ih kupuješ posebno."
-msgstr "Ready-made combinations of towels, Cuddle Puff pillows and magic cloths, put together for one occasion — and cheaper than buying them separately."
+msgid "Gotove kombinacije peškira, Cuddle Puff jastuka i magičnih krpica, složene za jednu priliku. U paketu su jeftinije nego pojedinačno."
+msgstr "Ready-made sets of towels, Cuddle Puff pillows and magic cloths, put together for one occasion. They cost less than buying each item separately."
 
 msgid "Prilike"
 msgstr "Occasions"
@@ -1289,8 +1289,8 @@ msgstr "Open cart"
 msgid "dodat u korpu"
 msgstr "added to cart"
 
-msgid "Demo prodavnice — porudžbina nije aktivna"
-msgstr "Demo shop — ordering is not active"
+msgid "Demo prodavnica: porudžbina nije aktivna"
+msgstr "Demo shop: the order is not live"
 
 msgid "Ukloni"
 msgstr "Remove"
@@ -1427,23 +1427,23 @@ msgstr "design"
 msgid "peškira"
 msgstr "designs"
 
-msgid "Najviše %d peškira odjednom — dodaj ovaj paket u korpu, pa napravi sledeći"
-msgstr "At most %d designs at once — add this package to the cart, then build the next"
+msgid "Najviše %d peškira odjednom. Dodaj ovaj paket u korpu, pa napravi sledeći"
+msgstr "Up to %d towels at a time. Add this bundle to the cart, then make the next one"
 
-msgid "Izaberi još %d — paket nije popunjen"
-msgstr "Choose %d more — the package isn't full"
+msgid "Paket nije popunjen, izaberi još %d"
+msgstr "The bundle isn’t full yet, pick %d more"
 
 msgid "Ukloni peškir"
 msgstr "Remove design"
 
-msgid "Dodato u paket — izaberi još %d"
-msgstr "Added to the package — choose %d more"
+msgid "Dodato u paket. Izaberi još %d"
+msgstr "Added to the bundle. Pick %d more"
 
-msgid "Paket je pun — dodaj u korpu ili izaberi još"
-msgstr "The package is full — add it to the cart or choose more"
+msgid "Paket je pun. Dodaj ga u korpu ili izaberi još"
+msgstr "The bundle is full. Add it to the cart or pick more"
 
-msgid "Dodato — u paketu je %d peškira"
-msgstr "Added — %d designs in the package"
+msgid "Dodato. U paketu je %d peškira"
+msgstr "Added. The bundle has %d towels"
 
 msgid "+ %s"
 msgstr "+ %s"
@@ -1469,8 +1469,8 @@ msgstr "Put %1$d towels in a bundle and save %2$s"
 msgid "Dodajem…"
 msgstr "Adding…"
 
-msgid "Dodavanje nije uspelo — pokušaj ponovo"
-msgstr "Couldn't add to the cart — please try again"
+msgid "Dodavanje nije uspelo, pokušaj ponovo"
+msgstr "Couldn’t add it, please try again"
 
 msgid "U tvom domu"
 msgstr "In your home"
@@ -1505,8 +1505,8 @@ msgstr "Opening a CosyPaw package"
 msgid "Svaki paket je mali poklon"
 msgstr "Every package is a little gift"
 
-msgid "Pažljivo upakovano u CosyPaw kutiju, sa porukom dobrodošlice i mirisom lavande — idealno za rođendan, bebi šauer ili samo da nekog razmaziš."
-msgstr "Carefully packed in a CosyPaw box, with a welcome note and a scent of lavender — perfect for a birthday, baby shower, or just to spoil someone."
+msgid "Pakujemo ga u CosyPaw kutiju, sa porukom dobrodošlice i mirisom lavande. Dobar je za rođendan, bebi šauer ili bez povoda."
+msgstr "We pack it in a CosyPaw box with a welcome note and a scent of lavender. Good for a birthday, a baby shower or just because."
 
 msgid "Jezik"
 msgstr "Language"
@@ -1583,14 +1583,14 @@ msgstr "FAQ"
 msgid "Sve što te zanima"
 msgstr "Everything you want to know"
 
-msgid "Ako ne nađeš odgovor, piši nam — rado pomažemo."
-msgstr "If you don't find an answer, write to us — we're happy to help."
+msgid "Ako ne nađeš odgovor, piši nam i rado ćemo pomoći."
+msgstr "If you can’t find an answer, write to us and we’ll gladly help."
 
 msgid "Od čega su peškiri napravljeni?"
 msgstr "What are the towels made of?"
 
-msgid "Od plišane mikrofibre — mekane, lagane i jako upijajuće. Prijatna je i nežnoj dečjoj koži."
-msgstr "From plush microfiber — soft, light and highly absorbent. Gentle even on a child's skin."
+msgid "Od plišane mikrofibre, koja je mekana, lagana i dobro upija. Prijatna je i za nežnu dečiju kožu."
+msgstr "Plush microfiber, which is soft, light and very absorbent. It is gentle on delicate children’s skin too."
 
 msgid "Kako se peru?"
 msgstr "How are they washed?"
@@ -1601,8 +1601,8 @@ msgstr "Machine wash at 40°C, without fabric softener so they stay absorbent. T
 msgid "Mogu li da ih koristim i za ljubimce?"
 msgstr "Can I use them for pets too?"
 
-msgid "Mogu. Mnogi ih koriste kao peškir za pse — za brisanje šapa posle šetnje. Mikrofibra brzo upije vlagu, a peškir se lako opere u mašini."
-msgstr "Yes. Many people use them as a dog towel — for wiping paws after a walk. Microfiber soaks up damp quickly, and the towel is easy to machine-wash."
+msgid "Mogu. Mnogi ih koriste kao peškir za pse, za brisanje šapa posle šetnje. Mikrofibra brzo upije vlagu, a peškir se lako opere u mašini."
+msgstr "Yes. Many people use them as a dog towel, for wiping paws after a walk. Microfiber soaks up damp quickly, and the towel is easy to machine-wash."
 
 msgid "Koliko traje dostava?"
 msgstr "How long does delivery take?"
@@ -1616,8 +1616,8 @@ msgstr "Delivery is 2–4 business days across Serbia."
 msgid "Kako mogu da platim?"
 msgstr "How can I pay?"
 
-msgid "Plaćanje je pouzećem — platiš kuriru pri preuzimanju paketa."
-msgstr "Payment is cash on delivery — you pay the courier when you receive the package."
+msgid "Plaćanje je pouzećem: platiš kuriru kad preuzmeš paket."
+msgstr "Payment is cash on delivery: you pay the courier when you collect the parcel."
 
 msgid "Gde mogu da ostavim utisak?"
 msgstr "Where can I leave a review?"
@@ -1629,7 +1629,10 @@ msgid "Plaćanje pouzećem"
 msgstr "Cash on delivery"
 
 msgid "Plaćaš gotovinom pri preuzimanju — kuriru na vratima ili nama lično."
-msgstr "You pay in cash on receipt — to the courier at your door, or to us in person."
+msgstr "You pay in cash on receipt, to the courier at your door or to us in person."
+
+msgid "Plaćaš gotovinom pri preuzimanju, kuriru na vratima ili nama lično."
+msgstr "You pay in cash on receipt, to the courier at your door or to us in person."
 
 msgid "Pripremi iznos u gotovini za trenutak preuzimanja."
 msgstr "Have the amount ready in cash for the moment of handover."
@@ -1646,8 +1649,8 @@ msgstr "Handmade children’s towels with a hanging loop. We have %d shapes."
 msgid "besplatna dostava"
 msgstr "free shipping"
 
-msgid "Uzmi %1$d — plati %2$d"
-msgstr "Take %1$d — pay for %2$d"
+msgid "Uzmi %1$d, plati %2$d"
+msgstr "Take %1$d, pay for %2$d"
 
 msgid "ili pogledaj svih %d peškira"
 msgstr "or see all %d towels"
@@ -1667,14 +1670,14 @@ msgstr "1 more towel free"
 msgid "Još malo, pa povoljnije"
 msgstr "A little more, a little cheaper"
 
-msgid "Još jedan peškir košta %s — i dostava je na nama."
-msgstr "One more towel costs %s — and delivery is on us."
+msgid "Još jedan peškir košta %s, a dostava je onda na nama."
+msgstr "One more towel costs %s, and then delivery is on us."
 
-msgid "Još jedan peškir košta %1$s umesto pune cene — ušteda %2$s."
-msgstr "One more towel costs %1$s instead of full price — you save %2$s."
+msgid "Još jedan peškir košta %1$s umesto pune cene, pa uštediš %2$s."
+msgstr "One more towel costs %1$s instead of the full price, so you save %2$s."
 
-msgid "Još jedan peškir je gratis — ukupna cena se ne menja."
-msgstr "One more towel is free — the total does not change."
+msgid "Još jedan peškir je gratis, ukupna cena se ne menja."
+msgstr "One more towel is free, the total does not change."
 
 msgid "Sledeći peškir"
 msgstr "Next towel"
@@ -1682,8 +1685,8 @@ msgstr "Next towel"
 msgid "Gratis"
 msgstr "Free"
 
-msgid "Dodaj još jedan — ukupna cena ostaje ista."
-msgstr "Add one more — the total stays the same."
+msgid "Dodaj još jedan, ukupna cena ostaje ista."
+msgstr "Add one more, the total stays the same."
 
 msgid "Dodaj"
 msgstr "Add"
@@ -1703,8 +1706,8 @@ msgstr "%s to go"
 msgid "Prag se računa na zbir peškira (%s) — ušteda na paketima se ne oduzima."
 msgstr "The threshold counts the towels themselves (%s) — the package saving is not subtracted."
 
-msgid "Dodaj još jedan peškir i pređeš %s — dostava je onda na nama."
-msgstr "Add one more towel to pass %s — delivery is then on us."
+msgid "Dodaj još jedan peškir i pređeš %s, pa je dostava na nama."
+msgstr "Add one more towel to go over %s, and delivery is on us."
 
 msgid "Dostava je besplatna preko %s."
 msgstr "Delivery is free over %s."
@@ -1721,14 +1724,14 @@ msgstr "You save the %s courier fee."
 msgid "Ispod toga poštarinu plaćaš kuriru, %s."
 msgstr "Below that, you pay the courier %s for delivery."
 
-msgid "Još %1$s do besplatne dostave — umesto %2$s poštarine kuriru"
-msgstr "%1$s more for free delivery — instead of paying the courier %2$s"
+msgid "Još %1$s do besplatne dostave, umesto %2$s poštarine kuriru"
+msgstr "%1$s more for free delivery, instead of paying the courier %2$s"
 
 msgid "Dostava je na nama"
 msgstr "Delivery is on us"
 
-msgid "Besplatna dostava je ostvarena — sve što dodaš stiže bez poštarine."
-msgstr "Free delivery earned — anything you add ships at no extra cost."
+msgid "Imaš besplatnu dostavu. Sve što dodaš stiže bez poštarine."
+msgstr "You have free delivery. Anything you add ships free."
 
 msgid "Ostatak družine te čeka"
 msgstr "The rest of the crew is waiting"
@@ -1763,14 +1766,14 @@ msgstr "How are the towels?"
 msgid "Reci nam par reči o svojim peškirima"
 msgstr "Tell us a few words about your towels"
 
-msgid "Prošlo je nedelju dana otkad je paket stigao — taman dovoljno da se peškiri okače, isprobaju i operu bar jednom."
-msgstr "A week has passed since the parcel arrived — just enough time to hang the towels, try them out and wash them at least once."
+msgid "Paket je stigao pre nedelju dana, pa su peškiri verovatno već okačeni i bar jednom oprani."
+msgstr "Your parcel arrived a week ago, so the towels are probably up on their hooks and have been washed at least once."
 
 msgid "Ako imaš minut, ostavi kratku recenziju. Pomaže drugima da izaberu, a nama da znamo šta da pravimo sledeće."
 msgstr "If you have a minute, leave a short review. It helps others choose, and it tells us what to make next."
 
-msgid "Hvala na poverenju — CosyPaw"
-msgstr "Thank you for your trust — CosyPaw"
+msgid "Hvala na poverenju. CosyPaw tim"
+msgstr "Thank you for your trust. The CosyPaw team"
 
 msgid "Kupac"
 msgstr "Customer"
@@ -1811,8 +1814,8 @@ msgstr "Go to cart"
 msgid "Materijal"
 msgstr "Fabric"
 
-msgid "Plišana mikrofibra — mekana, lagana i jako upijajuća."
-msgstr "Plush microfibre — soft, light and highly absorbent."
+msgid "Plišana mikrofibra: mekana, lagana i jako upijajuća."
+msgstr "Plush microfibre: soft, light and highly absorbent."
 
 msgid "Cuddle Puff jastuci su punašni, mekani jastuci od rebraste plišane tkanine, sa vezenim okicama, žutim kljunićem i plišanim zelenim listićem na vrhu. Talasaste ivice obrubljene su svetlom, čupavom tkaninom, a sa strane je omčica za kačenje. Dimenzije kockastog jastuka su 41 cm x 41 cm. Jednako lepo stoje kao jastuk za stolicu ili fotelju, kao ukrasni jastuk na sofi i kao plišani drug u dečijoj sobi — i unose osmeh u svaki kutak doma."
 msgstr "Cuddle Puff pillows are plump, soft pillows of ribbed plush, with embroidered eyes, a yellow beak and a plush green leaf on top. Their wavy edges are trimmed with a light, fluffy fabric, and there is a little hanging loop on the side. The square pillow measures 41 cm x 41 cm. They look just as good as a chair or armchair cushion, as a decorative pillow on the sofa and as a plush friend in a child’s room — and they bring a smile to every corner of the home."
@@ -1838,8 +1841,8 @@ msgstr "Turquoise"
 msgid "Dimenzije"
 msgstr "Size"
 
-msgid "Prosečno 22 cm x 18 cm — tačna veličina zavisi od oblika i motiva."
-msgstr "On average 22 cm x 18 cm — the exact size depends on the shape and motif."
+msgid "Prosečno 22 cm x 18 cm. Tačna veličina zavisi od oblika i motiva."
+msgstr "About 22 cm x 18 cm. The exact size depends on the shape and motif."
 
 msgid "41 cm x 45 cm."
 msgstr "41 cm x 45 cm."
@@ -1877,8 +1880,8 @@ msgstr "Black Friday"
 msgid "Crni petak: poklon uz svaku porudžbinu od %s"
 msgstr "Black Friday: a gift with every order from %s"
 
-msgid "Crni petak — pokloni uz porudžbinu"
-msgstr "Black Friday — gifts with your order"
+msgid "Crni petak: pokloni uz porudžbinu"
+msgstr "Black Friday: gifts with your order"
 
 msgid "Poklon"
 msgstr "Gift"
@@ -1922,17 +1925,17 @@ msgstr "Teddy towel and the cloth set"
 msgid "Pokloni rastu sa korpom"
 msgstr "The bigger the cart, the bigger the gift"
 
-msgid "Uz porudžbinu od %s birate jedan poklon — gratis, uz besplatnu dostavu."
-msgstr "With an order from %s you choose one gift — free, with free delivery."
+msgid "Uz porudžbinu od %s birate jedan poklon gratis, a dostava je besplatna."
+msgstr "With an order of %s you choose one free gift, and delivery is free."
 
-msgid "Uz porudžbinu od %s birate jedan poklon — gratis."
-msgstr "With an order from %s you choose one gift — free."
+msgid "Uz porudžbinu od %s birate jedan poklon gratis."
+msgstr "With an order of %s you choose one free gift."
 
 msgid "Akcija traje do %s, dok traju zalihe."
 msgstr "Offer runs until %s, while stocks last."
 
-msgid "Čuvanje nije uspelo — pokušajte ponovo."
-msgstr "Could not save — please try again."
+msgid "Čuvanje nije uspelo. Pokušajte ponovo."
+msgstr "Saving failed. Please try again."
 
 msgid "Akcija trenutno nije aktivna."
 msgstr "The offer is not running right now."
@@ -1940,8 +1943,8 @@ msgstr "The offer is not running right now."
 msgid "Sačuvano: %1$s. Stiže gratis uz porudžbinu od %2$s."
 msgstr "Saved: %1$s. It comes free with an order from %2$s."
 
-msgid "Još %s do prvog poklona — magična krpa gratis."
-msgstr "%s more to your first gift — a free magic cloth."
+msgid "Još %s i dobijaš prvi poklon: magičnu krpu gratis."
+msgstr "Another %s and you get the first gift: a free magic cloth."
 
 msgid "Magična krpa je vaša. Još %s do peškira Meda i besplatne dostave."
 msgstr "The magic cloth is yours. %s more to the Teddy towel and free delivery."
@@ -1961,11 +1964,11 @@ msgstr "A gift with %s"
 msgid "svaku porudžbinu"
 msgstr "every order"
 
-msgid "Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa — gratis, uz besplatnu dostavu."
-msgstr "With an order from %s you choose the Teddy towel or the magic cloth set — free, with free delivery."
+msgid "Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis, a dostava je besplatna."
+msgstr "With an order of %s you choose a Meda towel or a set of magic cloths for free, and delivery is free."
 
-msgid "Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa — gratis."
-msgstr "With an order from %s you choose the Teddy towel or the magic cloth set — free."
+msgid "Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis."
+msgstr "With an order of %s you choose a Meda towel or a set of magic cloths for free."
 
 msgid "Sledeći korak: izaberite peškire. Poklon se sam dodaje u korpu kad porudžbina pređe %s."
 msgstr "Next step: choose your towels. The gift is added to the cart by itself once the order passes %s."
@@ -1973,8 +1976,8 @@ msgstr "Next step: choose your towels. The gift is added to the cart by itself o
 msgid "Učitavam korpu…"
 msgstr "Loading your cart…"
 
-msgid "Sesija je istekla — pokušajte ponovo."
-msgstr "Your session expired — please try again."
+msgid "Sesija je istekla. Pokušajte ponovo."
+msgstr "Your session expired. Please try again."
 
 msgid "Ta stavka više nije u korpi."
 msgstr "That item is no longer in the cart."
@@ -1982,8 +1985,8 @@ msgstr "That item is no longer in the cart."
 msgid "Taj peškir trenutno nije u ponudi."
 msgstr "That towel is not on offer right now."
 
-msgid "Dodavanje nije uspelo — pokušajte ponovo."
-msgstr "Could not add it — please try again."
+msgid "Dodavanje nije uspelo. Pokušajte ponovo."
+msgstr "Couldn’t add it. Please try again."
 
 msgid "Korpa je prazna"
 msgstr "Your cart is empty"

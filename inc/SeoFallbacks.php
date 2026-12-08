@@ -422,7 +422,7 @@ final class SeoFallbacks {
 		return array(
 			'title'       => $term->name . ' | CosyPaw',
 			'description' => $this->trim_to_length(
-				$term->name . ' — CosyPaw ručno rađeni peškiri i dodaci od mikrofibere. Poruči pouzećem, dostava 2–4 dana širom Srbije.'
+				$term->name . ': CosyPaw ručno rađeni peškiri i dodaci od mikrofibere. Poruči pouzećem, dostava 2–4 dana širom Srbije.'
 			),
 		);
 	}

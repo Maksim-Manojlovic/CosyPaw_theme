@@ -75,7 +75,7 @@ $cosypaw_collection = \Theme\Pages::url( 'motivi' );
 			'keys'  => array( 'kupatilo-za-porodicu', 'novi-dom', 'za-dvoje' ),
 			'id'    => 'poklon-paketi',
 			'title' => __( 'Peškiri u poklon paketu', 'cosypaw' ),
-			'lead'  => __( 'Uz dečije peškire, jastuke ili krpice — jeftinije nego posebno.', 'cosypaw' ),
+			'lead'  => __( 'Uz dečije peškire, jastuke ili krpice, jeftinije nego posebno.', 'cosypaw' ),
 		)
 	);
 	?>

@@ -500,7 +500,7 @@ final class CheckoutSetup {
 			array(
 				'enabled'            => 'yes',
 				'title'              => 'Plaćanje pouzećem',
-				'description'        => 'Plaćaš gotovinom pri preuzimanju — kuriru na vratima ili nama lično.',
+				'description'        => 'Plaćaš gotovinom pri preuzimanju, kuriru na vratima ili nama lično.',
 				'instructions'       => 'Pripremi iznos u gotovini za trenutak preuzimanja.',
 				'enable_for_methods' => array(),
 				'enable_for_virtual' => 'yes',

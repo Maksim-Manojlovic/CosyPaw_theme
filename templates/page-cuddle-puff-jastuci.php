@@ -53,7 +53,7 @@ if ( null !== $cosypaw_dugonja ) {
 				echo esc_html(
 					sprintf(
 						/* translators: %s: formatted price of one pillow. */
-						__( 'Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa šarenim laticama i vezenim licem — i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, fotelju, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' ),
+						__( 'Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Tu je i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' ),
 						\Theme\Catalog::format_price( \Theme\Pillows::from_price( $cosypaw_pillows ) )
 					)
 				);
@@ -85,7 +85,7 @@ if ( null !== $cosypaw_dugonja ) {
 			'keys'  => array( 'kutak-za-decju-sobu', 'novi-dom', 'za-dvoje' ),
 			'id'    => 'poklon-paketi',
 			'title' => __( 'Cuddle Puff jastuci u poklon paketu', 'cosypaw' ),
-			'lead'  => __( 'Uz peškire i krpice — jeftinije nego posebno.', 'cosypaw' ),
+			'lead'  => __( 'Uz peškire i krpice, jeftinije nego posebno.', 'cosypaw' ),
 		)
 	);
 	?>

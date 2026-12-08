@@ -76,7 +76,7 @@ $cosypaw_video = (string) apply_filters(
 		<p class="pkg-banner__text">
 			<?php
 			echo wp_kses(
-				__( 'Pažljivo upakovano u CosyPaw kutiju, sa porukom dobrodošlice i mirisom lavande — idealno za rođendan, bebi šauer ili samo da nekog razmaziš.', 'cosypaw' ),
+				__( 'Pakujemo ga u CosyPaw kutiju, sa porukom dobrodošlice i mirisom lavande. Dobar je za rođendan, bebi šauer ili bez povoda.', 'cosypaw' ),
 				array( 'strong' => array() )
 			);
 			?>

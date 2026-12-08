@@ -28,7 +28,7 @@ if ( ! $cosypaw_faqs ) {
 	<div class="section__head">
 		<span class="eyebrow"><?php esc_html_e( 'Česta pitanja', 'cosypaw' ); ?></span>
 		<h2 class="section__title"><?php esc_html_e( 'Sve što te zanima', 'cosypaw' ); ?></h2>
-		<p class="section__lead"><?php esc_html_e( 'Ako ne nađeš odgovor, piši nam — rado pomažemo.', 'cosypaw' ); ?></p>
+		<p class="section__lead"><?php esc_html_e( 'Ako ne nađeš odgovor, piši nam i rado ćemo pomoći.', 'cosypaw' ); ?></p>
 	</div>
 
 	<div class="faq">

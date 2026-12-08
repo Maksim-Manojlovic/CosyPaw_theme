@@ -37,7 +37,7 @@ if ( ! $cosypaw_slots ) {
 ?>
 <div class="bundle-picker" data-bundle-picker>
 	<p class="bundle-picker__title"><?php esc_html_e( 'Složi svoj paket', 'cosypaw' ); ?></p>
-	<p class="bundle-picker__hint"><?php esc_html_e( 'Ovo je naš predlog. Promeni boju ili oblik bilo kog dela — cena paketa ostaje ista.', 'cosypaw' ); ?></p>
+	<p class="bundle-picker__hint"><?php esc_html_e( 'Ovo je naš predlog. Promeni boju ili oblik bilo kog dela, cena paketa ostaje ista.', 'cosypaw' ); ?></p>
 
 	<ul class="bundle-picker__slots" role="list">
 		<?php foreach ( $cosypaw_slots as $cosypaw_i => $cosypaw_slot ) : ?>

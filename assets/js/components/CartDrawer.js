@@ -23,7 +23,7 @@ export class CartDrawer {
 		this.l10n = Object.assign(
 			{
 				addedSuffix: 'dodat u korpu',
-				demoMsg: 'Demo prodavnice — porudžbina nije aktivna',
+				demoMsg: 'Demo prodavnica: porudžbina nije aktivna',
 				removeLabel: 'Ukloni',
 				currency: 'RSD',
 				locale: 'de-DE',

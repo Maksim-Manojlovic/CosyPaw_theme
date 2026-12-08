@@ -424,7 +424,7 @@ final class Seo {
 		return array(
 			array(
 				'q' => __( 'Od čega su peškiri napravljeni?', 'cosypaw' ),
-				'a' => __( 'Od plišane mikrofibre — mekane, lagane i jako upijajuće. Prijatna je i nežnoj dečjoj koži.', 'cosypaw' ),
+				'a' => __( 'Od plišane mikrofibre, koja je mekana, lagana i dobro upija. Prijatna je i za nežnu dečiju kožu.', 'cosypaw' ),
 			),
 			array(
 				'q' => __( 'Kako se peru?', 'cosypaw' ),
@@ -435,7 +435,7 @@ final class Seo {
 			// FAQPage node.
 			array(
 				'q' => __( 'Mogu li da ih koristim i za ljubimce?', 'cosypaw' ),
-				'a' => __( 'Mogu. Mnogi ih koriste kao peškir za pse — za brisanje šapa posle šetnje. Mikrofibra brzo upije vlagu, a peškir se lako opere u mašini.', 'cosypaw' ),
+				'a' => __( 'Mogu. Mnogi ih koriste kao peškir za pse, za brisanje šapa posle šetnje. Mikrofibra brzo upije vlagu, a peškir se lako opere u mašini.', 'cosypaw' ),
 			),
 			array(
 				'q' => __( 'Koliko traje dostava?', 'cosypaw' ),
@@ -449,7 +449,7 @@ final class Seo {
 			),
 			array(
 				'q' => __( 'Kako mogu da platim?', 'cosypaw' ),
-				'a' => __( 'Plaćanje je pouzećem — platiš kuriru pri preuzimanju paketa.', 'cosypaw' ),
+				'a' => __( 'Plaćanje je pouzećem: platiš kuriru kad preuzmeš paket.', 'cosypaw' ),
 			),
 			/*
 			 * Added because it was being asked, repeatedly, by people who had

@@ -59,7 +59,7 @@ $cosypaw_heads = array(
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'Poklon paketi', 'cosypaw' ); ?></span>
 			<h1 class="section__title"><?php esc_html_e( 'Poklon paketi za svaku priliku', 'cosypaw' ); ?></h1>
-			<p class="section__lead"><?php esc_html_e( 'Gotove kombinacije peškira, Cuddle Puff jastuka i magičnih krpica, složene za jednu priliku — i jeftinije nego kad ih kupuješ posebno.', 'cosypaw' ); ?></p>
+			<p class="section__lead"><?php esc_html_e( 'Gotove kombinacije peškira, Cuddle Puff jastuka i magičnih krpica, složene za jednu priliku. U paketu su jeftinije nego pojedinačno.', 'cosypaw' ); ?></p>
 		</div>
 
 		<?php if ( count( $cosypaw_groups ) > 1 ) : ?>

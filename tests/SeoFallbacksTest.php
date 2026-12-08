@@ -139,7 +139,7 @@ namespace Theme\Tests {
 
 			$this->on_category( $this->term( 'nova-linija', 'Nova linija' ) );
 			$this->assertSame( 'Nova linija | CosyPaw', $fallbacks->title( 'Nova linija - CosyPaw' ) );
-			$this->assertStringStartsWith( 'Nova linija — CosyPaw', $fallbacks->description( '' ) );
+			$this->assertStringStartsWith( 'Nova linija: CosyPaw', $fallbacks->description( '' ) );
 		}
 
 		/**

@@ -440,7 +440,7 @@ final class Assets {
 				'addedSuffix' => __( 'dodat u korpu', 'cosypaw' ),
 				'addedToCart' => __( 'Dodato u korpu', 'cosypaw' ),
 				'addedShort'  => __( 'Dodato', 'cosypaw' ),
-				'demoMsg'     => __( 'Demo prodavnice — porudžbina nije aktivna', 'cosypaw' ),
+				'demoMsg'     => __( 'Demo prodavnica: porudžbina nije aktivna', 'cosypaw' ),
 				'removeLabel' => __( 'Ukloni', 'cosypaw' ),
 				// Announcement bar pause control (WCAG 2.2.2).
 				'marqueePause' => __( 'Pauziraj najave', 'cosypaw' ),
@@ -456,10 +456,10 @@ final class Assets {
 				'chooseMore'     => __( 'Izaberi još %d', 'cosypaw' ),
 				'motifOne'       => __( 'peškir', 'cosypaw' ),
 				'motifMany'      => __( 'peškira', 'cosypaw' ),
-				'bundleMax'      => __( 'Najviše %d peškira odjednom — dodaj ovaj paket u korpu, pa napravi sledeći', 'cosypaw' ),
-				'bundleAdded'    => __( 'Dodato u paket — izaberi još %d', 'cosypaw' ),
-				'bundleReady'    => __( 'Paket je pun — dodaj u korpu ili izaberi još', 'cosypaw' ),
-				'bundleExtra'    => __( 'Dodato — u paketu je %d peškira', 'cosypaw' ),
+				'bundleMax'      => __( 'Najviše %d peškira odjednom. Dodaj ovaj paket u korpu, pa napravi sledeći', 'cosypaw' ),
+				'bundleAdded'    => __( 'Dodato u paket. Izaberi još %d', 'cosypaw' ),
+				'bundleReady'    => __( 'Paket je pun. Dodaj ga u korpu ili izaberi još', 'cosypaw' ),
+				'bundleExtra'    => __( 'Dodato. U paketu je %d peškira', 'cosypaw' ),
 				/* translators: %s: formatted price the next towel adds, e.g. "790 RSD". */
 				'slotNext'       => __( '+ %s', 'cosypaw' ),
 				'slotFree'       => __( 'Gratis', 'cosypaw' ),
@@ -467,10 +467,10 @@ final class Assets {
 				'shipFree'       => __( 'Besplatna dostava', 'cosypaw' ),
 				/* translators: 1: formatted amount still missing, 2: formatted free-delivery threshold. */
 				'shipMissing'    => __( 'Još %1$s do besplatne dostave (preko %2$s)', 'cosypaw' ),
-				'notFull'        => __( 'Izaberi još %d — paket nije popunjen', 'cosypaw' ),
+				'notFull'        => __( 'Paket nije popunjen, izaberi još %d', 'cosypaw' ),
 				'removeMotif'    => __( 'Ukloni peškir', 'cosypaw' ),
 				'adding'         => __( 'Dodajem…', 'cosypaw' ),
-				'addFailed'      => __( 'Dodavanje nije uspelo — pokušaj ponovo', 'cosypaw' ),
+				'addFailed'      => __( 'Dodavanje nije uspelo, pokušaj ponovo', 'cosypaw' ),
 			)
 		);
 	}

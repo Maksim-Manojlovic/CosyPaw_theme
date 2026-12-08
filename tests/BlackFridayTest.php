@@ -528,12 +528,12 @@ final class BlackFridayTest extends TestCase {
 	}
 
 	public function test_the_phone_hero_shows_both_gifts_and_keeps_the_hero_button(): void {
-		$html = BlackFriday::hero( 'Uzmi 3 — plati 2', '1.490 RSD' );
+		$html = BlackFriday::hero( 'Uzmi 3, plati 2', '1.490 RSD' );
 
 		$this->assertStringContainsString( 'class="bf-hero"', $html );
 		$this->assertSame( 2, substr_count( $html, 'class="bf-hero__gift"' ) );
 		$this->assertStringContainsString( '<span class="bf-hero__or">ili</span>', $html );
-		$this->assertStringContainsString( 'Uzmi 3 — plati 2', $html );
+		$this->assertStringContainsString( 'Uzmi 3, plati 2', $html );
 		$this->assertStringContainsString( '1.490 RSD', $html );
 		$this->assertStringContainsString( 'data-gift-open', $html );
 		$this->assertStringContainsString( 'do 15.12.', $html );

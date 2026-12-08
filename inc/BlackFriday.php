@@ -909,7 +909,7 @@ final class BlackFriday {
 		$order_item->add_meta_data( self::ORDER_META, (string) $values[ self::ITEM_KEY ], true );
 		// Stored in the shop's own language, like every other order note: it
 		// is read by whoever packs the order, not by the shopper's locale.
-		$order_item->add_meta_data( 'Poklon', 'Crni petak — gratis', true );
+		$order_item->add_meta_data( 'Poklon', 'Crni petak, gratis', true );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -1007,7 +1007,7 @@ final class BlackFriday {
 				'<ol class="gift-ladder__steps">%4$s</ol>' .
 				'%5$s' .
 			'</section>',
-			esc_html__( 'Crni petak — pokloni uz porudžbinu', 'cosypaw' ),
+			esc_html__( 'Crni petak: pokloni uz porudžbinu', 'cosypaw' ),
 			esc_html( $this->status( $tier, $amount, $gifts ) ),
 			esc_attr( (string) self::progress( $amount ) ),
 			$steps,
@@ -1090,7 +1090,7 @@ final class BlackFriday {
 		switch ( $tier ) {
 			case 0:
 				/* translators: %s: formatted amount still to spend, e.g. "520 RSD". */
-				return sprintf( __( 'Još %s do prvog poklona — magična krpa gratis.', 'cosypaw' ), $gap );
+				return sprintf( __( 'Još %s i dobijaš prvi poklon: magičnu krpu gratis.', 'cosypaw' ), $gap );
 
 			case 1:
 				return self::free_delivery_at_choice()
@@ -1199,9 +1199,9 @@ final class BlackFriday {
 
 		$lead = self::free_delivery_at_choice()
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			? __( 'Uz porudžbinu od %s birate jedan poklon — gratis, uz besplatnu dostavu.', 'cosypaw' )
+			? __( 'Uz porudžbinu od %s birate jedan poklon gratis, a dostava je besplatna.', 'cosypaw' )
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			: __( 'Uz porudžbinu od %s birate jedan poklon — gratis.', 'cosypaw' );
+			: __( 'Uz porudžbinu od %s birate jedan poklon gratis.', 'cosypaw' );
 
 		$launcher = $on_till ? '' : sprintf(
 			'<button type="button" class="gift-fab" data-gift-open data-gift-fab>' .
@@ -1233,7 +1233,7 @@ final class BlackFriday {
 			esc_attr( self::PROMO_ID ),
 			esc_url( \WC_AJAX::get_endpoint( self::AJAX_ACTION ) ),
 			esc_attr__( 'Izabrano ✓', 'cosypaw' ),
-			esc_attr__( 'Čuvanje nije uspelo — pokušajte ponovo.', 'cosypaw' ),
+			esc_attr__( 'Čuvanje nije uspelo. Pokušajte ponovo.', 'cosypaw' ),
 			esc_attr__( 'Zatvori', 'cosypaw' ),
 			esc_html__( 'Crni petak', 'cosypaw' ),
 			esc_html__( 'Izaberite poklon', 'cosypaw' ),
@@ -1420,7 +1420,7 @@ final class BlackFriday {
 	 * The buy button is the hero's own (label and price passed in), so the
 	 * offer it states is still derived from the package, never typed here.
 	 *
-	 * @param string $buy_label The hero button's label, e.g. "Uzmi 3 — plati 2".
+	 * @param string $buy_label The hero button's label, e.g. "Uzmi 3, plati 2".
 	 * @param string $buy_price The hero button's price, formatted.
 	 * @return string Empty outside the promotion or with no gift on sale.
 	 */
@@ -1476,9 +1476,9 @@ final class BlackFriday {
 
 		$lead = self::free_delivery_at_choice()
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			? __( 'Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa — gratis, uz besplatnu dostavu.', 'cosypaw' )
+			? __( 'Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis, a dostava je besplatna.', 'cosypaw' )
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			: __( 'Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa — gratis.', 'cosypaw' );
+			: __( 'Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis.', 'cosypaw' );
 
 		$end = ( new \DateTimeImmutable( self::END, new \DateTimeZone( self::TIMEZONE ) ) )->format( 'j.n.' );
 

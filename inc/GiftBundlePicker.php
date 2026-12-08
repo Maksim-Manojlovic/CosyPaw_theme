@@ -103,7 +103,7 @@ final class GiftBundlePicker {
 			return $passed;
 		}
 
-		wc_add_notice( __( 'Nešto iz paketa trenutno nije dostupno — izaberi drugu boju ili oblik.', 'cosypaw' ), 'error' );
+		wc_add_notice( __( 'Nešto iz paketa trenutno nije dostupno. Izaberi drugu boju ili oblik.', 'cosypaw' ), 'error' );
 
 		return false;
 	}

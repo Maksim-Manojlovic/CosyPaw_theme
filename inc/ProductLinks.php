@@ -125,7 +125,7 @@ final class ProductLinks {
 
 		return $this->section(
 			__( 'Ima ga i u poklon paketu', 'cosypaw' ),
-			__( 'Gotovi paketi u kojima je i ovaj proizvod — jeftinije nego kad ih kupuješ posebno.', 'cosypaw' ),
+			__( 'Gotovi paketi u kojima je i ovaj proizvod. U paketu je jeftinije.', 'cosypaw' ),
 			$items
 		);
 	}

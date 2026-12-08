@@ -45,11 +45,11 @@ $cosypaw_group_copy = array(
 	),
 	'zivotinjice'       => array(
 		'title' => __( 'Peškiri životinjice', 'cosypaw' ),
-		'lead'  => __( 'Meki drugari koji čekaju na kuki — dete samo bira svog i raduje mu se posle svakog pranja ruku.', 'cosypaw' ),
+		'lead'  => __( 'Meki drugari koji čekaju na kuki. Dete samo bira svog.', 'cosypaw' ),
 	),
 	'zalogajcici'       => array(
 		'title' => __( 'Zalogajčići', 'cosypaw' ),
-		'lead'  => __( 'Voće i poslastice od mikrofibre — vesela sitnica za kupatilo ili kuhinju.', 'cosypaw' ),
+		'lead'  => __( 'Voće i poslastice od mikrofibre, za kupatilo ili kuhinju.', 'cosypaw' ),
 	),
 	''                  => array(
 		'title' => __( 'Peškiri iz vaših omiljenih crtanih filmova', 'cosypaw' ),
@@ -88,7 +88,7 @@ $cosypaw_home_link = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html_
 				echo esc_html(
 					sprintf(
 						/* translators: 1: how many motifs are on sale, 2: formatted lowest unit price. */
-						__( '%1$d ručno rađenih peškira od mikrofibre, sa alkom za kačenje, od %2$s po komadu. Izaberi drugara za svoje dete — kupi jedan ili ih spoji u paket i uštedi.', 'cosypaw' ),
+						__( '%1$d ručno rađenih peškira od mikrofibre, sa alkom za kačenje, od %2$s po komadu. Izaberi drugara za svoje dete. Možeš uzeti jedan, a u paketu su jeftiniji.', 'cosypaw' ),
 						count( $products ),
 						\Theme\Catalog::format_price( (int) $storefront['from_price'] )
 					)

@@ -186,7 +186,7 @@ final class Upsell {
 			'</tr>',
 			esc_html__( 'Sledeći peškir', 'cosypaw' ),
 			esc_html__( 'Gratis', 'cosypaw' ),
-			esc_html__( 'Dodaj još jedan — ukupna cena ostaje ista.', 'cosypaw' )
+			esc_html__( 'Dodaj još jedan, ukupna cena ostaje ista.', 'cosypaw' )
 		);
 	}
 
@@ -240,7 +240,7 @@ final class Upsell {
 				$shipping['unit'] > 0 && $shipping['gap'] <= $shipping['unit']
 					? sprintf(
 						/* translators: %s: formatted free-delivery threshold, e.g. "2.000 RSD". */
-						__( 'Dodaj još jedan peškir i pređeš %s — dostava je onda na nama.', 'cosypaw' ),
+						__( 'Dodaj još jedan peškir i pređeš %s, pa je dostava na nama.', 'cosypaw' ),
 						Catalog::format_price( (int) $shipping['min'] )
 					)
 					: sprintf(
@@ -439,7 +439,7 @@ final class Upsell {
 		} elseif ( $earned ) {
 			printf(
 				'<p class="cosypaw-upsell__ship cosypaw-upsell__ship--earned">%s</p>',
-				esc_html__( 'Besplatna dostava je ostvarena — sve što dodaš stiže bez poštarine.', 'cosypaw' )
+				esc_html__( 'Imaš besplatnu dostavu. Sve što dodaš stiže bez poštarine.', 'cosypaw' )
 			);
 		}
 
@@ -464,14 +464,14 @@ final class Upsell {
 		$price = Catalog::format_price( $towel['price'] );
 
 		if ( $towel['price'] < 1 ) {
-			$copy = __( 'Još jedan peškir je gratis — ukupna cena se ne menja.', 'cosypaw' );
+			$copy = __( 'Još jedan peškir je gratis, ukupna cena se ne menja.', 'cosypaw' );
 		} elseif ( $closes ) {
 			/* translators: %s: formatted price of one more towel, e.g. "490 RSD". */
-			$copy = sprintf( __( 'Još jedan peškir košta %s — i dostava je na nama.', 'cosypaw' ), $price );
+			$copy = sprintf( __( 'Još jedan peškir košta %s, a dostava je onda na nama.', 'cosypaw' ), $price );
 		} else {
 			$copy = sprintf(
 				/* translators: 1: formatted price of one more towel, 2: formatted saving against the single price. */
-				__( 'Još jedan peškir košta %1$s umesto pune cene — ušteda %2$s.', 'cosypaw' ),
+				__( 'Još jedan peškir košta %1$s umesto pune cene, pa uštediš %2$s.', 'cosypaw' ),
 				$price,
 				Catalog::format_price( $towel['saving'] )
 			);
@@ -669,7 +669,7 @@ final class Upsell {
 					)
 					: sprintf(
 						/* translators: 1: formatted amount still to spend, 2: courier price range, e.g. "500–700 RSD". */
-						__( 'Još %1$s do besplatne dostave — umesto %2$s poštarine kuriru', 'cosypaw' ),
+						__( 'Još %1$s do besplatne dostave, umesto %2$s poštarine kuriru', 'cosypaw' ),
 						$gap,
 						$postage
 					)

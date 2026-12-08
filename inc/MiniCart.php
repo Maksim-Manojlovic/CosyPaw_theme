@@ -237,7 +237,7 @@ final class MiniCart {
 	 */
 	public function ajax_qty(): void {
 		if ( ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
-			$this->respond( __( 'Sesija je istekla — pokušajte ponovo.', 'cosypaw' ), 403 );
+			$this->respond( __( 'Sesija je istekla. Pokušajte ponovo.', 'cosypaw' ), 403 );
 		}
 
 		$cart = $this->cart();
@@ -290,7 +290,7 @@ final class MiniCart {
 		$valid = (bool) apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, 1 );
 
 		if ( ! $valid || false === $cart->add_to_cart( $product_id, 1 ) ) {
-			$this->respond( __( 'Dodavanje nije uspelo — pokušajte ponovo.', 'cosypaw' ), 400 );
+			$this->respond( __( 'Dodavanje nije uspelo. Pokušajte ponovo.', 'cosypaw' ), 400 );
 		}
 
 		$this->respond( '', 200, true );

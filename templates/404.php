@@ -18,7 +18,7 @@ get_header();
 	<div class="notfound">
 		<div class="notfound__emoji" aria-hidden="true">🧺</div>
 		<h1 class="notfound__title"><?php esc_html_e( 'Ova stranica se sakrila', 'cosypaw' ); ?></h1>
-		<p class="notfound__text"><?php esc_html_e( 'Stranicu nismo našli — možda je premeštena. Probaj pretragu ili se vrati na početnu.', 'cosypaw' ); ?></p>
+		<p class="notfound__text"><?php esc_html_e( 'Stranicu nismo našli, možda je premeštena. Probaj pretragu ili se vrati na početnu.', 'cosypaw' ); ?></p>
 
 		<?php get_search_form(); ?>
 

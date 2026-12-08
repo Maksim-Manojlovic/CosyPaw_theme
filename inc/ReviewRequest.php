@@ -267,7 +267,7 @@ final class ReviewRequest {
 
 		$subject = __( 'Reci nam par reči o svojim peškirima', 'cosypaw' );
 
-		$body  = '<p>' . esc_html__( 'Prošlo je nedelju dana otkad je paket stigao — taman dovoljno da se peškiri okače, isprobaju i operu bar jednom.', 'cosypaw' ) . '</p>';
+		$body  = '<p>' . esc_html__( 'Paket je stigao pre nedelju dana, pa su peškiri verovatno već okačeni i bar jednom oprani.', 'cosypaw' ) . '</p>';
 		$body .= '<p>' . esc_html__( 'Ako imaš minut, ostavi kratku recenziju. Pomaže drugima da izaberu, a nama da znamo šta da pravimo sledeće.', 'cosypaw' ) . '</p>';
 		$body .= '<ul>';
 
@@ -285,7 +285,7 @@ final class ReviewRequest {
 		}
 
 		$body .= '</ul>';
-		$body .= '<p>' . esc_html__( 'Hvala na poverenju — CosyPaw', 'cosypaw' ) . '</p>';
+		$body .= '<p>' . esc_html__( 'Hvala na poverenju. CosyPaw tim', 'cosypaw' ) . '</p>';
 
 		$mailer->send( $email, $subject, $mailer->wrap_message( $heading, $body ), '', array() );
 	}

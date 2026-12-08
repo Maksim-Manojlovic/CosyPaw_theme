@@ -2975,3 +2975,40 @@ a.testimonial__meta:focus-visible {
 .builder-page .packages .section__head {
 	margin-bottom: 28px;
 }
+
+/* A phone reached this page by pressing "buy": the title says enough, and the
+   lead pushed the preselected package under the fold. */
+@media (max-width: 560px) {
+	.builder-page .packages {
+		padding-top: 22px;
+	}
+
+	.builder-page .packages .section__head {
+		margin-bottom: 18px;
+	}
+
+	.builder-page .packages .section__title {
+		font-size: 26px;
+	}
+
+	.builder-page .packages .section__lead {
+		display: none;
+	}
+}
+
+/* The count, "Iznenadi me" and "Očisti" on one line at 390px: "Očisti" fell
+   to a row of its own. */
+@media (max-width: 560px) {
+	.builder__tools {
+		gap: 6px;
+	}
+
+	.builder__count,
+	.builder__tool {
+		padding-inline: 12px;
+	}
+
+	.builder__tool--ghost {
+		padding-inline: 8px;
+	}
+}

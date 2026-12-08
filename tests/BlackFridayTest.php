@@ -498,6 +498,7 @@ final class BlackFridayTest extends TestCase {
 	public function test_the_popup_offers_both_gifts_and_states_the_steps(): void {
 		Functions\when( 'is_cart' )->justReturn( false );
 		Functions\when( 'is_checkout' )->justReturn( false );
+		Functions\when( 'is_page' )->justReturn( false );
 
 		if ( ! class_exists( '\WC_AJAX' ) ) {
 			eval( 'class WC_AJAX { public static function get_endpoint( $a ) { return "/?wc-ajax=" . $a; } }' );
@@ -520,9 +521,26 @@ final class BlackFridayTest extends TestCase {
 		$this->assertMatchesRegularExpression( '/gift-popup__buy-label">(Uzmi \d, plati \d|Izaberi paket)</', $html );
 	}
 
+	public function test_the_popup_waits_to_be_asked_on_the_builder_page(): void {
+		Functions\when( 'is_cart' )->justReturn( false );
+		Functions\when( 'is_checkout' )->justReturn( false );
+		Functions\expect( 'is_page' )->with( 'napravi-paket' )->andReturn( true );
+
+		if ( ! class_exists( '\WC_AJAX' ) ) {
+			eval( 'class WC_AJAX { public static function get_endpoint( $a ) { return "/?wc-ajax=" . $a; } }' );
+		}
+
+		$html = ( new BlackFriday( $this->pricing() ) )->popup();
+
+		$this->assertStringContainsString( 'data-gift-auto="0"', $html );
+		// The launcher stays: the gift is one tap away.
+		$this->assertStringContainsString( 'data-gift-fab', $html );
+	}
+
 	public function test_a_sold_out_colour_cannot_be_picked_in_the_popup(): void {
 		Functions\when( 'is_cart' )->justReturn( true );
 		Functions\when( 'is_checkout' )->justReturn( false );
+		Functions\when( 'is_page' )->justReturn( false );
 
 		if ( ! class_exists( '\WC_AJAX' ) ) {
 			eval( 'class WC_AJAX { public static function get_endpoint( $a ) { return "/?wc-ajax=" . $a; } }' );

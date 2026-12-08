@@ -1203,6 +1203,10 @@ final class BlackFriday {
 		// the next page that is not a list of products.
 		$browsing = ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() );
 
+		// The builder's own page: an ad or the hero's buy button sent the
+		// visitor straight to the packages, and the popup covered them.
+		$browsing = $browsing || ( function_exists( 'is_page' ) && is_page( Pages::REGISTRY['builder']['slug'] ) );
+
 		$steps = '';
 		foreach ( $this->step_labels() as $step => $label ) {
 			$steps .= sprintf(

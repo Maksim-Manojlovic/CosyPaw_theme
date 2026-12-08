@@ -71,17 +71,25 @@ export class GiftPopup {
 	 * steps aside while that hero is on screen and comes back once it scrolls
 	 * away. On a desktop the hero is display:none, never intersects, and the
 	 * pill stays.
+	 *
+	 * The footer too: the dark pill over the dark footer lost its edge and
+	 * sat on the footer's links.
 	 */
 	tuckBesideHero() {
 		// The shop's own strip (.shop-promo) opens the same picker, so the
 		// pill steps aside beside it too.
-		const hero = document.querySelector('.bf-hero, .shop-promo');
-		if (!hero || !this.fab || !('IntersectionObserver' in window)) return;
+		const targets = document.querySelectorAll('.bf-hero, .shop-promo, .site-footer');
+		if (!targets.length || !this.fab || !('IntersectionObserver' in window)) return;
 
-		new IntersectionObserver((entries) => {
-			const entry = entries[entries.length - 1];
-			this.fab.classList.toggle('is-tucked', entry.isIntersecting);
-		}).observe(hero);
+		const showing = new Set();
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => {
+				if (entry.isIntersecting) showing.add(entry.target);
+				else showing.delete(entry.target);
+			});
+			this.fab.classList.toggle('is-tucked', showing.size > 0);
+		});
+		targets.forEach((target) => observer.observe(target));
 	}
 
 	open() {

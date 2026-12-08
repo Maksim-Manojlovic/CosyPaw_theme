@@ -43,9 +43,11 @@
 }
 
 /* ---------- Package gift banner ---------- */
+/* The clip's column is capped: at half of a 1160px row its 3:4 box stood
+   744px tall beside four lines of copy, with a white field under them. */
 .pkg-banner {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
 	background: #fff;
 	border-radius: var(--radius-xl);
 	overflow: hidden;

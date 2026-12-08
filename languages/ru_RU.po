@@ -59,35 +59,35 @@ msgstr "от %s"
 msgid "Zašto CosyPaw"
 msgstr "Почему CosyPaw"
 
-msgid "Mali zagrljaj pored lavaboa"
-msgstr "Маленькое объятие у раковины"
+msgid "Šta dobijaš uz CosyPaw peškir"
+msgstr "Что ты получаешь с полотенцем CosyPaw"
 
-msgid "Svaki peškir je mekan, upijajuć i ima alku za kačenje — uvek pri ruci, uvek sladak."
-msgstr "Каждое полотенце мягкое, впитывающее и с петелькой — всегда под рукой, всегда милое."
+msgid "Svaki peškir je mekan, upija vodu i ima alku za kačenje, pa je uvek pri ruci."
+msgstr "Каждое полотенце мягкое, хорошо впитывает и с петелькой, поэтому всегда под рукой."
 
 msgid "Deca ih biraju sama"
 msgstr "Дети выбирают их сами"
 
-msgid "Ruke se obrišu bez pregovora kad na kuki visi drugar."
-msgstr "Руки вытираются без уговоров, когда на крючке висит друг."
+msgid "Deca rado sama brišu ruke kad na kuki visi drugar."
+msgstr "Дети охотно сами вытирают руки, когда на крючке висит друг."
 
-msgid "Upija, ne samo ukrašava"
-msgstr "Впитывает, а не только украшает"
+msgid "Dobro upija"
+msgstr "Хорошо впитывает"
 
-msgid "Plišana mikrofibra osuši ručice u trenu i ostane sveža do večeri."
-msgstr "Плюшевая микрофибра сушит ручки мгновенно и остаётся свежей до вечера."
+msgid "Plišana mikrofibra brzo osuši ručice, a i sama se brzo suši."
+msgstr "Плюшевая микрофибра быстро вытирает ручки и сама быстро сохнет."
 
 msgid "Šiven rukom, jedan po jedan"
 msgstr "Сшито вручную, по одному"
 
-msgid "Isečen, šiven i pregledan ručno. Nema dva potpuno ista."
-msgstr "Раскроено, сшито и проверено вручную. Нет двух совершенно одинаковых."
+msgid "Svaki peškir ručno krojimo, šijemo i pregledamo, pa ni dva nisu potpuno ista."
+msgstr "Каждое полотенце мы вручную кроим, шьём и проверяем, поэтому двух одинаковых не бывает."
 
-msgid "Poklon koji se pamti"
-msgstr "Подарок, который запоминается"
+msgid "Spreman za poklon"
+msgstr "Готов к подарку"
 
-msgid "Sitnica koja izmami osmeh pre nego što je odmotana."
-msgstr "Мелочь, что вызывает улыбку ещё до того, как её развернут."
+msgid "Stiže u CosyPaw kutiji, pa ne moraš ništa da pakuješ."
+msgstr "Приходит в коробке CosyPaw, так что упаковывать ничего не нужно."
 
 msgid "Što više peškira, veća ušteda"
 msgstr "Чем больше полотенец, тем больше выгода"
@@ -116,8 +116,8 @@ msgstr "Вся компания"
 msgid "Upoznaj sve peškire"
 msgstr "Познакомься со всеми мотивами"
 
-msgid "Dečiji peškiri sa životinjicama, zalogajčićima i cvetićima, od %s po komadu — ili ih spoji u paket i uštedi."
-msgstr "Детские полотенца со зверятами, вкусняшками и цветочками, от %s за штуку — или собери в набор и сэкономь."
+msgid "Dečiji peškiri sa životinjicama, zalogajčićima i cvetićima, od %s po komadu. U paketu su jeftiniji."
+msgstr "Детские полотенца со зверюшками, вкусняшками и цветочками, от %s за штуку. В наборе дешевле."
 
 msgid "%s • 1 kom"
 msgstr "%s • 1 шт"
@@ -446,8 +446,8 @@ msgstr "«Груша» и «Авокадо»"
 msgid "dečiji peškir Avokado i obe magične krpe, Kruška i Avokado"
 msgstr "детское полотенце «Авокадо» и обе волшебные салфетки, «Груша» и «Авокадо»"
 
-msgid "Mikrofiber krpice Kruška i Avokado — upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira."
-msgstr "Салфетки из микрофибры «Груша» и «Авокадо» — впитывают воду, собирают пыль и вытирают стекло без разводов. %s за штуку, вне наборов полотенец."
+msgid "Mikrofiber krpice Kruška i Avokado upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira."
+msgstr "Салфетки из микрофибры Kruška и Avokado впитывают воду, собирают пыль и протирают стекло без разводов. %s за штуку, вне наборов полотенец."
 
 msgid "Mikrofiber krpe Kruška i Avokado, sa vezenom kruškom ili avokadom, upijaju vodu, hvataju prašinu i brišu staklo bez tragova. Kuhinjska krpa i krpa za staklo u jednoj, za %s."
 msgstr "Салфетки из микрофибры «Груша» и «Авокадо», с вышитой грушей или авокадо, впитывают воду, собирают пыль и вытирают стекло без разводов. Кухонная салфетка и салфетка для стекла в одной — за %s."
@@ -848,8 +848,8 @@ msgstr "Всё о полотенцах"
 msgid "Cuddle Puff jastuci"
 msgstr "Подушки Cuddle Puff"
 
-msgid "Novo: dugi plišani jastuk Dugonja od 100 cm — lav, dva mačka ili prasence, za grljenje i spavanje. Uz njega punašni plišani jastuci: kružići i kockasti sa vezenim okicama i listićem, cvetići sa laticama u boji, nasmejani Smajli i premium Šarenko. Za stolicu, fotelju, sofu, krevet ili dečiju sobu — od %s po komadu."
-msgstr "Новинка: длинная плюшевая подушка «Длинныш» 100 см — львёнок, два котика или поросёнок, чтобы обнимать и спать. А рядом — пухлые плюшевые подушки: круглые и квадратные с вышитыми глазками и листиком, цветочки с цветными лепестками, улыбчивый «Смайлик» и премиальный «Разноцветик». Для стула, кресла, дивана, кровати или детской — от %s за штуку."
+msgid "Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
+msgstr "Новинка — длинная плюшевая подушка «Длинныш» 100 см для обнимашек и сна, в виде льва, кота или поросёнка. Есть и подушки Cuddle Puff поменьше, пяти форм, для стула, дивана или детской, от %s за штуку."
 
 msgid "Sve o Cuddle Puff jastucima"
 msgstr "Всё о подушках Cuddle Puff"
@@ -1109,8 +1109,8 @@ msgstr "Все подарочные наборы"
 msgid "Poklon paketi za svaku priliku"
 msgstr "Подарочные наборы на любой повод"
 
-msgid "Gotove kombinacije peškira, jastuka i krpica — složene za jednu priliku i jeftinije u paketu."
-msgstr "Готовые сочетания полотенец, подушек и салфеток — собраны для одного повода и дешевле в наборе."
+msgid "Gotove kombinacije peškira, jastuka i krpica za rođendane, useljenja i praznike. U paketu su jeftinije."
+msgstr "Готовые наборы полотенец, подушек и салфеток на дни рождения, новоселье и праздники. В наборе дешевле."
 
 msgid "Gotovi poklon paketi za bebu i decu"
 msgstr "Готовые подарочные наборы для малышей и детей"
@@ -1463,8 +1463,8 @@ msgstr "Купить 1 шт"
 msgid "Kupi %s, 1 kom"
 msgstr "Купить %s, 1 шт"
 
-msgid "Spoji %1$d peškira u paket — ušteda %2$s"
-msgstr "Собери %1$d мотива в набор — экономия %2$s"
+msgid "Spoji %1$d peškira u paket i uštedi %2$s"
+msgstr "Собери набор из полотенец (%1$d шт.) и сэкономь %2$s"
 
 msgid "Dodajem…"
 msgstr "Добавляем…"
@@ -1478,14 +1478,14 @@ msgstr "У тебя дома"
 msgid "Tvoj kutak, malo mekši"
 msgstr "Твой уголок, чуть мягче"
 
-msgid "Pored lavaboa, na kuki ili na polici — peškiri se uklope u svaki dom i unesu trunku topline."
-msgstr "У раковины, на крючке или на полке — полотенца впишутся в любой дом и добавят капельку тепла."
+msgid "Peškir može da visi pored lavaboa ili na kuki, ili da stoji na polici."
+msgstr "Полотенце может висеть у раковины или на крючке или лежать на полке."
 
 msgid "Glazura se sliva preko peškira Krofna"
 msgstr "Глазурь стекает по полотенцу «Пончик»"
 
-msgid "Ušla si da kupiš samo jedan — a iz veš-mašine izlazi gomila CosyPaw peškira"
-msgstr "Зашла купить только одно — а из стиральной машины появляется гора полотенец CosyPaw"
+msgid "Ušla si da kupiš samo jedan, a iz veš-mašine izlazi gomila CosyPaw peškira"
+msgstr "Зашла купить всего одно, а из стиральной машины выходит целая гора полотенец CosyPaw"
 
 msgid "Stiže spremno za poklon"
 msgstr "Приходит готовым к подарку"
@@ -1532,8 +1532,8 @@ msgstr "Отправить"
 msgid "Zadovoljne mušterije"
 msgstr "Довольные покупатели"
 
-msgid "Mali peškiri, veliki osmesi"
-msgstr "Маленькие полотенца, большие улыбки"
+msgid "Šta kažu kupci"
+msgstr "Что говорят покупатели"
 
 msgid "Stigli su brže nego što sam očekivala i mekši su nego na slikama. Ćerka bira koji će da koristi svaki dan."
 msgstr "Пришли быстрее, чем я ожидала, и мягче, чем на фото. Дочка сама выбирает, какое использовать каждый день."
@@ -1568,14 +1568,14 @@ msgstr "Ниш"
 msgid "Sad si ti na redu"
 msgstr "Теперь твоя очередь"
 
-msgid "Stigao ti je peškir? Napiši par reči — to je ono što sledećem kupcu pomogne da izabere."
-msgstr "Полотенце уже у вас? Напишите пару слов — именно это помогает следующему покупателю выбрать."
+msgid "Ako ti je peškir stigao, napiši par reči. Tako sledeći kupac lakše izabere."
+msgstr "Если полотенце уже пришло, напиши пару слов. Так следующему покупателю проще выбрать."
 
 msgid "Ostavi utisak"
 msgstr "Оставить отзыв"
 
-msgid "Izaberi peškir koji imaš — forma je na njegovoj stranici."
-msgstr "Выберите полотенце, которое у вас есть — форма на его странице."
+msgid "Izaberi peškir koji imaš. Forma je na njegovoj stranici."
+msgstr "Выбери полотенце, которое у тебя есть. Форма на его странице."
 
 msgid "Česta pitanja"
 msgstr "Частые вопросы"
@@ -1640,8 +1640,8 @@ msgstr "Самовывоз"
 msgid "Dostava kurirskom službom (poštarina se plaća kuriru)"
 msgstr "Доставка курьером (почтовые расходы оплачиваются курьеру)"
 
-msgid "Ručno rađeni peškiri sa alkom za kačenje — %d oblika koji grle tvoje kupatilo."
-msgstr "Полотенца ручной работы с петелькой — %d форм, что обнимают твою ванную."
+msgid "Ručno rađeni dečiji peškiri sa alkom za kačenje. Imamo ih u %d oblika."
+msgstr "Детские полотенца ручной работы с петелькой. Форм в наличии: %d."
 
 msgid "besplatna dostava"
 msgstr "бесплатная доставка"

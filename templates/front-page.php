@@ -47,7 +47,7 @@ $featured = array_values( array_filter( $catalog->featured(), array( \Theme\Stor
 // ("dečiji peškiri od mikrofibera"), so the brand's own line moved down here.
 $tagline = sprintf(
 	/* translators: %d: how many motifs are on sale. */
-	__( 'Ručno rađeni peškiri sa alkom za kačenje — %d oblika koji grle tvoje kupatilo.', 'cosypaw' ),
+	__( 'Ručno rađeni dečiji peškiri sa alkom za kačenje. Imamo ih u %d oblika.', 'cosypaw' ),
 	count( $products )
 );
 
@@ -379,7 +379,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'Cela družina', 'cosypaw' ); ?></span>
 			<h2 class="section__title"><?php esc_html_e( 'Upoznaj sve peškire', 'cosypaw' ); ?></h2>
-			<p class="section__lead"><?php echo esc_html( sprintf( /* translators: %s: formatted lowest unit price. */ __( 'Dečiji peškiri sa životinjicama, zalogajčićima i cvetićima, od %s po komadu — ili ih spoji u paket i uštedi.', 'cosypaw' ), \Theme\Catalog::format_price( $from_price ) ) ); ?></p>
+			<p class="section__lead"><?php echo esc_html( sprintf( /* translators: %s: formatted lowest unit price. */ __( 'Dečiji peškiri sa životinjicama, zalogajčićima i cvetićima, od %s po komadu. U paketu su jeftiniji.', 'cosypaw' ), \Theme\Catalog::format_price( $from_price ) ) ); ?></p>
 		</div>
 
 		<?php
@@ -433,7 +433,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 					<?php
 					printf(
 						/* translators: 1: towels in the package, 2: formatted saving, e.g. "990 RSD". */
-						esc_html__( 'Spoji %1$d peškira u paket — ušteda %2$s', 'cosypaw' ),
+						esc_html__( 'Spoji %1$d peškira u paket i uštedi %2$s', 'cosypaw' ),
 						(int) $selected['qty'],
 						esc_html( \Theme\Catalog::format_price( $cosypaw_bundle_save ) )
 					);
@@ -494,7 +494,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 					echo esc_html(
 						sprintf(
 							/* translators: %s: formatted price of one pillow. */
-							__( 'Novo: dugi plišani jastuk Dugonja od 100 cm — lav, dva mačka ili prasence, za grljenje i spavanje. Uz njega punašni plišani jastuci: kružići i kockasti sa vezenim okicama i listićem, cvetići sa laticama u boji, nasmejani Smajli i premium Šarenko. Za stolicu, fotelju, sofu, krevet ili dečiju sobu — od %s po komadu.', 'cosypaw' ),
+							__( 'Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu.', 'cosypaw' ),
 							\Theme\Catalog::format_price( \Theme\Pillows::from_price( $cosypaw_pillows ) )
 						)
 					);
@@ -593,7 +593,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 					echo esc_html(
 						sprintf(
 							/* translators: %s: formatted price of one cloth. */
-							__( 'Mikrofiber krpice Kruška i Avokado — upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira.', 'cosypaw' ),
+							__( 'Mikrofiber krpice Kruška i Avokado upijaju vodu, hvataju prašinu i brišu staklo bez tragova. %s po komadu, van paketa peškira.', 'cosypaw' ),
 							\Theme\Catalog::format_price( \Theme\Cloths::from_price( $cosypaw_cloths ) )
 						)
 					);
@@ -635,7 +635,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 			'keys'  => array( 'prvi-rodjendan', 'novi-dom', 'praznicna-kutija' ),
 			'id'    => 'poklon-paketi',
 			'title' => __( 'Poklon paketi za svaku priliku', 'cosypaw' ),
-			'lead'  => __( 'Gotove kombinacije peškira, jastuka i krpica — složene za jednu priliku i jeftinije u paketu.', 'cosypaw' ),
+			'lead'  => __( 'Gotove kombinacije peškira, jastuka i krpica za rođendane, useljenja i praznike. U paketu su jeftinije.', 'cosypaw' ),
 		)
 	);
 	?>
@@ -645,7 +645,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'U tvom domu', 'cosypaw' ); ?></span>
 			<h2 class="section__title"><?php esc_html_e( 'Tvoj kutak, malo mekši', 'cosypaw' ); ?></h2>
-			<p class="section__lead"><?php esc_html_e( 'Pored lavaboa, na kuki ili na polici — peškiri se uklope u svaki dom i unesu trunku topline.', 'cosypaw' ); ?></p>
+			<p class="section__lead"><?php esc_html_e( 'Peškir može da visi pored lavaboa ili na kuki, ili da stoji na polici.', 'cosypaw' ); ?></p>
 		</div>
 
 		<div class="lifestyle">
@@ -666,7 +666,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 				),
 				array(
 					'file'  => 'ves-masina',
-					'label' => __( 'Ušla si da kupiš samo jedan — a iz veš-mašine izlazi gomila CosyPaw peškira', 'cosypaw' ),
+					'label' => __( 'Ušla si da kupiš samo jedan, a iz veš-mašine izlazi gomila CosyPaw peškira', 'cosypaw' ),
 				),
 			);
 			$videos_uri = get_template_directory_uri() . '/' . \Theme\ProductVideos::DIR;
@@ -709,8 +709,8 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 	<section id="zasto" class="section">
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'Zašto CosyPaw', 'cosypaw' ); ?></span>
-			<h2 class="section__title"><?php esc_html_e( 'Mali zagrljaj pored lavaboa', 'cosypaw' ); ?></h2>
-			<p class="section__lead"><?php esc_html_e( 'Svaki peškir je mekan, upijajuć i ima alku za kačenje — uvek pri ruci, uvek sladak.', 'cosypaw' ); ?></p>
+			<h2 class="section__title"><?php esc_html_e( 'Šta dobijaš uz CosyPaw peškir', 'cosypaw' ); ?></h2>
+			<p class="section__lead"><?php esc_html_e( 'Svaki peškir je mekan, upija vodu i ima alku za kačenje, pa je uvek pri ruci.', 'cosypaw' ); ?></p>
 		</div>
 
 		<div class="benefits">
@@ -731,22 +731,22 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 				array(
 					'motif' => 'koala',
 					'title' => __( 'Deca ih biraju sama', 'cosypaw' ),
-					'text'  => __( 'Ruke se obrišu bez pregovora kad na kuki visi drugar.', 'cosypaw' ),
+					'text'  => __( 'Deca rado sama brišu ruke kad na kuki visi drugar.', 'cosypaw' ),
 				),
 				array(
 					'motif' => 'pingvin',
-					'title' => __( 'Upija, ne samo ukrašava', 'cosypaw' ),
-					'text'  => __( 'Plišana mikrofibra osuši ručice u trenu i ostane sveža do večeri.', 'cosypaw' ),
+					'title' => __( 'Dobro upija', 'cosypaw' ),
+					'text'  => __( 'Plišana mikrofibra brzo osuši ručice, a i sama se brzo suši.', 'cosypaw' ),
 				),
 				array(
 					'motif' => 'meda',
 					'title' => __( 'Šiven rukom, jedan po jedan', 'cosypaw' ),
-					'text'  => __( 'Isečen, šiven i pregledan ručno. Nema dva potpuno ista.', 'cosypaw' ),
+					'text'  => __( 'Svaki peškir ručno krojimo, šijemo i pregledamo, pa ni dva nisu potpuno ista.', 'cosypaw' ),
 				),
 				array(
 					'motif' => 'tresnja',
-					'title' => __( 'Poklon koji se pamti', 'cosypaw' ),
-					'text'  => __( 'Sitnica koja izmami osmeh pre nego što je odmotana.', 'cosypaw' ),
+					'title' => __( 'Spreman za poklon', 'cosypaw' ),
+					'text'  => __( 'Stiže u CosyPaw kutiji, pa ne moraš ništa da pakuješ.', 'cosypaw' ),
 				),
 			);
 
@@ -784,7 +784,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 	<section id="utisci" class="section">
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'Zadovoljne mušterije', 'cosypaw' ); ?></span>
-			<h2 class="section__title"><?php esc_html_e( 'Mali peškiri, veliki osmesi', 'cosypaw' ); ?></h2>
+			<h2 class="section__title"><?php esc_html_e( 'Šta kažu kupci', 'cosypaw' ); ?></h2>
 		</div>
 
 		<?php
@@ -878,7 +878,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
 					</span>
 					<h3 class="review-cta__title"><?php esc_html_e( 'Sad si ti na redu', 'cosypaw' ); ?></h3>
-					<p class="review-cta__text"><?php esc_html_e( 'Stigao ti je peškir? Napiši par reči — to je ono što sledećem kupcu pomogne da izabere.', 'cosypaw' ); ?></p>
+					<p class="review-cta__text"><?php esc_html_e( 'Ako ti je peškir stigao, napiši par reči. Tako sledeći kupac lakše izabere.', 'cosypaw' ); ?></p>
 
 					<?php
 					/*
@@ -896,7 +896,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 								<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
 							</span>
 						</summary>
-						<p class="review-cta__hint"><?php esc_html_e( 'Izaberi peškir koji imaš — forma je na njegovoj stranici.', 'cosypaw' ); ?></p>
+						<p class="review-cta__hint"><?php esc_html_e( 'Izaberi peškir koji imaš. Forma je na njegovoj stranici.', 'cosypaw' ); ?></p>
 						<ul class="review-cta__list">
 							<?php foreach ( $reviewable as $cosypaw_r ) : ?>
 								<li>

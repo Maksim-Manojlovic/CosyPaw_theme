@@ -1044,6 +1044,24 @@ final class BlackFriday {
 	}
 
 	/**
+	 * How far an order is toward the next gift, in percent: the same measure
+	 * as the free-delivery bar (order ÷ goal), so the two bars side by side
+	 * agree on which goal is nearer. 100 once every step is reached.
+	 *
+	 * @param float $amount Order worth.
+	 * @return float
+	 */
+	public static function progress_to_next( float $amount ): float {
+		$next = self::tier_for( $amount ) + 1;
+
+		if ( ! isset( self::TIERS[ $next ] ) ) {
+			return 100.0;
+		}
+
+		return round( max( 0.0, $amount ) / max( 1.0, (float) self::TIERS[ $next ] ) * 100, 1 );
+	}
+
+	/**
 	 * Where the cart stands, for the mini cart: the ladder's sentence and how
 	 * full its bar is.
 	 *
@@ -1068,7 +1086,11 @@ final class BlackFriday {
 
 		return array(
 			'text'            => $this->status( $tier, $amount, $gifts ),
-			'pct'             => self::progress( $amount ),
+			// Toward the next gift, not along the ladder's three thirds: the
+			// mini cart has no steps under its bar, and the ladder's scale put
+			// a cart 700 RSD from a gift at 18% beside a delivery bar 1.710 RSD
+			// from its goal at 32% — the nearer goal drawn as the farther.
+			'pct'             => self::progress_to_next( $amount ),
 			'tier'            => $tier,
 			// From the first step on, the sentence names free delivery itself
 			// (or the step that wins it), so a delivery line would repeat it.

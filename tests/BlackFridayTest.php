@@ -482,6 +482,19 @@ final class BlackFridayTest extends TestCase {
 		$this->assertStringContainsString( 'Još 490 RSD i dobijaš prvi poklon', $fragments['section.gift-ladder--compact'] );
 	}
 
+	/**
+	 * The mini cart's gift bar measures toward the next gift, like the
+	 * delivery bar beside it: 790 of 1.490 is more than half, not 18%.
+	 */
+	public function test_the_mini_cart_bar_measures_toward_the_next_gift(): void {
+		$this->assertSame( 53.0, BlackFriday::progress_to_next( 790 ) );
+		$this->assertSame( 80.0, BlackFriday::progress_to_next( 2000 ) );
+		$this->assertSame( 100.0, BlackFriday::progress_to_next( 3600 ) );
+
+		// The checkout's ladder keeps its thirds: it has the steps under it.
+		$this->assertSame( 17.7, BlackFriday::progress( 790 ) );
+	}
+
 	public function test_the_popup_offers_both_gifts_and_states_the_steps(): void {
 		Functions\when( 'is_cart' )->justReturn( false );
 		Functions\when( 'is_checkout' )->justReturn( false );

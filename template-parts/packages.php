@@ -68,7 +68,15 @@ if ( ! $packages ) {
 			</div>
 
 			<div class="pkg-grid" data-tiers>
-				<?php foreach ( $packages as $pkg ) : ?>
+				<?php
+				$tiers = array_values( $packages );
+				foreach ( $tiers as $i => $pkg ) :
+					// A card with no gratis line left half of itself empty
+					// beside one that had it: that space now says what the
+					// next size costs a towel.
+					$next = $tiers[ $i + 1 ] ?? null;
+					$hint = empty( $pkg['gratis'] ) && $next && (int) $next['per'] < (int) $pkg['per'];
+					?>
 					<button
 						type="button"
 						class="pkg-card"
@@ -116,6 +124,20 @@ if ( ! $packages ) {
 							</span>
 						<?php endif; ?>
 						<span class="pkg-per"><?php echo esc_html( \Theme\Catalog::format_price( $pkg['per'] ) . ' / ' . __( 'kom', 'cosypaw' ) ); ?></span>
+						<?php if ( $hint ) : ?>
+							<span class="pkg-hint">
+								<?php
+								echo esc_html(
+									sprintf(
+										/* translators: 1: package name, 2: price per towel in it, e.g. "497 RSD". */
+										__( '%1$s: %2$s / kom', 'cosypaw' ),
+										$next['name'],
+										\Theme\Catalog::format_price( (int) $next['per'] )
+									)
+								);
+								?>
+							</span>
+						<?php endif; ?>
 						<?php if ( ! empty( $pkg['free_ship'] ) ) : ?>
 							<span class="pkg-freeship">
 								<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>

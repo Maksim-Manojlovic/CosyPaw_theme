@@ -521,6 +521,21 @@
 	margin-top: 2px;
 }
 
+/* The single towel's card has no gratis line, and beside the Duo it was half
+   empty. Its foot now names the next size's price per towel, quieter than the
+   gratis strip it lines up with: dashed, not filled. */
+.pkg-hint {
+	display: block;
+	margin-top: auto;
+	padding: 10px 14px;
+	border-radius: 14px;
+	border: 1.5px dashed var(--color-border-control);
+	color: var(--claydk);
+	font-weight: 800;
+	font-size: 14px;
+	text-align: center;
+}
+
 /* The card's loudest line after the price itself. Sand and clay rather than
    the sage of the shipping pill below it — two green strips would read as one
    block of small print, and this echoes the clay ribbon at the top instead.
@@ -2522,6 +2537,9 @@ a.testimonial__meta:focus-visible {
 		max-width: 420px;
 		margin-inline: auto;
 	}
+	/* Stacked, no card stands beside the Duo half empty, and the hint only
+	   pushed the Duo off the first screen. */
+	.pkg-hint { display: none; }
 	.motifs { grid-template-columns: 1fr 1fr; }
 
 	/* Twenty cards is about ten screens of scrolling on a phone, and the

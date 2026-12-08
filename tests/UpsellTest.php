@@ -535,7 +535,7 @@ final class UpsellTest extends TestCase {
 			2400
 		);
 
-		$this->assertStringContainsString( 'do besplatne dostave — umesto 500–700 RSD poštarine kuriru', $markup );
+		$this->assertStringContainsString( 'do besplatne dostave, umesto 500–700 RSD poštarine kuriru', $markup );
 		$this->assertStringContainsString( 'cosypaw-upsell__bar', $markup );
 	}
 

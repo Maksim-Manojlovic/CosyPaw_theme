@@ -458,7 +458,7 @@ final class BlackFridayTest extends TestCase {
 
 		$html = ( new BlackFriday( $this->pricing() ) )->ladder();
 
-		$this->assertStringContainsString( 'Još 490 RSD do prvog poklona', $html );
+		$this->assertStringContainsString( 'Još 490 RSD i dobijaš prvi poklon', $html );
 		$this->assertStringContainsString( 'width:22.4%', $html );
 		$this->assertStringNotContainsString( 'is-reached', $html );
 	}
@@ -479,7 +479,7 @@ final class BlackFridayTest extends TestCase {
 		$fragments = $bf->checkout_ladder_fragment( array( 'keep' => 'x' ) );
 
 		$this->assertSame( 'x', $fragments['keep'] );
-		$this->assertStringContainsString( 'Još 490 RSD do prvog poklona', $fragments['section.gift-ladder--compact'] );
+		$this->assertStringContainsString( 'Još 490 RSD i dobijaš prvi poklon', $fragments['section.gift-ladder--compact'] );
 	}
 
 	public function test_the_popup_offers_both_gifts_and_states_the_steps(): void {
@@ -504,7 +504,7 @@ final class BlackFridayTest extends TestCase {
 		// After a pick: the hero's button, to the builder, hidden until then.
 		$this->assertStringContainsString( '<div class="gift-popup__next" data-gift-next hidden>', $html );
 		$this->assertStringContainsString( 'href="https://example.test/#napravi-paket"', $html );
-		$this->assertMatchesRegularExpression( '/gift-popup__buy-label">(Uzmi \d — plati \d|Izaberi paket)</', $html );
+		$this->assertMatchesRegularExpression( '/gift-popup__buy-label">(Uzmi \d, plati \d|Izaberi paket)</', $html );
 	}
 
 	public function test_a_sold_out_colour_cannot_be_picked_in_the_popup(): void {

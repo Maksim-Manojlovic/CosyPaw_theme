@@ -1048,6 +1048,9 @@
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: 22px;
+	/* Each card its own height: stretched to the penguin's beside it, the
+	   cards without colour dots carried ~100px of empty white. */
+	align-items: start;
 }
 
 .motif-card {
@@ -1134,6 +1137,7 @@
    this one carries the offer. */
 .motif-handoff {
 	display: flex;
+	text-wrap: balance;
 	width: 100%;
 	max-width: 420px;
 	margin-inline: auto;
@@ -1248,6 +1252,9 @@
 }
 
 .motif-add {
+	/* "U paket" broke over two lines beside the ladder tag at 1440px. */
+	flex: none;
+	white-space: nowrap;
 	cursor: pointer;
 	border: none;
 	background: var(--sand);
@@ -2384,11 +2391,30 @@ a.testimonial__meta:focus-visible {
 	}
 }
 
+/* Two across on a phone too, like the towels under them: one to a row, the
+   six pillows were five screens of scrolling on the front page. The card
+   tightens to fit ~165px: smaller padding and dots, a button that stays on
+   one line. */
 @media (max-width: 420px) {
-	.swatch-cards { grid-template-columns: 1fr; }
-	.swatch-cards--three > .swatch-card:last-child { width: 100%; }
+	.swatch-cards { gap: 12px; }
+	.swatch-cards--three > .swatch-card:last-child { width: calc(50% - 6px); }
 	.swatch-cards--five > .swatch-card,
-	.swatch-cards--six > .swatch-card { flex-basis: 100%; }
+	.swatch-cards--six > .swatch-card { flex-basis: calc((100% - 12px) / 2); }
+
+	.swatch-card { padding: 10px; }
+	.swatch-card__name { font-size: 15px; }
+	.swatch-card__legend { font-size: 13px; }
+
+	.swatch-card .swatch { width: 36px; height: 36px; }
+	.swatch-card .swatch__dot { width: 24px; height: 24px; }
+	.swatch-card .swatch--head { width: 40px; height: 40px; }
+	.swatch-card .swatch__dot--head { width: 32px; height: 32px; }
+
+	.swatch-card__buy {
+		padding: 12px 8px;
+		font-size: 14px;
+		white-space: nowrap;
+	}
 }
 
 /* ---------- Responsive ---------- */

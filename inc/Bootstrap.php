@@ -97,6 +97,14 @@ final class Bootstrap {
 	private ?Reviews $reviews = null;
 
 	/**
+	 * Meta's automatic event setup switched off for the shop's pixel
+	 * (WooCommerce only: the pixel is the Facebook for WooCommerce plugin's).
+	 *
+	 * @var MetaPixel|null
+	 */
+	private ?MetaPixel $meta_pixel = null;
+
+	/**
 	 * SEO meta / structured data module.
 	 *
 	 * @var Seo
@@ -357,6 +365,8 @@ final class Bootstrap {
 			// Reading the pooled list is static; this instance exists only to
 			// drop the cache when a review is approved, edited or removed.
 			$this->reviews = new Reviews();
+
+			$this->meta_pixel = new MetaPixel();
 		} else {
 			$this->register_missing_woocommerce_notice();
 		}

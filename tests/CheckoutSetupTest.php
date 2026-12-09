@@ -169,6 +169,43 @@ final class CheckoutSetupTest extends TestCase {
 	 * required whatever WooCommerce's own setting says, and nothing else
 	 * about the fields changes.
 	 */
+	public function test_the_address_script_leaves_the_phone_alone(): void {
+		$selectors = array(
+			'city'  => '#billing_city_field',
+			'phone' => '#billing_phone_field, #shipping_phone_field',
+		);
+
+		$this->assertSame( array( 'city' => '#billing_city_field' ), ( new CheckoutSetup() )->keep_phone_as_printed( $selectors ) );
+	}
+
+	public function test_the_email_is_optional(): void {
+		$fields = array( 'billing_email' => array( 'label' => 'Email', 'required' => true ) );
+
+		$this->assertFalse( ( new CheckoutSetup() )->optional_email( $fields )['billing_email']['required'] );
+	}
+
+	public function test_serbia_is_the_only_country(): void {
+		$checkout = new CheckoutSetup();
+
+		$this->assertSame( array( 'RS' => 'Srbija' ), $checkout->serbia_only( array( 'AL' => 'Albanija', 'RS' => 'Srbija' ) ) );
+		// A store without Serbia keeps its list.
+		$this->assertSame( array( 'AL' => 'Albanija' ), $checkout->serbia_only( array( 'AL' => 'Albanija' ) ) );
+	}
+
+	public function test_the_address_loses_the_district_and_marks_the_country(): void {
+		$fields = array(
+			'billing_country' => array( 'type' => 'country', 'class' => array( 'form-row-wide' ) ),
+			'billing_state'   => array( 'type' => 'state' ),
+			'billing_city'    => array( 'type' => 'text' ),
+		);
+
+		$out = ( new CheckoutSetup() )->trim_address( $fields );
+
+		$this->assertArrayNotHasKey( 'billing_state', $out );
+		$this->assertSame( array( 'form-row-wide', 'cosypaw-field--country' ), $out['billing_country']['class'] );
+		$this->assertSame( $fields['billing_city'], $out['billing_city'] );
+	}
+
 	public function test_the_phone_is_required(): void {
 		$fields = array(
 			'billing_phone' => array( 'label' => 'Telefon', 'required' => false, 'type' => 'tel' ),

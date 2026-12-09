@@ -1896,6 +1896,82 @@
 	color: var(--ink);
 }
 
+/* One country (CheckoutSetup::serbia_only()): WooCommerce prints it as text
+   with a hidden input, and the row only took up space. !important because
+   WooCommerce's address script shows rows with an inline display. */
+.woocommerce-checkout .cosypaw-field--country:not(:has(select)) {
+	display: none !important;
+}
+
+/* The browser's own blue on a page of clay links. */
+.woocommerce-checkout .woocommerce-privacy-policy-text a {
+	color: var(--claydk);
+	font-weight: 700;
+}
+
+/* "Dostava na drugu adresu?": a 13px box was the only control on the form
+   smaller than a fingertip. The label around it is the target. */
+.woocommerce-checkout #ship-to-different-address label {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	cursor: pointer;
+}
+
+.woocommerce-checkout #ship-to-different-address-checkbox {
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	accent-color: var(--clay);
+	flex: none;
+}
+
+/* Desktop: the form on the left, the order and "Naručite" beside it. Below
+   the form, full width, they left the right half of the screen empty beside
+   the billing fields and put the button a screen further down. The notices
+   WooCommerce prepends on an error take the first row, across both. */
+@media (min-width: 981px) {
+	.woocommerce-checkout form.checkout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+		grid-template-rows: auto auto 1fr;
+		column-gap: 40px;
+		align-items: start;
+	}
+
+	.woocommerce-checkout form.checkout > * {
+		grid-column: 1 / -1;
+	}
+
+	.woocommerce-checkout form.checkout > #customer_details {
+		grid-column: 1;
+		grid-row: 2 / span 2;
+	}
+
+	.woocommerce-checkout form.checkout > #order_review_heading {
+		grid-column: 2;
+		grid-row: 2;
+		margin-top: 0;
+	}
+
+	.woocommerce-checkout form.checkout > #order_review {
+		grid-column: 2;
+		grid-row: 3;
+	}
+
+	.woocommerce-checkout #customer_details .col-1,
+	.woocommerce-checkout #customer_details .col-2 {
+		float: none;
+		width: 100%;
+	}
+
+	.woocommerce-checkout #payment #place_order {
+		float: none;
+		width: 100%;
+	}
+}
+
 /* ---------- Account / forms ---------- */
 .woocommerce-account .woocommerce-MyAccount-navigation ul {
 	list-style: none;

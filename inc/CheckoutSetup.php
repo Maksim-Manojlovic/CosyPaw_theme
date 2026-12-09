@@ -191,6 +191,25 @@ final class CheckoutSetup {
 		// the field.
 		add_filter( 'woocommerce_billing_fields', array( $this, 'require_phone' ), 100 );
 
+		// ...and WooCommerce's address script then re-labelled it on the page:
+		// it applies the country locale to the phone row, and the default
+		// locale says "optional". The field read "Telefon (opciono)" while the
+		// server still refused an order without one. Left out of the script's
+		// reach, the row keeps what the server printed.
+		add_filter( 'woocommerce_country_locale_field_selectors', array( $this, 'keep_phone_as_printed' ) );
+
+		// The courier needs the phone; the email only carries the receipt and
+		// the review request, so it no longer holds an order back.
+		add_filter( 'woocommerce_billing_fields', array( $this, 'optional_email' ), 100 );
+
+		// Delivery is Serbia only, yet the form offered 251 countries and a
+		// district list nobody needs for a courier. One country: WooCommerce
+		// prints it as text, which the stylesheet hides. No district.
+		add_filter( 'woocommerce_countries_allowed_countries', array( $this, 'serbia_only' ) );
+		add_filter( 'woocommerce_countries_shipping_countries', array( $this, 'serbia_only' ) );
+		add_filter( 'woocommerce_billing_fields', array( $this, 'trim_address' ), 100 );
+		add_filter( 'woocommerce_shipping_fields', array( $this, 'trim_address' ), 100 );
+
 		// A threshold change used to reach checkout only through the seeder,
 		// which meant every page of the site could advertise a bar the cart did
 		// not enforce until someone remembered to click Tools → CosyPaw Seeder.
@@ -217,6 +236,79 @@ final class CheckoutSetup {
 	public function require_phone( $fields ) {
 		if ( is_array( $fields ) && isset( $fields['billing_phone'] ) && is_array( $fields['billing_phone'] ) ) {
 			$fields['billing_phone']['required'] = true;
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * Take the phone rows out of the address script's locale handling.
+	 *
+	 * @param array<string,string>|mixed $selectors Locale key => CSS selectors.
+	 * @return array<string,string>|mixed
+	 */
+	public function keep_phone_as_printed( $selectors ) {
+		if ( is_array( $selectors ) ) {
+			unset( $selectors['phone'] );
+		}
+
+		return $selectors;
+	}
+
+	/**
+	 * Make the billing email optional.
+	 *
+	 * @param array<string,array<string,mixed>>|mixed $fields Billing fields.
+	 * @return array<string,array<string,mixed>>|mixed
+	 */
+	public function optional_email( $fields ) {
+		if ( is_array( $fields ) && isset( $fields['billing_email'] ) && is_array( $fields['billing_email'] ) ) {
+			$fields['billing_email']['required'] = false;
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * Serbia as the only country to sell and ship to.
+	 *
+	 * Left as it is when Serbia is not in the list, so a store set up for
+	 * somewhere else is not left with no country at all.
+	 *
+	 * @param array<string,string>|mixed $countries Country code => name.
+	 * @return array<string,string>|mixed
+	 */
+	public function serbia_only( $countries ) {
+		if ( is_array( $countries ) && isset( $countries['RS'] ) ) {
+			return array( 'RS' => $countries['RS'] );
+		}
+
+		return $countries;
+	}
+
+	/**
+	 * Drop the district and mark the country row, billing or shipping.
+	 *
+	 * The country row is only marked: with one country WooCommerce prints it
+	 * as text plus a hidden input the order still needs, and the stylesheet
+	 * hides the row (woocommerce.css, .cosypaw-field--country).
+	 *
+	 * @param array<string,array<string,mixed>>|mixed $fields Address fields.
+	 * @return array<string,array<string,mixed>>|mixed
+	 */
+	public function trim_address( $fields ) {
+		if ( ! is_array( $fields ) ) {
+			return $fields;
+		}
+
+		foreach ( array( 'billing_', 'shipping_' ) as $prefix ) {
+			unset( $fields[ $prefix . 'state' ] );
+
+			if ( isset( $fields[ $prefix . 'country' ] ) && is_array( $fields[ $prefix . 'country' ] ) ) {
+				$class                                  = (array) ( $fields[ $prefix . 'country' ]['class'] ?? array() );
+				$class[]                                = 'cosypaw-field--country';
+				$fields[ $prefix . 'country' ]['class'] = $class;
+			}
 		}
 
 		return $fields;

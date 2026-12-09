@@ -1,6 +1,43 @@
-# Handoff — CosyPaw theme: premium "Šarenko" pillow + swatch legend (2026-11-24), cart & checkout upsell (2026-10-14), promo clips, gift bundle picker, Cuddle Puff "Cvetić" pillows
+# Handoff — CosyPaw theme: checkout order, builder page, Meta pixel (2026-12-09); links & structure (2026-12-01); Šarenko pillow, cart upsell, clips, bundle picker, Cvetić
 
-## Session of 2026-12-01 — read this first
+## Sessions of 2026-12-07 to 2026-12-09 — read this first
+
+Everything below is merged into `main` and pushed; `main` was at `c085696`+ when this was written. Tests: `OK (337 tests, 1979 assertions)` with `C:/xamppp/php83/php.exe vendor/bin/phpunit`. Each item was checked in headless Chrome (puppeteer-core) against the live pages, with the local `dist/` served in place of the live assets where the change was not deployed yet.
+
+**Checkout (`1f4c2d8`).**
+- The upsell strip moved under the form (`Upsell` on `woocommerce_after_checkout_form`, priority 5). Its "add" buttons post to `wc-ajax=add_to_cart` (`assets/js/components/CheckoutUpsell.js`) and trigger `update_checkout`, so nothing the buyer typed is lost; the strip and the Black Friday ladder come back as order-review fragments (`Upsell::checkout_fragment()`, `BlackFriday::checkout_ladder_fragment()`).
+- The checkout's gift ladder is compact (`BlackFriday::ladder( true )`, `.gift-ladder--compact`): ~116px instead of ~255px, step labels visually hidden below 560px.
+
+**Builder page `/napravi-paket/` (`3c9c704`, `fade6e8`, `d085106`).**
+- `Pages::REGISTRY['builder']` (`Pages::VERSION` 11), template `templates/page-napravi-paket.php`, noindexed and out of the sitemap (`SeoFallbacks`). `Pages::builder_url( $args )` falls back to `/#napravi-paket` until the page exists.
+- The hero's buy button, the mini cart's empty state and `WooCommerce::builder_url()` (with `?motif=` / `?package=`) point at it. The builder also stays on the front page; in-page `#napravi-paket` anchors there are unchanged.
+- On that page: the heading is the H1, the unboxing banner sits under the builder, the gift popup does not open by itself (`BlackFriday::popup()`, `is_page( 'napravi-paket' )`), and on phones the lead is hidden and the title smaller so the preselected Duo card is on the first screen.
+
+**Builder, everywhere.**
+- The single-towel card names the next size's price per towel (`.pkg-hint`, "Duo paket: 497 RSD / kom"), hidden at ≤880px where the cards stack. Translated in EN/RU (`c085696`).
+- "Izabrano · Iznenadi me · Očisti" fit one line at 390px.
+- The unboxing banner's clip column is capped at 380px (`blocks.css`): 507px tall instead of 744px on desktop.
+
+**Mini cart (`a826faa`).** The gift bar measures the order against the *next* gift (`BlackFriday::progress_to_next()`), like the delivery bar; it used the ladder's thirds and looked inverted.
+
+**Front page (`901ee34`).** "+ U paket" stays on one line at 1440px; motif cards keep their own height (`.motifs { align-items: start }`); Cuddle Puff cards stay two across on phones (section 4454px → 1880px at 390px); section titles and the builder hand-off use `text-wrap: balance`.
+
+**"Poklon" launcher.** Steps aside while the footer is on screen (`GiftPopup::tuckBesideHero()` also observes `.site-footer`).
+
+**Meta pixel (`526dcfd`).** `Theme\MetaPixel` prints the pixel base code at `wp_head` priority 1 and `fbq('set','autoConfig',false,'1445651924285954')` before the Facebook for WooCommerce plugin's `fbq('init')`; printed only while the plugin is loaded. Verified live: four button clicks sent four `SubscribedButtonClick` without it, none with it; PageView still fires, `fbevents.js` loads once. The owner first wanted this pasted into `functions.php` on the server; that would be lost on the next deploy, so it lives in the theme. If the plugin is reconnected to another pixel, change `MetaPixel::PIXEL_ID`. Note for testing: fbevents sends nothing to a `HeadlessChrome` user agent — pass a normal one.
+
+**Other sessions in this window, not covered here:** `5056a1c` shop redesign (2026-12-03), `87f07d9`/`c866d7d`/`01c6c1b`/`f74e7cb` humanized Serbian copy without em dashes (2026-12-07/08), `2b3e509`/`9b7bb63`/`48e0ffb` cloth names and SEO, `316b7ab` sidebar, `7f69d85` Yoast crumbs.
+
+**Verified on 2026-12-09 from the 2026-12-01 list below:** the templates in `templates/` render (front page, landing pages, product pages); `/product-category/cuddle-puff-jastuci/` 301s to `/cuddle-puff-jastuci/`; `robots.txt` has one `User-agent: *` group; `sitemap_index.xml` answers 200; the Šarenko and Smajli pillows are in the shop and on the front page.
+
+### Next
+1. **Black Friday ends on its own** at `BlackFriday::END` = 2026-12-15 23:59:59 (Europe/Belgrade): popup, ladders, gift lines, phone hero and the promo strip go. Look at the front page, a product page, the cart and the checkout on 2026-12-16.
+2. **Owner questions still open** (see *Cart upsell* U4): is 500–700 RSD postage right; should the strip offer pillows, cloths and long towels too; remove the demo `CartDrawer.js`?
+3. **Live end-to-end test of the bundle picker** (item 10 below) — it places a real order, so only with the owner's go-ahead.
+4. **Real iPhone checks** (clips, the phone bar, the builder page): only a headless browser has seen them.
+5. *Optional:* 72 older msgids have no `en_US` entry — mostly English admin strings (fine as they are) and the motif alt/caption strings in `inc/Catalog.php` (l.141–257); where those reach visitors was not checked. Re-list them with a script that compares `__()` calls to `languages/en_US.po` before deciding.
+
+## Session of 2026-12-01
 
 **Pushed and deployed (`29b8206`):** round "head" pictures in place of the colour dots for every pillow colour (`assets/pillows/glave/`) and penguin colour (`assets/penguins/glave/`), on the swatch cards, product pages, penguin card and the bundle picker's pillow row; the marquee and nav stick together (`.site-top` in `header.php`).
 

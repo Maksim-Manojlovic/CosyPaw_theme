@@ -1896,10 +1896,12 @@
 	color: var(--ink);
 }
 
-/* One country (CheckoutSetup::serbia_only()): WooCommerce prints it as text
-   with a hidden input, and the row only took up space. !important because
-   WooCommerce's address script shows rows with an inline display. */
-.woocommerce-checkout .cosypaw-field--country:not(:has(select)) {
+/* One country (CheckoutSetup::serbia_only()): WooCommerce 11 prints it as a
+   select with that one option (older versions as text with a hidden input),
+   and the row only took up space. Hidden while there is no second option; the
+   select still posts the country. !important because WooCommerce's address
+   script shows rows with an inline display. */
+.woocommerce-checkout .cosypaw-field--country:not(:has(option + option)) {
 	display: none !important;
 }
 

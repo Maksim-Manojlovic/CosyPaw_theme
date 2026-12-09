@@ -691,6 +691,8 @@ $sr_source = array(
 	'Cena po komadu pada sa svakim sledećim peškirom'                                       => array( 'The price per towel drops with every one you add', 'Цена за штуку падает с каждым следующим полотенцем' ),
 	'Uzmi više, plati manje'                                                                  => array( 'Take more, pay less', 'Бери больше — плати меньше' ),
 	'%s / kom'                                                                                => array( '%s / pc', '%s / шт' ),
+	// The single-towel card's hint: "Duo paket: 497 RSD / kom".
+	'%1$s: %2$s / kom'                                                                        => array( '%1$s: %2$s / pc', '%1$s: %2$s / шт' ),
 	'%s je u korpi.'                                                                          => array( '%s is in your cart.', '%s в корзине.' ),
 	'Napravi paket'                                                                           => array( 'Build a package', 'Собрать набор' ),
 	'Nastavi kupovinu'                                                                        => array( 'Keep shopping', 'Продолжить покупки' ),

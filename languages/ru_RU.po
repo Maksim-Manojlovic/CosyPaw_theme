@@ -1799,6 +1799,9 @@ msgstr "Бери больше — плати меньше"
 msgid "%s / kom"
 msgstr "%s / шт"
 
+msgid "%1$s: %2$s / kom"
+msgstr "%1$s: %2$s / шт"
+
 msgid "%s je u korpi."
 msgstr "%s в корзине."
 

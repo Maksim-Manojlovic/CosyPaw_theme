@@ -1799,6 +1799,9 @@ msgstr "Take more, pay less"
 msgid "%s / kom"
 msgstr "%s / pc"
 
+msgid "%1$s: %2$s / kom"
+msgstr "%1$s: %2$s / pc"
+
 msgid "%s je u korpi."
 msgstr "%s is in your cart."
 

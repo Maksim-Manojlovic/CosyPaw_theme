@@ -471,6 +471,28 @@ final class Assets {
 				'removeMotif'    => __( 'Ukloni peškir', 'cosypaw' ),
 				'adding'         => __( 'Dodajem…', 'cosypaw' ),
 				'addFailed'      => __( 'Dodavanje nije uspelo, pokušaj ponovo', 'cosypaw' ),
+				// The nudge to one more towel, once the package is full. One
+				// sentence per thing it earns, singular and plural.
+				'nudgeFree'      => __( 'Sledeći peškir je gratis, izaberi ga', 'cosypaw' ),
+				/* translators: %s: formatted price of the towel, e.g. "700 RSD". */
+				'nudgeShip1'     => __( 'Još 1 peškir za %s i dostava je besplatna', 'cosypaw' ),
+				/* translators: 1: number of towels (2 or more), 2: formatted price they add together. */
+				'nudgeShipN'     => __( 'Još %1$d peškira za %2$s i dostava je besplatna', 'cosypaw' ),
+				/* translators: %s: formatted price of the towel, e.g. "700 RSD". */
+				'nudgeBoth1'     => __( 'Još 1 peškir za %s: besplatna dostava i veći poklon', 'cosypaw' ),
+				/* translators: 1: number of towels (2 or more), 2: formatted price they add together. */
+				'nudgeBothN'     => __( 'Još %1$d peškira za %2$s: besplatna dostava i veći poklon', 'cosypaw' ),
+				/* translators: %s: formatted price of the towel, e.g. "790 RSD". */
+				'nudgeGift1'     => __( 'Još 1 peškir za %s i biraš veći poklon', 'cosypaw' ),
+				/* translators: 1: number of towels (2 or more), 2: formatted price they add together. */
+				'nudgeGiftN'     => __( 'Još %1$d peškira za %2$s i biraš veći poklon', 'cosypaw' ),
+				// Why one more, under the nudge: one is picked per page view.
+				'nudgeWhy'       => array(
+					__( 'Dok se jedan pere, drugi visi na kuki.', 'cosypaw' ),
+					__( 'Jedan za kupatilo, jedan za kuhinju.', 'cosypaw' ),
+					__( 'Za brata ili sestru, da se ne otimaju oko drugara.', 'cosypaw' ),
+					__( 'Mali poklon za vrtić, baku ili drugaricu.', 'cosypaw' ),
+				),
 			)
 		);
 	}

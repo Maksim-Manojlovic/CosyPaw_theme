@@ -1018,6 +1018,45 @@
 	white-space: nowrap;
 }
 
+/* The nudge as a bubble over the tray, tail pointing down at it. A button:
+   it takes the visitor back to the towels. */
+.bundle-tray__nudge {
+	position: absolute;
+	right: 8px;
+	bottom: calc(100% + 10px);
+	width: max-content;
+	max-width: min(300px, calc(100vw - 48px));
+	padding: 9px 14px;
+	border: none;
+	border-radius: 16px;
+	background: var(--ink);
+	color: #fff;
+	font-family: var(--font-heading);
+	font-size: 14px;
+	font-weight: 800;
+	line-height: 1.3;
+	text-align: left;
+	box-shadow: var(--shadow-lg);
+	cursor: pointer;
+}
+
+.bundle-tray__nudge::after {
+	content: "";
+	position: absolute;
+	right: 28px;
+	top: 100%;
+	border: 7px solid transparent;
+	border-top-color: var(--ink);
+}
+
+.bundle-tray__nudge[hidden] {
+	display: none;
+}
+
+.bundle-tray__nudge.is-fresh {
+	animation: pop 0.3s ease;
+}
+
 /* The tile's picture on its way into the tray. BundleBuilder sets its box. */
 .bundle-fly {
 	position: fixed;
@@ -1186,6 +1225,61 @@ body.has-bundle-tray .cart-fab {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
+}
+
+/* One more towel, and what it earns — above the button, across the whole
+   width of the row it sits in, so it reads before the price and the button
+   do. Hidden until the package is full (BundleBuilder). */
+.builder-nudge {
+	order: -1;
+	flex: 1 0 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 10px 14px 10px 40px;
+	border-radius: var(--radius-md);
+	background: var(--cream);
+	box-shadow: inset 0 0 0 1px var(--sandmid);
+	position: relative;
+}
+
+.builder-nudge[hidden] {
+	display: none;
+}
+
+.builder-nudge::before {
+	content: "+";
+	position: absolute;
+	left: 12px;
+	top: 9px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--clay);
+	color: #fff;
+	font-weight: 800;
+	font-size: 15px;
+	line-height: 20px;
+	text-align: center;
+}
+
+.builder-nudge__text {
+	font-family: var(--font-heading);
+	font-size: 15px;
+	font-weight: 800;
+	line-height: 1.3;
+	color: var(--claydk);
+}
+
+.builder-nudge__why {
+	font-size: 13px;
+	line-height: 1.35;
+	color: var(--muted);
+}
+
+.builder-nudge__why[hidden] {
+	display: none;
 }
 
 /* Free delivery beside the total it is measured against. Cream while there

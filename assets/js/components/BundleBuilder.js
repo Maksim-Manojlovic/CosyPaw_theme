@@ -60,6 +60,14 @@ export class BundleBuilder {
 				removeMotif: 'Ukloni peškir',
 				adding: 'Dodajem…',
 				addFailed: 'Dodavanje nije uspelo, pokušaj ponovo',
+				nudgeFree: 'Sledeći peškir je gratis, izaberi ga',
+				nudgeShip1: 'Još 1 peškir za %s i dostava je besplatna',
+				nudgeShipN: 'Još %1$d peškira za %2$s i dostava je besplatna',
+				nudgeBoth1: 'Još 1 peškir za %s: besplatna dostava i veći poklon',
+				nudgeBothN: 'Još %1$d peškira za %2$s: besplatna dostava i veći poklon',
+				nudgeGift1: 'Još 1 peškir za %s i biraš veći poklon',
+				nudgeGiftN: 'Još %1$d peškira za %2$s i biraš veći poklon',
+				nudgeWhy: [],
 				currency: 'RSD',
 				locale: 'de-DE',
 			},
@@ -87,6 +95,18 @@ export class BundleBuilder {
 		this.shipEl = root.querySelector('[data-sel-ship]');
 		// Free-delivery threshold, 0 while there is none.
 		this.freeMin = parseInt(root.dataset.freeMin || '0', 10) || 0;
+		// Black Friday gift steps (order values), only while it runs.
+		this.giftSteps = (root.dataset.giftSteps || '')
+			.split(',')
+			.map((v) => parseInt(v, 10) || 0)
+			.filter((v) => v > 0);
+		this.nudgeEl = root.querySelector('[data-nudge]');
+		this.nudgeTextEl = root.querySelector('[data-nudge-text]');
+		this.nudgeWhyEl = root.querySelector('[data-nudge-why]');
+		// One reason per page view, so the line does not change under the
+		// visitor's eyes with every towel.
+		const why = Array.isArray(this.l10n.nudgeWhy) ? this.l10n.nudgeWhy : [];
+		this._why = why.length ? why[Math.floor(Math.random() * why.length)] : '';
 
 		this.picks = [];
 		// The markup ships one tier already pressed (see front-page.php). The
@@ -493,6 +513,7 @@ export class BundleBuilder {
 		this.trayAddEl = this.trayEl.querySelector('[data-tray-add]');
 		this.trayAddLabelEl = this.trayEl.querySelector('[data-tray-add-label]');
 		this.trayPriceEl = this.trayEl.querySelector('[data-tray-price]');
+		this.trayNudgeEl = this.trayEl.querySelector('[data-tray-nudge]');
 		// Printed by PHP in the visitor's language; restored after "Dodajem…".
 		this._trayAddText = this.trayAddLabelEl ? this.trayAddLabelEl.textContent : '';
 
@@ -501,6 +522,10 @@ export class BundleBuilder {
 		this._onTrayClick = (e) => {
 			if (e.target.closest('[data-tray-add]')) {
 				this.addBundle();
+			} else if (e.target.closest('[data-tray-nudge]')) {
+				// The nudge asks for another towel: take the visitor to them.
+				const gallery = this.root.querySelector('[data-gallery]');
+				this._scrollTo(gallery || this.summaryEl);
 			} else if (e.target.closest('[data-tray-jump]')) {
 				this._scrollTo(this.summaryEl || this.ctaBtn);
 			}
@@ -595,6 +620,20 @@ export class BundleBuilder {
 		this.trayEl.classList.toggle('is-full', full);
 		if (this.trayAddEl) this.trayAddEl.hidden = !full;
 		if (this.trayPriceEl) this.trayPriceEl.textContent = this._fmt(total);
+
+		if (this.trayNudgeEl) {
+			const copy = this._nudgeCopy || '';
+			// Re-popped only when the offer changes, not on every scroll.
+			if (copy !== this.trayNudgeEl.textContent) {
+				this.trayNudgeEl.textContent = copy;
+				this.trayNudgeEl.classList.remove('is-fresh');
+				if (copy) {
+					void this.trayNudgeEl.offsetWidth;
+					this.trayNudgeEl.classList.add('is-fresh');
+				}
+			}
+			this.trayNudgeEl.hidden = copy === '';
+		}
 	}
 
 	/**
@@ -879,7 +918,70 @@ export class BundleBuilder {
 		this._renderSelection(total);
 		this._renderShipping(total);
 		this._renderCta(qty, total);
+		this._nudgeCopy = this._nudge();
+		this._renderNudge();
 		this._renderTray(qty, total);
+	}
+
+	/**
+	 * What one more towel (or two, or three) would earn, as a sentence — or ''.
+	 *
+	 * Only once the package is full: before that the button already asks for
+	 * the towels the package is missing. The steps it looks for, nearest
+	 * first, are the ones a shopper can feel: a towel that costs nothing, the
+	 * free-delivery bar, and while Black Friday runs a bigger gift. Nothing
+	 * within three towels, and it says nothing — past the second package it
+	 * would only be asking for more for its own sake.
+	 *
+	 * The count is stretched over towels that come free with it: at four
+	 * towels the fifth opens a second package, and the sixth then costs
+	 * nothing, so "two more for 700" is the honest offer, not "one more".
+	 *
+	 * Measured on the bundle alone, as the delivery line is: what else is in
+	 * the cart can only bring a step closer.
+	 * @private
+	 */
+	_nudge() {
+		const n = this.picks.length;
+		if (!this.selected || n < this._qty() || n >= MAX_TOWELS) return '';
+
+		const now = this._plan(n).total;
+
+		if (this._plan(n + 1).total <= now) return this.l10n.nudgeFree;
+
+		const crosses = (bar, total) => bar > 0 && now < bar && total >= bar;
+
+		for (let k = 1; k <= 3 && n + k <= MAX_TOWELS; k++) {
+			let total = this._plan(n + k).total;
+			const ship = crosses(this.freeMin, total);
+			const gift = this.giftSteps.some((step) => crosses(step, total));
+			if (!ship && !gift) continue;
+
+			let more = k;
+			while (n + more < MAX_TOWELS && this._plan(n + more + 1).total === total) more++;
+			total = this._plan(n + more).total;
+
+			const kind = ship && gift ? 'Both' : ship ? 'Ship' : 'Gift';
+			const price = this._fmt(total - now);
+
+			return more === 1
+				? this.l10n[`nudge${kind}1`].replace('%s', price)
+				: this.l10n[`nudge${kind}N`].replace('%1$d', String(more)).replace('%2$s', price);
+		}
+
+		return '';
+	}
+
+	/** The nudge above the builder's button. @private */
+	_renderNudge() {
+		if (!this.nudgeEl) return;
+		const copy = this._nudgeCopy || '';
+		this.nudgeEl.hidden = copy === '';
+		if (this.nudgeTextEl) this.nudgeTextEl.textContent = copy;
+		if (this.nudgeWhyEl) {
+			this.nudgeWhyEl.textContent = this._why;
+			this.nudgeWhyEl.hidden = !this._why;
+		}
 	}
 
 	/**

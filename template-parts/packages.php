@@ -60,7 +60,15 @@ if ( ! $packages ) {
 			<style>.builder__reveal { display: none; }</style>
 		</noscript>
 
-		<div class="builder" id="napravi-paket" data-bundle-builder data-default-package="<?php echo esc_attr( $default_pkg ); ?>" data-free-min="<?php echo esc_attr( (string) $free_min ); ?>">
+		<?php
+		// The Black Friday gift steps, while the promotion runs: the nudge to
+		// one more towel may name a bigger gift only then. Empty otherwise,
+		// and the nudge falls back to free delivery and free towels alone.
+		$cosypaw_gift_steps = class_exists( '\Theme\BlackFriday' ) && \Theme\BlackFriday::active()
+			? implode( ',', array_map( 'intval', \Theme\BlackFriday::TIERS ) )
+			: '';
+		?>
+		<div class="builder" id="napravi-paket" data-bundle-builder data-default-package="<?php echo esc_attr( $default_pkg ); ?>" data-free-min="<?php echo esc_attr( (string) $free_min ); ?>" data-gift-steps="<?php echo esc_attr( $cosypaw_gift_steps ); ?>">
 
 			<div class="builder__step">
 				<span class="builder__num">1</span>
@@ -245,6 +253,16 @@ if ( ! $packages ) {
 								</span>
 							<?php endif; ?>
 						</div>
+						<?php
+						// One more towel, and what it earns: free delivery, a
+						// free towel, a bigger gift. BundleBuilder writes it
+						// once the package is full, and only when the next
+						// step is within three towels; empty, it stays hidden.
+						?>
+						<p class="builder-nudge" data-nudge hidden>
+							<strong class="builder-nudge__text" data-nudge-text></strong>
+							<span class="builder-nudge__why" data-nudge-why></span>
+						</p>
 						<button type="button" class="pkg-cta builder-cta__btn" data-add-bundle>
 							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h13l-1.2 8.4a2 2 0 0 1-2 1.7H9.2a2 2 0 0 1-2-1.7L6 4H3"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="16.5" cy="20" r="1.2"/></svg>
 							<span data-cta-label><?php esc_html_e( 'Dodaj u korpu', 'cosypaw' ); ?></span>
@@ -332,6 +350,8 @@ if ( ! $packages ) {
 			 */
 			?>
 			<div class="bundle-tray" role="group" aria-label="<?php esc_attr_e( 'Tvoj paket', 'cosypaw' ); ?>" data-bundle-tray hidden>
+				<?php // The same nudge as above the builder's button, as a bubble; it leads back to the towels. ?>
+				<button type="button" class="bundle-tray__nudge" data-tray-nudge hidden></button>
 				<button type="button" class="bundle-tray__jump" data-tray-jump>
 					<span class="bundle-tray__thumbs" data-tray-thumbs aria-hidden="true"></span>
 					<span class="bundle-tray__count" data-tray-count></span>

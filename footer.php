@@ -28,13 +28,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 					// The targets are homepage sections, so off the front page a
 					// bare "#paketi" resolves against the current URL and goes
 					// nowhere. Same home_url() prefix the header nav uses.
-					// Scroll order, matching the header nav.
+					// The header nav's order, then the review ask.
 					$cosypaw_footer_links = array(
 						'#galerija'      => __( 'Svi peškiri', 'cosypaw' ),
 						'#paketi'        => __( 'Paketi', 'cosypaw' ),
 						'#zasto'         => __( 'Zašto CosyPaw', 'cosypaw' ),
-						// Last in scroll order, and the reason it is in the
-						// footer at all: the ask lives in one section of the
+						// Last, and the reason it is in the footer at all: the ask lives in one section of the
 						// front page, but the people looking for it arrive on
 						// a product page from an old order or a DM. The footer
 						// is the only chrome every one of those pages shares.

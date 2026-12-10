@@ -319,6 +319,28 @@ if ( ! $packages ) {
 
 			<span class="pkg-note"><?php esc_html_e( 'Plaćanje pouzećem • Dostava 2–4 radna dana', 'cosypaw' ); ?></span>
 			</div><!-- /.builder__reveal -->
+
+			<?php
+			/*
+			 * The bundle tray: the slots in miniature, floating where the cart
+			 * pill sits, while the visitor is down in the gallery and the real
+			 * slots are off screen. On a phone the gallery runs two screens
+			 * below them, and a tap there used to change nothing in sight.
+			 * BundleBuilder moves it to <body> and fills it; without the script
+			 * it stays hidden, as there is nothing to mirror.
+			 */
+			?>
+			<div class="bundle-tray" role="group" aria-label="<?php esc_attr_e( 'Tvoj paket', 'cosypaw' ); ?>" data-bundle-tray hidden>
+				<button type="button" class="bundle-tray__jump" data-tray-jump>
+					<span class="bundle-tray__thumbs" data-tray-thumbs aria-hidden="true"></span>
+					<span class="bundle-tray__count" data-tray-count></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'Pogledaj svoj paket', 'cosypaw' ); ?></span>
+				</button>
+				<button type="button" class="bundle-tray__add" data-tray-add hidden>
+					<span class="bundle-tray__add-label" data-tray-add-label><?php esc_html_e( 'Dodaj u korpu', 'cosypaw' ); ?></span>
+					<span class="bundle-tray__price" data-tray-price></span>
+				</button>
+			</div>
 		</div>
 
 		<?php

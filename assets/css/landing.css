@@ -795,7 +795,20 @@
 	background-size: cover;
 	background-position: center;
 	box-shadow: 0 0 0 3px var(--sagelt);
-	animation: pop 0.3s ease;
+}
+
+/* The towel just added, and only it. Every slot used to replay the same pop
+   on each render, so the new one looked like all the others; this one lands
+   with a ring that swells and settles back. BundleBuilder holds the class
+   back until a scroll to the row has finished. */
+.builder-slot.is-new .builder-slot__img {
+	animation: slot-in 0.7s ease;
+}
+
+@keyframes slot-in {
+	0% { transform: scale(0.6); opacity: 0; box-shadow: 0 0 0 3px var(--sagelt); }
+	55% { transform: scale(1.08); opacity: 1; box-shadow: 0 0 0 9px var(--sage); }
+	100% { transform: scale(1); box-shadow: 0 0 0 3px var(--sagelt); }
 }
 
 /* Kept visually small so it does not cover the motif it sits on; the hit area
@@ -847,6 +860,209 @@
 
 .builder-slot__name--muted {
 	color: var(--muted);
+}
+
+/* Bundle tray — the slots in miniature, floating in the cart pill's corner
+   while the visitor is down in the builder's gallery (BundleBuilder decides
+   when). Same glass pill as .cart-fab, so it reads as the same place. */
+.bundle-tray {
+	position: fixed;
+	right: 16px;
+	bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+	z-index: 70;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	max-width: calc(100vw - 32px);
+	padding: 6px;
+	border-radius: var(--radius-pill);
+	background: var(--glass-bg-strong);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--glass-border);
+	animation: pop 0.25s ease;
+}
+
+.bundle-tray[hidden] {
+	display: none;
+}
+
+/* Complete: the ring turns the success colour the add button carries. */
+.bundle-tray.is-full {
+	box-shadow: var(--shadow-lg), inset 0 0 0 2px var(--sage);
+}
+
+.bundle-tray__jump {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 2px 14px 2px 2px;
+	border: none;
+	border-radius: var(--radius-pill);
+	background: none;
+	color: var(--ink);
+	font-family: var(--font-heading);
+	cursor: pointer;
+}
+
+.bundle-tray.is-full .bundle-tray__jump {
+	padding-right: 4px;
+}
+
+.bundle-tray__thumbs {
+	display: flex;
+}
+
+.bundle-tray__thumb {
+	position: relative;
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: var(--cream2);
+	box-shadow: 0 0 0 2px #fff;
+}
+
+/* Overlapped like a stack of avatars: four fit in the width of three. */
+.bundle-tray__thumb + .bundle-tray__thumb {
+	margin-left: -8px;
+}
+
+.bundle-tray__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.bundle-tray__thumb.is-empty {
+	background: var(--cream);
+	border: 2px dashed var(--sandmid);
+}
+
+.bundle-tray__thumb.is-more {
+	background: var(--ink);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 800;
+}
+
+/* Held empty while the towel's picture is in flight to it. */
+.bundle-tray__thumb.is-incoming {
+	opacity: 0;
+}
+
+.bundle-tray__thumb.is-landed {
+	animation: tray-land 0.35s ease;
+}
+
+@keyframes tray-land {
+	0% { transform: scale(0.7); }
+	60% { transform: scale(1.15); }
+	100% { transform: scale(1); }
+}
+
+.bundle-tray__count {
+	font-size: 16px;
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+.bundle-tray__count[hidden] {
+	display: none;
+}
+
+.bundle-tray__add {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 1px;
+	min-height: 44px;
+	padding: 6px 18px;
+	border: none;
+	border-radius: var(--radius-pill);
+	background: var(--sage);
+	color: #fff;
+	font-family: var(--font-heading);
+	text-align: left;
+	cursor: pointer;
+}
+
+.bundle-tray__add[hidden] {
+	display: none;
+}
+
+.bundle-tray__add:disabled {
+	opacity: 0.75;
+	cursor: progress;
+}
+
+.bundle-tray__add-label {
+	font-size: 15px;
+	font-weight: 800;
+	line-height: 1.15;
+	white-space: nowrap;
+}
+
+.bundle-tray__price {
+	font-size: 12.5px;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+/* The tile's picture on its way into the tray. BundleBuilder sets its box. */
+.bundle-fly {
+	position: fixed;
+	z-index: 90;
+	margin: 0;
+	object-fit: cover;
+	transform-origin: center;
+	box-shadow: var(--shadow-lg);
+	pointer-events: none;
+}
+
+/* The tray takes the cart pill's corner while it shows; the cart has the
+   corner back the moment the visitor leaves the builder. */
+body.has-bundle-tray .cart-fab {
+	display: none;
+}
+
+@media (max-width: 560px) {
+	body.has-bundle-tray .toast {
+		bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+	}
+
+	/* A full tray and the gift launcher's label do not share 390px: the
+	   launcher keeps its icon, as it does beside a wide cart pill. */
+	body.has-bundle-tray .gift-fab {
+		padding-right: 8px;
+	}
+
+	body.has-bundle-tray .gift-fab__text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+
+@media (min-width: 881px) {
+	.bundle-tray {
+		right: 40px;
+		bottom: 40px;
+	}
+
+	.bundle-tray__jump:hover {
+		background: var(--cream);
+	}
 }
 
 /* Motif gallery */
@@ -913,6 +1129,13 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+
+/* display:flex above outranks the user agent's [hidden] { display: none },
+   which put a "0" on every tile — and a badge on all of them marks none, so
+   the one that turned to 1 after a tap did not stand out. */
+.motif-pick__used[hidden] {
+	display: none;
 }
 
 .motif-pick__add {

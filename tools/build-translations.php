@@ -38,19 +38,6 @@ $sr_source = array(
 	'Izdvojeni peškiri'                                                                     => array( 'Featured designs', 'Избранные мотивы' ),
 	'od %s'                                                                                   => array( 'from %s', 'от %s' ),
 	'Zašto CosyPaw'                                                                           => array( 'Why CosyPaw', 'Почему CosyPaw' ),
-	'Šta dobijaš uz CosyPaw peškir' => array( 'What you get with a CosyPaw towel', 'Что ты получаешь с полотенцем CosyPaw' ),
-	'Svaki peškir je mekan, upija vodu i ima alku za kačenje, pa je uvek pri ruci.' => array( 'Every towel is soft, absorbent and has a hanging loop, so it is always within reach.', 'Каждое полотенце мягкое, хорошо впитывает и с петелькой, поэтому всегда под рукой.' ),
-	// "Zašto CosyPaw" cards. The four they replace were feature-talk, and three
-	// of the four facts are already spent above: the hero lead carries the
-	// microfibre and the hanging loop, the trust strip carries the handwork.
-	'Deca ih biraju sama'                                                                     => array( 'Children pick them out themselves', 'Дети выбирают их сами' ),
-	'Deca rado sama brišu ruke kad na kuki visi drugar.' => array( 'Children happily dry their hands on their own when a friend hangs on the hook.', 'Дети охотно сами вытирают руки, когда на крючке висит друг.' ),
-	'Dobro upija' => array( 'Really absorbent', 'Хорошо впитывает' ),
-	'Plišana mikrofibra brzo osuši ručice, a i sama se brzo suši.' => array( 'Plush microfiber dries little hands fast and dries fast itself.', 'Плюшевая микрофибра быстро вытирает ручки и сама быстро сохнет.' ),
-	'Šiven rukom, jedan po jedan'                                                             => array( 'Sewn by hand, one at a time', 'Сшито вручную, по одному' ),
-	'Svaki peškir ručno krojimo, šijemo i pregledamo, pa ni dva nisu potpuno ista.' => array( 'We cut, sew and check every towel by hand, so no two are exactly alike.', 'Каждое полотенце мы вручную кроим, шьём и проверяем, поэтому двух одинаковых не бывает.' ),
-	'Spreman za poklon' => array( 'Ready to give', 'Готов к подарку' ),
-	'Stiže u CosyPaw kutiji, pa ne moraš ništa da pakuješ.' => array( 'It arrives in a CosyPaw box, so there is nothing for you to wrap.', 'Приходит в коробке CosyPaw, так что упаковывать ничего не нужно.' ),
 	'Što više peškira, veća ušteda'                                                            => array( 'The more towels, the bigger the saving', 'Чем больше полотенец, тем больше выгода' ),
 	'Izmešaj peškire kako želiš — cena po komadu pada sa svakim sledećim.'                  => array( 'Mix the designs however you like — the price per piece drops with each one.', 'Сочетай мотивы как хочешь — цена за штуку падает с каждым следующим.' ),
 	'kom'                                                                                     => array( 'pc', 'шт' ),
@@ -550,6 +537,9 @@ $sr_source = array(
 	'Kupi 1 kom'                                                                              => array( 'Buy just one', 'Купить 1 шт' ),
 	'Kupi %s, 1 kom'                                                                          => array( 'Buy %s, 1 piece', 'Купить %s, 1 шт' ),
 	'Spoji %1$d peškira u paket i uštedi %2$s' => array( 'Put %1$d towels in a bundle and save %2$s', 'Собери набор из полотенец (%1$d шт.) и сэкономь %2$s' ),
+	// The bundle tray: the builder's slots, floating while the gallery scrolls.
+	'Tvoj paket' => array( 'Your bundle', 'Твой набор' ),
+	'Pogledaj svoj paket' => array( 'View your bundle', 'Посмотреть свой набор' ),
 	'Dodajem…'                                                                                => array( 'Adding…', 'Добавляем…' ),
 	'Dodavanje nije uspelo, pokušaj ponovo' => array( 'Couldn’t add it, please try again', 'Не удалось добавить, попробуй ещё раз' ),
 	'U tvom domu'                                                                             => array( 'In your home', 'У тебя дома' ),

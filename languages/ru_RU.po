@@ -59,36 +59,6 @@ msgstr "от %s"
 msgid "Zašto CosyPaw"
 msgstr "Почему CosyPaw"
 
-msgid "Šta dobijaš uz CosyPaw peškir"
-msgstr "Что ты получаешь с полотенцем CosyPaw"
-
-msgid "Svaki peškir je mekan, upija vodu i ima alku za kačenje, pa je uvek pri ruci."
-msgstr "Каждое полотенце мягкое, хорошо впитывает и с петелькой, поэтому всегда под рукой."
-
-msgid "Deca ih biraju sama"
-msgstr "Дети выбирают их сами"
-
-msgid "Deca rado sama brišu ruke kad na kuki visi drugar."
-msgstr "Дети охотно сами вытирают руки, когда на крючке висит друг."
-
-msgid "Dobro upija"
-msgstr "Хорошо впитывает"
-
-msgid "Plišana mikrofibra brzo osuši ručice, a i sama se brzo suši."
-msgstr "Плюшевая микрофибра быстро вытирает ручки и сама быстро сохнет."
-
-msgid "Šiven rukom, jedan po jedan"
-msgstr "Сшито вручную, по одному"
-
-msgid "Svaki peškir ručno krojimo, šijemo i pregledamo, pa ni dva nisu potpuno ista."
-msgstr "Каждое полотенце мы вручную кроим, шьём и проверяем, поэтому двух одинаковых не бывает."
-
-msgid "Spreman za poklon"
-msgstr "Готов к подарку"
-
-msgid "Stiže u CosyPaw kutiji, pa ne moraš ništa da pakuješ."
-msgstr "Приходит в коробке CosyPaw, так что упаковывать ничего не нужно."
-
 msgid "Što više peškira, veća ušteda"
 msgstr "Чем больше полотенец, тем больше выгода"
 
@@ -1465,6 +1435,12 @@ msgstr "Купить %s, 1 шт"
 
 msgid "Spoji %1$d peškira u paket i uštedi %2$s"
 msgstr "Собери набор из полотенец (%1$d шт.) и сэкономь %2$s"
+
+msgid "Tvoj paket"
+msgstr "Твой набор"
+
+msgid "Pogledaj svoj paket"
+msgstr "Посмотреть свой набор"
 
 msgid "Dodajem…"
 msgstr "Добавляем…"

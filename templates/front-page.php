@@ -2,7 +2,7 @@
 /**
  * Front page — the CosyPaw landing experience.
  *
- * Section order (hero, motif grid, packages, lifestyle, benefits, testimonials,
+ * Section order (hero, motif grid, packages, lifestyle, testimonials, about,
  * FAQ) is deliberate: the catalogue has to precede the bundle builder, because
  * step 2 of the builder asks the visitor to choose motifs and the gallery is
  * where they meet them. It used to run the other way round — "Upoznaj sve
@@ -41,8 +41,8 @@ $free_min       = $storefront['free_min'];
 $featured = array_values( array_filter( $catalog->featured(), array( \Theme\Storefront::class, 'sellable' ) ) );
 
 // The hero lead used to carry four facts — material, hanging loop, catalogue
-// size and an instruction — two of which are repeated verbatim in the benefits
-// section. It is one line now; the offer does the selling, from the ribbon and
+// size and an instruction — two of which are repeated verbatim in the "O našim
+// peškirima" copy further down. It is one line now; the offer does the selling, from the ribbon and
 // the button. The headline now names the product the way people search for it
 // ("dečiji peškiri od mikrofibera"), so the brand's own line moved down here.
 $tagline = sprintf(
@@ -705,81 +705,6 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 		</div>
 	</section>
 
-	<!-- ZAŠTO -->
-	<section id="zasto" class="section">
-		<div class="section__head">
-			<span class="eyebrow"><?php esc_html_e( 'Zašto CosyPaw', 'cosypaw' ); ?></span>
-			<h2 class="section__title"><?php esc_html_e( 'Šta dobijaš uz CosyPaw peškir', 'cosypaw' ); ?></h2>
-			<p class="section__lead"><?php esc_html_e( 'Svaki peškir je mekan, upija vodu i ima alku za kačenje, pa je uvek pri ruci.', 'cosypaw' ); ?></p>
-		</div>
-
-		<div class="benefits">
-			<?php
-			/*
-			 * Each card is illustrated by the motif whose own catalogue caption
-			 * already carries the point it is making: the koala "spava dok se
-			 * ti umivaš", the bear is "zagrljaj na kuki", the cherry is "mašna
-			 * na vrhu dana". The pairing is editorial, not decorative — which
-			 * is also why it is written here rather than derived from the order
-			 * the catalogue happens to be in.
-			 *
-			 * These used to be four stock line icons — a cloud, a droplet, a
-			 * hook, a gift — on the only section of the page that showed no
-			 * product at all, in a shop that sells hand-sewn animals.
-			 */
-			$benefits = array(
-				array(
-					'motif' => 'koala',
-					'title' => __( 'Deca ih biraju sama', 'cosypaw' ),
-					'text'  => __( 'Deca rado sama brišu ruke kad na kuki visi drugar.', 'cosypaw' ),
-				),
-				array(
-					'motif' => 'pingvin',
-					'title' => __( 'Dobro upija', 'cosypaw' ),
-					'text'  => __( 'Plišana mikrofibra brzo osuši ručice, a i sama se brzo suši.', 'cosypaw' ),
-				),
-				array(
-					'motif' => 'meda',
-					'title' => __( 'Šiven rukom, jedan po jedan', 'cosypaw' ),
-					'text'  => __( 'Svaki peškir ručno krojimo, šijemo i pregledamo, pa ni dva nisu potpuno ista.', 'cosypaw' ),
-				),
-				array(
-					'motif' => 'tresnja',
-					'title' => __( 'Spreman za poklon', 'cosypaw' ),
-					'text'  => __( 'Stiže u CosyPaw kutiji, pa ne moraš ništa da pakuješ.', 'cosypaw' ),
-				),
-			);
-
-			// Resolved against the in-stock list, so retiring a motif in
-			// wp-admin cannot leave a card with a broken picture. The fallback
-			// walks the catalogue rather than repeating one motif, which would
-			// put the same towel on two cards side by side.
-			$cosypaw_by_id = array_column( $products, null, 'id' );
-
-			foreach ( $benefits as $cosypaw_b => $b ) :
-				$motif = $cosypaw_by_id[ $b['motif'] ] ?? ( $products[ $cosypaw_b % count( $products ) ] ?? null );
-
-				if ( ! $motif ) {
-					continue;
-				}
-				?>
-				<div class="benefit">
-					<img
-						class="benefit__photo"
-						src="<?php echo esc_url( $motif['image_th'] ); ?>"
-						width="192"
-						height="192"
-						alt="<?php echo esc_attr( \Theme\Storefront::motif_alt( $motif ) ); ?>"
-						loading="lazy"
-						decoding="async"
-					>
-					<h3 class="benefit__title"><?php echo esc_html( $b['title'] ); ?></h3>
-					<p class="benefit__text"><?php echo esc_html( $b['text'] ); ?></p>
-				</div>
-			<?php endforeach; ?>
-		</div>
-	</section>
-
 	<!-- UTISCI (social proof) -->
 	<section id="utisci" class="section">
 		<div class="section__head">
@@ -931,7 +856,13 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 	$cosypaw_gifts_href  = \Theme\Pages::url( 'pokloni' );
 	$cosypaw_gifts_href  = '' !== $cosypaw_gifts_href ? $cosypaw_gifts_href : '#napravi-paket';
 	?>
-	<section id="o-peskirima" class="section seo-copy">
+	<?php
+	// `zasto` is the header and footer's "Zašto CosyPaw" anchor. It used to
+	// name a row of four benefit cards that only repeated this copy, so the
+	// cards went and the anchor came here: menus already saved in wp-admin
+	// keep "/#zasto" and still land on the answer.
+	?>
+	<section id="zasto" class="section seo-copy">
 		<div class="section__head">
 			<span class="eyebrow"><?php esc_html_e( 'O našim peškirima', 'cosypaw' ); ?></span>
 			<h2 class="section__title"><?php esc_html_e( 'Ručno rađeni peškiri za decu i za šape', 'cosypaw' ); ?></h2>

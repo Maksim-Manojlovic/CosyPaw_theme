@@ -667,6 +667,10 @@ $sr_source = array(
 	'Složi paket'                                                                             => array( 'Build the bundle', 'Собрать набор' ),
 	'Rasprodato: %s. Izaberi drugi peškir za paket.'                                          => array( 'Sold out: %s. Pick another towel for the package.', 'Распродано: %s. Выбери другое полотенце для набора.' ),
 	'Rasprodato: %1$s (u stavci „%2$s“). Ukloni tu stavku iz korpe i složi je ponovo.'        => array( 'Sold out: %1$s (in “%2$s”). Remove that item from the cart and put it together again.', 'Распродано: %1$s (в позиции «%2$s»). Удали эту позицию из корзины и собери её заново.' ),
+	// Stock for what rides packed inside an order line (Theme\PackedStock).
+	'Proizvoda „%1$s“ ima još %2$d kom., a u korpi ih je %3$d (zajedno sa onima u paketima). Smanji broj ili izaberi drugi.' => array( 'Only %2$d of “%1$s” left, and the cart holds %3$d (counting those in packages). Lower the number or pick another.', 'Осталось только %2$d шт. «%1$s», а в корзине %3$d (вместе с теми, что в наборах). Уменьши количество или выбери другой.' ),
+	'Zalihe smanjene za proizvode iz paketa: %s'                                              => array( 'Stock reduced for products in packages: %s', 'Остатки уменьшены для товаров из наборов: %s' ),
+	'Zalihe vraćene za proizvode iz paketa: %s'                                               => array( 'Stock restored for products in packages: %s', 'Остатки восстановлены для товаров из наборов: %s' ),
 
 	// The per-piece price on a motif card (templates/front-page.php).
 	'%1$d kom · %2$s / kom'                                                                   => array( '%1$d pcs · %2$s / pc', '%1$d шт · %2$s / шт' ),

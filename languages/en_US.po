@@ -1436,6 +1436,12 @@ msgstr "Buy %s, 1 piece"
 msgid "Spoji %1$d peškira u paket i uštedi %2$s"
 msgstr "Put %1$d towels in a bundle and save %2$s"
 
+msgid "Tvoj paket"
+msgstr "Your bundle"
+
+msgid "Pogledaj svoj paket"
+msgstr "View your bundle"
+
 msgid "Dodajem…"
 msgstr "Adding…"
 

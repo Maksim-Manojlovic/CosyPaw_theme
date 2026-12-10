@@ -537,6 +537,9 @@ $sr_source = array(
 	'Kupi 1 kom'                                                                              => array( 'Buy just one', 'Купить 1 шт' ),
 	'Kupi %s, 1 kom'                                                                          => array( 'Buy %s, 1 piece', 'Купить %s, 1 шт' ),
 	'Spoji %1$d peškira u paket i uštedi %2$s' => array( 'Put %1$d towels in a bundle and save %2$s', 'Собери набор из полотенец (%1$d шт.) и сэкономь %2$s' ),
+	// The bundle tray: the builder's slots, floating while the gallery scrolls.
+	'Tvoj paket' => array( 'Your bundle', 'Твой набор' ),
+	'Pogledaj svoj paket' => array( 'View your bundle', 'Посмотреть свой набор' ),
 	'Dodajem…'                                                                                => array( 'Adding…', 'Добавляем…' ),
 	'Dodavanje nije uspelo, pokušaj ponovo' => array( 'Couldn’t add it, please try again', 'Не удалось добавить, попробуй ещё раз' ),
 	'U tvom domu'                                                                             => array( 'In your home', 'У тебя дома' ),

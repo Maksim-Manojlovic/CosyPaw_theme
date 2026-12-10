@@ -104,10 +104,14 @@ export class BundleBuilder {
 		}
 		// True while an add-to-cart request is in flight.
 		this.busy = false;
+		// Index of the first slot the next render fills for the first time —
+		// those, and only those, get the "it landed" animation.
+		this._freshFrom = Infinity;
 
 		this._onClick = this._onClick.bind(this);
 		root.addEventListener('click', this._onClick);
 
+		this._initTray();
 		this._render();
 		this._applyDeepLink();
 	}
@@ -136,6 +140,8 @@ export class BundleBuilder {
 		if (!wanted || !this._motifById(wanted) || !this.selected) return;
 
 		this.addMotif(wanted);
+		// A one-towel package is complete on arrival: show it with its price.
+		if (this.picks.length === this._qty()) this._revealSummary();
 	}
 
 	/* ---------- helpers ---------- */
@@ -234,7 +240,15 @@ export class BundleBuilder {
 		const motif = e.target.closest('[data-motif-id]');
 		if (motif && this.root.contains(motif)) {
 			e.preventDefault();
+			const before = this.picks.length;
 			this.addMotif(motif.dataset.motifId);
+			// On a phone the gallery runs two screens below the slots, so a
+			// towel added from its lower rows landed out of sight and the tap
+			// read as a dead button. The tray is on screen instead: the towel
+			// flies into it, and the visitor keeps their place in the gallery.
+			if (this.picks.length > before) {
+				this._flyToTray(motif.querySelector('img'), this.picks.length - 1);
+			}
 			return;
 		}
 
@@ -275,12 +289,9 @@ export class BundleBuilder {
 			this._toast(this.l10n.bundleMax.replace('%d', String(MAX_TOWELS)), 'warn');
 			return;
 		}
+		this._freshFrom = this.picks.length;
 		this.picks.push(id);
 		this._render();
-		// When the package just filled up, bring the summary into view.
-		if (this.picks.length === this._qty()) {
-			this._scrollTo(this.summaryEl || this.ctaBtn);
-		}
 	}
 
 	/**
@@ -316,15 +327,16 @@ export class BundleBuilder {
 
 		const remaining = this._qty() - this.picks.length;
 		if (remaining === 0) {
-			// addMotif scrolled to the summary — this click filled the package.
+			// This click filled the package: show it with its price and button.
 			this._toast(this.l10n.bundleReady);
+			this._revealSummary();
 			return;
 		}
 
 		if (remaining < 0) {
 			// Past the package: a slot it unlocked.
 			this._toast(this.l10n.bundleExtra.replace('%d', String(this.picks.length)));
-			this._scrollTo(this.summaryEl || this.ctaBtn);
+			this._revealSummary();
 			return;
 		}
 
@@ -379,6 +391,7 @@ export class BundleBuilder {
 		const pool = this.motifs
 			.map((m) => m.dataset.motifId)
 			.filter((id) => !this.picks.includes(id));
+		this._freshFrom = this.picks.length;
 
 		while (this.picks.length < qty && this.motifs.length) {
 			if (pool.length) {
@@ -391,7 +404,7 @@ export class BundleBuilder {
 		}
 
 		this._render();
-		this._scrollTo(this.summaryEl || this.ctaBtn);
+		this._revealSummary();
 	}
 
 	/**
@@ -404,12 +417,260 @@ export class BundleBuilder {
 		const reduce =
 			window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		requestAnimationFrame(() => {
-			const header = document.querySelector('.site-top') || document.querySelector('.site-header');
-			let offset = header ? header.getBoundingClientRect().height : 0;
-			if (document.body.classList.contains('admin-bar')) offset += 32;
-			const top = el.getBoundingClientRect().top + window.pageYOffset - offset - 16;
+			const top = el.getBoundingClientRect().top + window.pageYOffset - this._headerOffset() - 16;
 			window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
 		});
+	}
+
+	/**
+	 * Height the sticky header (+ admin bar) covers at the top of the viewport.
+	 * @private
+	 */
+	_headerOffset() {
+		const header = document.querySelector('.site-top') || document.querySelector('.site-header');
+		let offset = header ? header.getBoundingClientRect().height : 0;
+		if (document.body.classList.contains('admin-bar')) offset += 32;
+		return offset;
+	}
+
+	/**
+	 * Bring the slots into view so a towel just added is seen landing — but
+	 * only when they are off screen. On a desktop they usually sit right above
+	 * the tile that was clicked, and scrolling there anyway would only jolt
+	 * the page out from under the cursor.
+	 *
+	 * The new slot's animation is held back until the scroll lands: played
+	 * while the row is still off screen, it would be over before it was seen.
+	 * @private
+	 */
+	_revealSummary() {
+		const target = this.summaryEl || this.ctaBtn;
+		const row = this.slotsEl || target;
+		if (!target || !row) return;
+
+		const r = row.getBoundingClientRect();
+		if (r.top >= this._headerOffset() && r.bottom <= window.innerHeight) return;
+
+		const fresh = this.slotsEl ? Array.from(this.slotsEl.querySelectorAll('.is-new')) : [];
+		fresh.forEach((s) => s.classList.remove('is-new'));
+
+		let played = false;
+		const play = () => {
+			if (played) return;
+			played = true;
+			window.removeEventListener('scrollend', play);
+			fresh.forEach((s) => s.classList.add('is-new'));
+		};
+		// scrollend is missing from older Safari; the timer is the fallback,
+		// a little past the length of a smooth scroll up a phone page.
+		window.addEventListener('scrollend', play);
+		window.setTimeout(play, 700);
+
+		this._scrollTo(target);
+	}
+
+	/* ---------- tray ---------- */
+
+	/**
+	 * Wire the bundle tray (template-parts/packages.php): the slots in
+	 * miniature, floating where the cart pill sits, while the visitor is in
+	 * the builder but the slots themselves are off screen.
+	 *
+	 * It is moved to <body> so that nothing the builder sits in can become the
+	 * containing block of a position: fixed element.
+	 * @private
+	 */
+	_initTray() {
+		this.trayEl = this.root.querySelector('[data-bundle-tray]');
+		if (!this.trayEl || typeof IntersectionObserver === 'undefined') {
+			this.trayEl = null;
+			return;
+		}
+
+		this.trayThumbsEl = this.trayEl.querySelector('[data-tray-thumbs]');
+		this.trayCountEl = this.trayEl.querySelector('[data-tray-count]');
+		this.trayAddEl = this.trayEl.querySelector('[data-tray-add]');
+		this.trayAddLabelEl = this.trayEl.querySelector('[data-tray-add-label]');
+		this.trayPriceEl = this.trayEl.querySelector('[data-tray-price]');
+		// Printed by PHP in the visitor's language; restored after "Dodajem…".
+		this._trayAddText = this.trayAddLabelEl ? this.trayAddLabelEl.textContent : '';
+
+		document.body.appendChild(this.trayEl);
+
+		this._onTrayClick = (e) => {
+			if (e.target.closest('[data-tray-add]')) {
+				this.addBundle();
+			} else if (e.target.closest('[data-tray-jump]')) {
+				this._scrollTo(this.summaryEl || this.ctaBtn);
+			}
+		};
+		this.trayEl.addEventListener('click', this._onTrayClick);
+
+		// The tray is for the stretch of page where the builder is on screen
+		// but its slots are not: below them, in the gallery. Above the builder
+		// or past it, the cart pill has the corner back; with the slots in
+		// sight, a second copy of them would only be noise.
+		this._builderInView = false;
+		this._slotsInView = false;
+		const slots = this.slotsEl || this.summaryEl;
+
+		this._trayObserver = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.target === this.root) {
+						this._builderInView = entry.isIntersecting;
+					} else {
+						// Most of the row, not a sliver of it under the header.
+						this._slotsInView = entry.intersectionRatio >= 0.6;
+					}
+				});
+				this._renderTray();
+			},
+			{
+				rootMargin: `-${Math.round(this._headerOffset())}px 0px 0px 0px`,
+				threshold: [0, 0.6, 1],
+			}
+		);
+		this._trayObserver.observe(this.root);
+		if (slots) this._trayObserver.observe(slots);
+	}
+
+	/**
+	 * Fill the tray from the picks and decide whether it shows.
+	 *
+	 * Thumbnails run in the order the towels were picked, empty places after
+	 * them. Past four, the oldest fold into a "+N" at the front, so the towel
+	 * just added is always one of those in sight.
+	 *
+	 * @param {number} [qty]   Selected package size.
+	 * @param {number} [total] Bundle total.
+	 * @private
+	 */
+	_renderTray(qty = this._qty(), total = this._plan(this._count()).total) {
+		if (!this.trayEl) return;
+
+		const show =
+			!!this.selected && this.picks.length > 0 && this._builderInView && !this._slotsInView;
+		this.trayEl.hidden = !show;
+		document.body.classList.toggle('has-bundle-tray', show);
+		if (!show) return;
+
+		const full = this.picks.length >= qty;
+		const places = this._count();
+		const MAX = 4;
+		const from = places > MAX ? places - (MAX - 1) : 0;
+
+		if (this.trayThumbsEl) {
+			this.trayThumbsEl.textContent = '';
+
+			if (from > 0) {
+				const more = document.createElement('span');
+				more.className = 'bundle-tray__thumb is-more';
+				more.textContent = `+${from}`;
+				this.trayThumbsEl.appendChild(more);
+			}
+
+			for (let i = from; i < places; i++) {
+				const id = this.picks[i];
+				const thumb = document.createElement('span');
+				thumb.className = 'bundle-tray__thumb';
+				thumb.dataset.trayIndex = String(i);
+
+				const motif = id ? this._motifById(id) : null;
+				if (motif && motif.dataset.image) {
+					const img = document.createElement('img');
+					img.src = motif.dataset.image;
+					img.alt = '';
+					img.width = 40;
+					img.height = 40;
+					thumb.appendChild(img);
+				} else {
+					thumb.classList.add('is-empty');
+				}
+				this.trayThumbsEl.appendChild(thumb);
+			}
+		}
+
+		if (this.trayCountEl) {
+			this.trayCountEl.textContent = `${this.picks.length} / ${places}`;
+			this.trayCountEl.hidden = full;
+		}
+
+		this.trayEl.classList.toggle('is-full', full);
+		if (this.trayAddEl) this.trayAddEl.hidden = !full;
+		if (this.trayPriceEl) this.trayPriceEl.textContent = this._fmt(total);
+	}
+
+	/**
+	 * Fly a copy of the tapped tile's picture into its place in the tray.
+	 *
+	 * The flight is what says "added": the badge on the tile is small, and
+	 * the slots are two screens up. Skipped where motion is unwelcome, and
+	 * whenever the tray is not showing (then the slots are, and their own
+	 * animation says it).
+	 *
+	 * @param {HTMLImageElement|null} fromImg The tile's picture.
+	 * @param {number}                index   Slot the towel went into.
+	 * @private
+	 */
+	_flyToTray(fromImg, index) {
+		if (!this.trayEl || this.trayEl.hidden) return;
+
+		const target =
+			(this.trayThumbsEl && this.trayThumbsEl.querySelector(`[data-tray-index="${index}"]`)) ||
+			this.trayEl;
+		const land = () => {
+			target.classList.remove('is-incoming');
+			target.classList.add('is-landed');
+		};
+
+		const reduce =
+			window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduce || !fromImg || typeof fromImg.animate !== 'function') {
+			land();
+			return;
+		}
+
+		const a = fromImg.getBoundingClientRect();
+		const b = target.getBoundingClientRect();
+		if (!a.width || !b.width) {
+			land();
+			return;
+		}
+
+		const ghost = fromImg.cloneNode(false);
+		ghost.removeAttribute('loading');
+		ghost.removeAttribute('srcset');
+		ghost.removeAttribute('sizes');
+		ghost.className = 'bundle-fly';
+		ghost.setAttribute('aria-hidden', 'true');
+		Object.assign(ghost.style, {
+			left: `${a.left}px`,
+			top: `${a.top}px`,
+			width: `${a.width}px`,
+			height: `${a.height}px`,
+		});
+		document.body.appendChild(ghost);
+		target.classList.add('is-incoming');
+
+		const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+		const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+		const scale = b.width / a.width;
+
+		const flight = ghost.animate(
+			[
+				{ transform: 'translate(0, 0) scale(1)', borderRadius: '14px', opacity: 1 },
+				{ transform: `translate(${dx * 0.35}px, ${dy * 0.15 - 40}px) scale(${0.6 + scale * 0.4})`, borderRadius: '30%', opacity: 1, offset: 0.4 },
+				{ transform: `translate(${dx}px, ${dy}px) scale(${scale})`, borderRadius: '50%', opacity: 0.9 },
+			],
+			{ duration: 620, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' }
+		);
+		const done = () => {
+			ghost.remove();
+			land();
+		};
+		flight.onfinish = done;
+		flight.oncancel = done;
 	}
 
 	addBundle() {
@@ -572,6 +833,15 @@ export class BundleBuilder {
 	 */
 	_setBusy(busy) {
 		this.busy = busy;
+
+		if (this.trayAddEl) {
+			this.trayAddEl.disabled = busy;
+			this.trayAddEl.setAttribute('aria-busy', busy ? 'true' : 'false');
+			if (this.trayAddLabelEl) {
+				this.trayAddLabelEl.textContent = busy ? this.l10n.adding : this._trayAddText;
+			}
+		}
+
 		if (!this.ctaBtn) return;
 
 		this.ctaBtn.disabled = busy;
@@ -595,6 +865,9 @@ export class BundleBuilder {
 		const qty = this._qty();
 
 		this._renderSlots(this._count());
+		// Consumed: a later render (a removal, a size change) rebuilds the row
+		// without replaying the arrival of towels that were already there.
+		this._freshFrom = Infinity;
 		this._renderGalleryBadges();
 
 		// The row carries the finished state, so the styling has one hook for it.
@@ -610,6 +883,7 @@ export class BundleBuilder {
 		this._renderSelection(total);
 		this._renderShipping(total);
 		this._renderCta(qty, total);
+		this._renderTray(qty, total);
 	}
 
 	/**
@@ -646,6 +920,7 @@ export class BundleBuilder {
 				const name = this._motifName(id);
 				const img = this._motifById(id) ? this._motifById(id).dataset.image : '';
 				slot.classList.add('is-filled');
+				if (i >= this._freshFrom) slot.classList.add('is-new');
 				slot.innerHTML =
 					`<div class="builder-slot__img" role="img" aria-label="${this._esc(name)}" style="background-image:url('${this._esc(img)}')">` +
 					`<button type="button" class="builder-slot__remove" data-slot-remove="${i}" aria-label="${this._esc(this.l10n.removeMotif)}">` +
@@ -782,6 +1057,12 @@ export class BundleBuilder {
 
 	destroy() {
 		this.root.removeEventListener('click', this._onClick);
+		if (this._trayObserver) this._trayObserver.disconnect();
+		if (this.trayEl) {
+			this.trayEl.removeEventListener('click', this._onTrayClick);
+			this.trayEl.remove();
+			document.body.classList.remove('has-bundle-tray');
+		}
 	}
 }
 

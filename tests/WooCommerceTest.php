@@ -485,11 +485,14 @@ final class WooCommerceTest extends TestCase {
 
 		$wc = new WooCommerce( 'cosypaw', new Catalog() );
 
-		Functions\when( 'wc_get_product' )->justReturn( new \WC_Product( 'Trio paket', '2400' ) );
+		// Either side of the bar, wherever it is set.
+		$bar = \Theme\CheckoutSetup::FREE_SHIPPING_MIN;
+
+		Functions\when( 'wc_get_product' )->justReturn( new \WC_Product( 'Trio paket', (string) ( $bar - 100 ) ) );
 		$under = $wc->inject_package_ids( $row() );
 		$this->assertFalse( $under[0]['free_ship'] );
 
-		Functions\when( 'wc_get_product' )->justReturn( new \WC_Product( 'Trio paket', '2600' ) );
+		Functions\when( 'wc_get_product' )->justReturn( new \WC_Product( 'Trio paket', (string) ( $bar + 100 ) ) );
 		$over = $wc->inject_package_ids( $row() );
 		$this->assertTrue( $over[0]['free_ship'] );
 	}

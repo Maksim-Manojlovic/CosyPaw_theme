@@ -54,7 +54,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	if ( $cosypaw_free_min > 0 ) {
 		$announcements[] = sprintf(
 			/* translators: %s: formatted free-delivery threshold, e.g. "2.000 RSD". */
-			__( 'Besplatna dostava preko %s', 'cosypaw' ),
+			__( 'Besplatna dostava od %s', 'cosypaw' ),
 			\Theme\Catalog::format_price( $cosypaw_free_min )
 		);
 	}

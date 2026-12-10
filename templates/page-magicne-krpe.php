@@ -137,7 +137,7 @@ $cosypaw_home   = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 
 					echo ' ' . esc_html(
 						sprintf(
 							/* translators: %s: formatted free-delivery threshold, e.g. "2.000 RSD". */
-							__( 'Dodaj ih uz paket peškira i lakše stigni do besplatne dostave preko %s.', 'cosypaw' ),
+							__( 'Dodaj ih uz paket peškira i lakše stigni do besplatne dostave od %s.', 'cosypaw' ),
 							\Theme\Catalog::format_price( $cosypaw_free_min )
 						)
 					);

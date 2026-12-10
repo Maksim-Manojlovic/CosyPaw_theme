@@ -55,7 +55,7 @@ export class BundleBuilder {
 				slotFree: 'Gratis',
 				unitShort: 'kom',
 				shipFree: 'Besplatna dostava',
-				shipMissing: 'Još %1$s do besplatne dostave (preko %2$s)',
+				shipMissing: 'Još %1$s do besplatne dostave (od %2$s)',
 				notFull: 'Paket nije popunjen, izaberi još %d',
 				removeMotif: 'Ukloni peškir',
 				adding: 'Dodajem…',

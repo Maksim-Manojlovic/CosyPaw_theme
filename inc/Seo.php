@@ -442,7 +442,7 @@ final class Seo {
 				'a' => $free_min > 0
 					? sprintf(
 						/* translators: %s: formatted free-delivery threshold, e.g. "2.000 RSD". */
-						__( 'Dostava je 2–4 radna dana na teritoriji cele Srbije. Za porudžbine preko %s dostava je besplatna.', 'cosypaw' ),
+						__( 'Dostava je 2–4 radna dana na teritoriji cele Srbije. Za porudžbine od %s dostava je besplatna.', 'cosypaw' ),
 						Catalog::format_price( $free_min )
 					)
 					: __( 'Dostava je 2–4 radna dana na teritoriji cele Srbije.', 'cosypaw' ),

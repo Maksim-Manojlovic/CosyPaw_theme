@@ -237,7 +237,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 				$trust_items[] = array(
 					'label' => sprintf(
 						/* translators: %s: formatted free-delivery threshold, e.g. "2.000 RSD". */
-						__( 'Besplatna dostava preko %s', 'cosypaw' ),
+						__( 'Besplatna dostava od %s', 'cosypaw' ),
 						\Theme\Catalog::format_price( $free_min )
 					),
 					'icon'  => '<path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/>',

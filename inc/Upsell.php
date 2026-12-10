@@ -245,7 +245,7 @@ final class Upsell {
 					)
 					: sprintf(
 						/* translators: %s: formatted free-delivery threshold, e.g. "2.000 RSD". */
-						__( 'Dostava je besplatna preko %s.', 'cosypaw' ),
+						__( 'Dostava je besplatna za porudžbine od %s.', 'cosypaw' ),
 						Catalog::format_price( (int) $shipping['min'] )
 					),
 				// The threshold alone is a number with nothing on the other

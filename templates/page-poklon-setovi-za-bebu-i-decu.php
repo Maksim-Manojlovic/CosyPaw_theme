@@ -77,7 +77,7 @@ if ( $cosypaw_qty > 1 && $cosypaw_gratis > 0 && $cosypaw_pay > 0 ) {
 if ( $free_min > 0 ) {
 	$cosypaw_offer[] = sprintf(
 		/* translators: %s: formatted free-delivery threshold, e.g. "2.000 RSD". */
-		__( 'Za porudžbine preko %s dostava je besplatna, a plaćaš pouzećem.', 'cosypaw' ),
+		__( 'Za porudžbine od %s dostava je besplatna, a plaćaš pouzećem.', 'cosypaw' ),
 		\Theme\Catalog::format_price( $free_min )
 	);
 }

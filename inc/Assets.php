@@ -466,7 +466,7 @@ final class Assets {
 				'unitShort'      => __( 'kom', 'cosypaw' ),
 				'shipFree'       => __( 'Besplatna dostava', 'cosypaw' ),
 				/* translators: 1: formatted amount still missing, 2: formatted free-delivery threshold. */
-				'shipMissing'    => __( 'Još %1$s do besplatne dostave (preko %2$s)', 'cosypaw' ),
+				'shipMissing'    => __( 'Još %1$s do besplatne dostave (od %2$s)', 'cosypaw' ),
 				'notFull'        => __( 'Paket nije popunjen, izaberi još %d', 'cosypaw' ),
 				'removeMotif'    => __( 'Ukloni peškir', 'cosypaw' ),
 				'adding'         => __( 'Dodajem…', 'cosypaw' ),

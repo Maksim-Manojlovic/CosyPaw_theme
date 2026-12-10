@@ -285,7 +285,7 @@ final class UpsellTest extends TestCase {
 		$this->assertStringContainsString( 'cosypaw-ship-row--earned', $markup );
 		$this->assertStringContainsString( 'Ostvarena', $markup );
 		$this->assertStringContainsString( '<small>Ne plaćaš poštarinu od 500–700 RSD.</small>', $markup );
-		$this->assertStringNotContainsString( 'besplatna preko', $markup );
+		$this->assertStringNotContainsString( 'besplatna za porudžbine od', $markup );
 	}
 
 	/**
@@ -298,7 +298,7 @@ final class UpsellTest extends TestCase {
 			2000
 		);
 
-		$this->assertStringContainsString( 'Dostava je besplatna preko 2.000 RSD.', $markup );
+		$this->assertStringContainsString( 'Dostava je besplatna za porudžbine od 2.000 RSD.', $markup );
 		$this->assertStringContainsString( '<small>Ispod toga poštarinu plaćaš kuriru, 500–700 RSD.</small>', $markup );
 	}
 

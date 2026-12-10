@@ -541,6 +541,17 @@ final class MiniCartTest extends TestCase {
 		$this->assertStringContainsString( '1.599 RSD', $html );
 	}
 
+	/**
+	 * The tile drops the line's name up to the pillow's own; the Dugonja's
+	 * "dugi jastuk" used to survive as "jastuk Dugonja, Lavko".
+	 */
+	public function test_pillow_tiles_keep_only_the_pillows_own_name(): void {
+		$this->assertSame( 'Dugonja, Lavko', MiniCart::pillow_label( 'Cuddle Puff dugi jastuk Dugonja, Lavko' ) );
+		$this->assertSame( 'Kružić, sivi', MiniCart::pillow_label( 'Cuddle Puff jastuk Kružić, sivi' ) );
+		$this->assertSame( 'Round, grey', MiniCart::pillow_label( 'Cuddle Puff pillow Round, grey' ) );
+		$this->assertSame( 'Cuddle Puff', MiniCart::pillow_label( 'Cuddle Puff' ) );
+	}
+
 	public function test_an_offered_pillow_can_be_added_and_leaves_the_row(): void {
 		$this->stock_pillows();
 		Functions\when( 'wp_unslash' )->returnArg();

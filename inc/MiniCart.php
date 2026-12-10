@@ -687,6 +687,18 @@ final class MiniCart {
 	}
 
 	/**
+	 * A pillow's name as its tile in the pillow row shows it.
+	 *
+	 * @param string $name Product name, e.g. "Cuddle Puff dugi jastuk Dugonja, Lavko".
+	 * @return string E.g. "Dugonja, Lavko".
+	 */
+	public static function pillow_label( string $name ): string {
+		$label = (string) preg_replace( '/^Cuddle Puff(?:\s+\p{Ll}\S*)*\s+/u', '', $name );
+
+		return '' !== trim( $label ) ? $label : $name;
+	}
+
+	/**
 	 * The pillows the panel offers, by product (or Dugonja variation) id:
 	 * the Dugonja's friends first, the newest pillow, then the first colour
 	 * on sale of each Cuddle Puff shape. Nothing sold out, nothing the cart
@@ -745,8 +757,12 @@ final class MiniCart {
 				$out[ $id ] = array(
 					'name'      => $name,
 					// The row is titled "Cuddle Puff jastuci", so the tile can
-					// drop the line's name and keep what tells them apart.
-					'label'     => (string) preg_replace( '/^Cuddle Puff\s+\S+\s+/u', '', $name ),
+					// drop the line's name and keep what tells them apart: the
+					// brand and the lowercase words after it ("jastuk", "dugi
+					// jastuk", "pillow"), up to the capitalised name — "Kružić,
+					// sivi", "Dugonja, Lavko". It used to take one word only,
+					// which left the Dugonja as "jastuk Dugonja, Lavko".
+					'label'     => self::pillow_label( $name ),
 					'price'     => (int) ( $row['price'] ?? 0 ),
 					'permalink' => (string) ( $row['permalink'] ?? '' ),
 					'image'     => $image,

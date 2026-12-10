@@ -2072,6 +2072,50 @@ html.has-mini-cart {
 	object-fit: cover;
 }
 
+/* A package line's thumbnail: the towels chosen for it, joined into one
+   square (WooCommerce::motifs_cart_item_thumbnail() prints a tile each).
+   Its only styles used to live in woocommerce.css, which loads on the shop
+   pages alone, so on every other page the panel showed the package as an
+   empty square. One towel fills it; two split it; three put the first down
+   the left half and the others stacked on the right; past four, the first
+   four. The cart page keeps its own fanned look from woocommerce.css. */
+.mini-cart__thumb .cosypaw-bundle-thumb {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: 2px;
+	width: 100%;
+	height: 100%;
+	background: #fff;
+}
+
+.mini-cart__thumb .cosypaw-bundle-thumb__tile {
+	display: block;
+	width: auto;
+	height: auto;
+	margin: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background-color: var(--cream2);
+	background-size: cover;
+	background-position: center;
+}
+
+.mini-cart__thumb .cosypaw-bundle-thumb__tile:only-child {
+	grid-column: 1 / -1;
+	grid-row: 1 / -1;
+}
+
+.mini-cart__thumb .cosypaw-bundle-thumb__tile:first-child:nth-last-child(2),
+.mini-cart__thumb .cosypaw-bundle-thumb__tile:first-child:nth-last-child(2) + .cosypaw-bundle-thumb__tile,
+.mini-cart__thumb .cosypaw-bundle-thumb__tile:first-child:nth-last-child(3) {
+	grid-row: 1 / -1;
+}
+
+.mini-cart__thumb .cosypaw-bundle-thumb__tile:nth-child(n+5) {
+	display: none;
+}
+
 .mini-cart__info {
 	min-width: 0;
 }
@@ -2238,7 +2282,8 @@ html.has-mini-cart {
 	background: var(--cream2);
 }
 
-.mini-cart__pick-name {
+.mini-cart__pick-name,
+.mini-cart__pick-name:visited {
 	font-size: 13px;
 	font-weight: 700;
 	line-height: 1.2;

@@ -172,7 +172,7 @@ if ( ! $packages ) {
 						echo esc_html(
 							sprintf(
 								/* translators: %s: formatted free-delivery threshold, e.g. "2.000 RSD". */
-								__( 'Porudžbine preko %s stižu uz besplatnu dostavu.', 'cosypaw' ),
+								__( 'Porudžbine od %s stižu uz besplatnu dostavu.', 'cosypaw' ),
 								\Theme\Catalog::format_price( $free_min )
 							)
 						);
@@ -235,7 +235,7 @@ if ( ! $packages ) {
 												? __( 'Besplatna dostava', 'cosypaw' )
 												: sprintf(
 													/* translators: 1: formatted amount still missing, 2: formatted free-delivery threshold. */
-													__( 'Još %1$s do besplatne dostave (preko %2$s)', 'cosypaw' ),
+													__( 'Još %1$s do besplatne dostave (od %2$s)', 'cosypaw' ),
 													\Theme\Catalog::format_price( $free_min - $cosypaw_sel_price ),
 													\Theme\Catalog::format_price( $free_min )
 												)
@@ -323,8 +323,9 @@ if ( ! $packages ) {
 			<?php
 			/*
 			 * The bundle tray: the slots in miniature, floating where the cart
-			 * pill sits, while the visitor is down in the gallery and the real
-			 * slots are off screen. On a phone the gallery runs two screens
+			 * pill sits, from the first towel picked until the bundle is in the
+			 * cart, wherever the real slots are off screen. On a phone the
+			 * gallery runs two screens
 			 * below them, and a tap there used to change nothing in sight.
 			 * BundleBuilder moves it to <body> and fills it; without the script
 			 * it stays hidden, as there is nothing to mirror.

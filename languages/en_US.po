@@ -191,11 +191,11 @@ msgstr "Proceed to checkout"
 msgid "Ručni rad sa puno ljubavi"
 msgstr "Handmade with lots of love"
 
-msgid "Porudžbine preko %s stižu uz besplatnu dostavu."
-msgstr "Orders over %s ship free."
+msgid "Porudžbine od %s stižu uz besplatnu dostavu."
+msgstr "Orders from %s ship free."
 
-msgid "Besplatna dostava preko %s"
-msgstr "Free shipping over %s"
+msgid "Besplatna dostava od %s"
+msgstr "Free shipping from %s"
 
 msgid "Dečiji peškiri od mikrofibera, ručno rađeni, sa alkom za kačenje i preko 20 oblika. Sastavi svoj paket, plaćanje pouzećem, dostava 2–4 dana širom Srbije."
 msgstr "Handmade children’s microfiber towels with a hanging loop, in over 20 shapes. Build your own bundle, cash on delivery, 2–4 day shipping across Serbia."
@@ -359,8 +359,8 @@ msgstr "If you are looking for personalised gifts for children, you put the set 
 msgid "U paketu od %1$d peškira plaćaš %2$d, pa poklon za dete ne mora skupo da košta."
 msgstr "In a bundle of %1$d towels you pay for %2$d, so a gift for a child doesn’t have to cost much."
 
-msgid "Za porudžbine preko %s dostava je besplatna, a plaćaš pouzećem."
-msgstr "Orders over %s ship free, and you pay cash on delivery."
+msgid "Za porudžbine od %s dostava je besplatna, a plaćaš pouzećem."
+msgstr "Orders from %s ship free, and you pay cash on delivery."
 
 msgid "Pokloni za bebu širom Srbije stižu za 2–4 radna dana. Više o tome kako nastaju CosyPaw peškiri pročitaj na %s."
 msgstr "Baby gifts arrive anywhere in Serbia in 2–4 business days. Read more about how CosyPaw towels are made on the %s."
@@ -512,8 +512,8 @@ msgstr "If you want a glass cloth like the professional ones that also works in 
 msgid "Magične krpice pakujemo i šaljemo isto kao %s peškire: širom Srbije za 2–4 dana, uz plaćanje pouzećem."
 msgstr "We pack and ship the magic cloths just like %s towels: across Serbia in 2–4 days, cash on delivery."
 
-msgid "Dodaj ih uz paket peškira i lakše stigni do besplatne dostave preko %s."
-msgstr "Add them to a towel package and reach free delivery over %s more easily."
+msgid "Dodaj ih uz paket peškira i lakše stigni do besplatne dostave od %s."
+msgstr "Add them to a towel package and reach free delivery from %s more easily."
 
 msgid "Poruči magične krpe"
 msgstr "Order magic cloths"
@@ -893,8 +893,8 @@ msgstr "We ship the pillows across Serbia in 2–4 days, cash on delivery."
 msgid "peškira sa vezenim medom"
 msgstr "the towels with an embroidered teddy"
 
-msgid "Dodaj jastuk uz paket peškira i lakše stigni do besplatne dostave preko %s."
-msgstr "Add a pillow to a towel package and reach free delivery over %s more easily."
+msgid "Dodaj jastuk uz paket peškira i lakše stigni do besplatne dostave od %s."
+msgstr "Add a pillow to a towel package and reach free delivery from %s more easily."
 
 msgid "Poruči Cuddle Puff jastuk"
 msgstr "Order a Cuddle Puff pillow"
@@ -1418,8 +1418,8 @@ msgstr "Added. The bundle has %d towels"
 msgid "+ %s"
 msgstr "+ %s"
 
-msgid "Još %1$s do besplatne dostave (preko %2$s)"
-msgstr "%1$s more for free delivery (over %2$s)"
+msgid "Još %1$s do besplatne dostave (od %2$s)"
+msgstr "%1$s more for free delivery (from %2$s)"
 
 msgid "U paket"
 msgstr "Add to pack"
@@ -1583,8 +1583,8 @@ msgstr "Yes. Many people use them as a dog towel, for wiping paws after a walk. 
 msgid "Koliko traje dostava?"
 msgstr "How long does delivery take?"
 
-msgid "Dostava je 2–4 radna dana na teritoriji cele Srbije. Za porudžbine preko %s dostava je besplatna."
-msgstr "Delivery is 2–4 business days across Serbia. Orders over %s ship free."
+msgid "Dostava je 2–4 radna dana na teritoriji cele Srbije. Za porudžbine od %s dostava je besplatna."
+msgstr "Delivery is 2–4 business days across Serbia. Orders from %s ship free."
 
 msgid "Dostava je 2–4 radna dana na teritoriji cele Srbije."
 msgstr "Delivery is 2–4 business days across Serbia."
@@ -1685,8 +1685,8 @@ msgstr "The threshold counts the towels themselves (%s) — the package saving i
 msgid "Dodaj još jedan peškir i pređeš %s, pa je dostava na nama."
 msgstr "Add one more towel to go over %s, and delivery is on us."
 
-msgid "Dostava je besplatna preko %s."
-msgstr "Delivery is free over %s."
+msgid "Dostava je besplatna za porudžbine od %s."
+msgstr "Delivery is free on orders from %s."
 
 msgid "Još %s do besplatne dostave"
 msgstr "%s more for free delivery"

@@ -76,11 +76,13 @@ final class CheckoutSetup {
 	 * The 2+1 package is 1.490 and does not clear it on its own, nor do four
 	 * towels — the package plus a single, 2.280. Five do: a second package
 	 * fills from the fourth towel on, 2.980. The bar used to sit at 2.000, one
-	 * towel past the package; at 2.500 it asks for the second package instead.
+	 * towel past the package, then at 2.500. It is 2.980 now, exactly two
+	 * packages, so the copy says "od", not "preko": at "over 2.980" a shopper
+	 * holding two packages would read themselves as one dinar short.
 	 *
 	 * @var int
 	 */
-	public const FREE_SHIPPING_MIN = 2500;
+	public const FREE_SHIPPING_MIN = 2980;
 
 	/**
 	 * Label of the courier rate, in the source language.
@@ -98,8 +100,8 @@ final class CheckoutSetup {
 	 *
 	 * Quoted, never charged: the courier rate stays at zero and the buyer pays
 	 * the courier at the door (see create_shipping_zone()). It is printed next
-	 * to the free-delivery threshold so the bar has a price — "free over
-	 * 2.500" reads as a footnote until it says what it saves.
+	 * to the free-delivery threshold so the bar has a price — "free from
+	 * 2.980" reads as a footnote until it says what it saves.
 	 *
 	 * @var array{0:int,1:int}
 	 */

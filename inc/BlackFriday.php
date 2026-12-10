@@ -75,8 +75,11 @@ final class BlackFriday {
 	/**
 	 * Step => least the order has to be worth for it (RSD).
 	 *
-	 * Step 1 is the 2+1 package's price on purpose; step 2 is the free-delivery
-	 * threshold on purpose. Neither is read from those sources: a reprice of the
+	 * Step 1 is the 2+1 package's price on purpose; step 2 was the free-delivery
+	 * threshold when the promotion was printed, and stays 2.500 after the bar
+	 * moved to 2.980: it is a promise already made. (The popup only adds "and
+	 * delivery is free" while the bar is at or below step 2 — see
+	 * free_delivery_at_choice().) Neither is read from those sources: a reprice of the
 	 * package or a move of the delivery bar must not silently move a promise
 	 * printed in a popup, so a change here is a decision of its own.
 	 *

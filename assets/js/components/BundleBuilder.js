@@ -55,7 +55,7 @@ export class BundleBuilder {
 				slotFree: 'Gratis',
 				unitShort: 'kom',
 				shipFree: 'Besplatna dostava',
-				shipMissing: 'Još %1$s do besplatne dostave (preko %2$s)',
+				shipMissing: 'Još %1$s do besplatne dostave (od %2$s)',
 				notFull: 'Paket nije popunjen, izaberi još %d',
 				removeMotif: 'Ukloni peškir',
 				adding: 'Dodajem…',
@@ -473,8 +473,9 @@ export class BundleBuilder {
 
 	/**
 	 * Wire the bundle tray (template-parts/packages.php): the slots in
-	 * miniature, floating where the cart pill sits, while the visitor is in
-	 * the builder but the slots themselves are off screen.
+	 * miniature, floating where the cart pill sits, from the first towel
+	 * picked until the bundle goes to the cart — anywhere on the page, except
+	 * while the slots themselves are on screen.
 	 *
 	 * It is moved to <body> so that nothing the builder sits in can become the
 	 * containing block of a position: fixed element.
@@ -506,23 +507,19 @@ export class BundleBuilder {
 		};
 		this.trayEl.addEventListener('click', this._onTrayClick);
 
-		// The tray is for the stretch of page where the builder is on screen
-		// but its slots are not: below them, in the gallery. Above the builder
-		// or past it, the cart pill has the corner back; with the slots in
-		// sight, a second copy of them would only be noise.
-		this._builderInView = false;
+		// A bundle that is started follows the visitor: it used to stop at the
+		// end of the builder, and a visitor who scrolled on to the reviews or
+		// the FAQ lost sight of a half-built package and its button. Only
+		// with the slots in sight does it step aside — a second copy of them
+		// would be noise.
 		this._slotsInView = false;
 		const slots = this.slotsEl || this.summaryEl;
 
 		this._trayObserver = new IntersectionObserver(
 			(entries) => {
 				entries.forEach((entry) => {
-					if (entry.target === this.root) {
-						this._builderInView = entry.isIntersecting;
-					} else {
-						// Most of the row, not a sliver of it under the header.
-						this._slotsInView = entry.intersectionRatio >= 0.6;
-					}
+					// Most of the row, not a sliver of it under the header.
+					this._slotsInView = entry.intersectionRatio >= 0.6;
 				});
 				this._renderTray();
 			},
@@ -531,7 +528,6 @@ export class BundleBuilder {
 				threshold: [0, 0.6, 1],
 			}
 		);
-		this._trayObserver.observe(this.root);
 		if (slots) this._trayObserver.observe(slots);
 	}
 
@@ -550,7 +546,7 @@ export class BundleBuilder {
 		if (!this.trayEl) return;
 
 		const show =
-			!!this.selected && this.picks.length > 0 && this._builderInView && !this._slotsInView;
+			!!this.selected && this.picks.length > 0 && !this._slotsInView;
 		this.trayEl.hidden = !show;
 		document.body.classList.toggle('has-bundle-tray', show);
 		if (!show) return;

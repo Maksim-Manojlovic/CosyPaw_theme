@@ -415,7 +415,7 @@ final class BundlePricingTest extends TestCase {
 	}
 
 	/**
-	 * Four towels stop short of the 2.500 bar: the package plus a single is
+	 * Four towels stop short of the 2.980 bar: the package plus a single is
 	 * 2.280. They cleared it while the bar was 2.000, so this pins the move.
 	 *
 	 * The rate is checked rather than the fee, because the fee is only half the
@@ -440,7 +440,8 @@ final class BundlePricingTest extends TestCase {
 
 	/**
 	 * Five towels clear the bar: a second package fills from the fourth towel
-	 * on, and the basket pays 2.980.
+	 * on, and the basket pays 2.980 — the bar exactly, which is "od", not
+	 * "preko".
 	 */
 	public function test_five_towels_clear_the_free_delivery_bar(): void {
 		$cart = $this->cart( array( array( 'id' => self::MOTIF_ID, 'qty' => 5, 'price' => self::LIVE_PRICES['solo'] ) ) );
@@ -449,6 +450,26 @@ final class BundlePricingTest extends TestCase {
 		$pricing->apply_bundle_discount( $cart );
 
 		$this->assertSame( 2980.0, $pricing->payable_total( $cart ) );
+
+		$rates = $pricing->require_threshold_after_saving(
+			array( 'free_shipping:1' => new \WC_Mock_Shipping_Rate( 'free_shipping' ) )
+		);
+
+		$this->assertArrayHasKey( 'free_shipping:1', $rates );
+	}
+
+	/**
+	 * Two full 2+1 packages are the bar: the shop set it at 2.980 so that
+	 * the second package is what earns free delivery.
+	 */
+	public function test_two_packages_clear_the_free_delivery_bar(): void {
+		$cart = $this->cart( array( array( 'id' => self::MOTIF_ID, 'qty' => 6, 'price' => self::LIVE_PRICES['solo'] ) ) );
+
+		$pricing = new BundlePricing( 'cosypaw', new Catalog() );
+		$pricing->apply_bundle_discount( $cart );
+
+		$this->assertSame( 2980.0, $pricing->payable_total( $cart ) );
+		$this->assertSame( 2980, \Theme\CheckoutSetup::FREE_SHIPPING_MIN );
 
 		$rates = $pricing->require_threshold_after_saving(
 			array( 'free_shipping:1' => new \WC_Mock_Shipping_Rate( 'free_shipping' ) )

@@ -59,36 +59,6 @@ msgstr "from %s"
 msgid "Zašto CosyPaw"
 msgstr "Why CosyPaw"
 
-msgid "Šta dobijaš uz CosyPaw peškir"
-msgstr "What you get with a CosyPaw towel"
-
-msgid "Svaki peškir je mekan, upija vodu i ima alku za kačenje, pa je uvek pri ruci."
-msgstr "Every towel is soft, absorbent and has a hanging loop, so it is always within reach."
-
-msgid "Deca ih biraju sama"
-msgstr "Children pick them out themselves"
-
-msgid "Deca rado sama brišu ruke kad na kuki visi drugar."
-msgstr "Children happily dry their hands on their own when a friend hangs on the hook."
-
-msgid "Dobro upija"
-msgstr "Really absorbent"
-
-msgid "Plišana mikrofibra brzo osuši ručice, a i sama se brzo suši."
-msgstr "Plush microfiber dries little hands fast and dries fast itself."
-
-msgid "Šiven rukom, jedan po jedan"
-msgstr "Sewn by hand, one at a time"
-
-msgid "Svaki peškir ručno krojimo, šijemo i pregledamo, pa ni dva nisu potpuno ista."
-msgstr "We cut, sew and check every towel by hand, so no two are exactly alike."
-
-msgid "Spreman za poklon"
-msgstr "Ready to give"
-
-msgid "Stiže u CosyPaw kutiji, pa ne moraš ništa da pakuješ."
-msgstr "It arrives in a CosyPaw box, so there is nothing for you to wrap."
-
 msgid "Što više peškira, veća ušteda"
 msgstr "The more towels, the bigger the saving"
 

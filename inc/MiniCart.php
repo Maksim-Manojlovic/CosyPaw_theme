@@ -699,9 +699,9 @@ final class MiniCart {
 	}
 
 	/**
-	 * The pillows the panel offers, by product (or Dugonja variation) id:
-	 * the Dugonja's friends first, the newest pillow, then the first colour
-	 * on sale of each Cuddle Puff shape. Nothing sold out, nothing the cart
+	 * The pillows the panel offers, by product (or Dugonja variation) id,
+	 * cheapest first: each of the Dugonja's friends and the first colour on
+	 * sale of each Cuddle Puff shape. Nothing sold out, nothing the cart
 	 * already holds.
 	 *
 	 * @return array<int,array{name:string,label:string,price:int,permalink:string,image:string}>
@@ -772,6 +772,10 @@ final class MiniCart {
 				break;
 			}
 		}
+
+		// Cheapest first, so the row opens on the easiest yes. uasort keeps
+		// the ids and is stable, so equal prices keep the order above.
+		uasort( $out, static fn( array $a, array $b ): int => $a['price'] <=> $b['price'] );
 
 		$this->pillows = $out;
 

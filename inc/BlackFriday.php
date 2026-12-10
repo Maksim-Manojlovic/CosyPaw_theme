@@ -105,11 +105,12 @@ final class BlackFriday {
 
 	/**
 	 * The single cloth given at step 1, in order of preference: the first one
-	 * still in stock is the one given.
+	 * still in stock is the one given. Avokado ('avokado-zalfija') first, the
+	 * shop's pick; Kruška ('avokado-limeta') only once Avokado runs out.
 	 *
 	 * @var array<int,string>
 	 */
-	public const CLOTHS = array( 'avokado-limeta', 'avokado-zalfija' );
+	public const CLOTHS = array( 'avokado-zalfija', 'avokado-limeta' );
 
 	/**
 	 * Gift slot prefixes: which product line a slot's key belongs to.

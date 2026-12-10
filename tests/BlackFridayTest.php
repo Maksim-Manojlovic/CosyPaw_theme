@@ -246,10 +246,11 @@ final class BlackFridayTest extends TestCase {
 	}
 
 	public function test_the_first_step_is_one_cloth(): void {
-		$this->assertSame( array( 'cloth:avokado-limeta' ), BlackFriday::gifts( 1, array(), $this->available() ) );
-
-		$this->sold_out[ self::CLOTH_IDS['avokado-limeta'] ] = true;
+		// Avokado first; Kruška only once Avokado is gone.
 		$this->assertSame( array( 'cloth:avokado-zalfija' ), BlackFriday::gifts( 1, array(), $this->available() ) );
+
+		$this->sold_out[ self::CLOTH_IDS['avokado-zalfija'] ] = true;
+		$this->assertSame( array( 'cloth:avokado-limeta' ), BlackFriday::gifts( 1, array(), $this->available() ) );
 	}
 
 	public function test_the_second_step_gives_the_towel_without_a_pick(): void {

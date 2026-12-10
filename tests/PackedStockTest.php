@@ -12,6 +12,7 @@ namespace Theme\Tests;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\TestCase;
+use Theme\BlackFriday;
 use Theme\GiftBundlePicker;
 use Theme\PackedStock;
 use Theme\WooCommerce;
@@ -31,6 +32,7 @@ require_once dirname( __DIR__ ) . '/inc/Pillows.php';
 require_once dirname( __DIR__ ) . '/inc/LongTowels.php';
 require_once dirname( __DIR__ ) . '/inc/GiftBundles.php';
 require_once dirname( __DIR__ ) . '/inc/GiftBundlePicker.php';
+require_once dirname( __DIR__ ) . '/inc/BlackFriday.php';
 
 /**
  * A product that keeps a stock count; null stock means it keeps none.
@@ -167,7 +169,7 @@ final class PackedStockTest extends TestCase {
 					'sova'        => 140,
 					'zeka'        => 150,
 				)
-				: $fallback
+				: ( WooCommerce::PACKAGE_MAP_OPTION === $name ? array( 'solo' => 34, 'duo' => 35 ) : $fallback )
 		);
 		Functions\when( 'wc_get_product' )->alias( fn( int $id ) => $this->products[ $id ] ?? null );
 		Functions\when( 'wc_update_product_stock' )->alias(
@@ -190,8 +192,53 @@ final class PackedStockTest extends TestCase {
 	}
 
 	protected function tearDown(): void {
+		unset( $_REQUEST['cosypaw_motifs'] );
 		Monkey\tearDown();
 		parent::tearDown();
+	}
+
+	/**
+	 * A gift line that already carries a stray copy of the towels — a cart
+	 * or an order from before the fix — takes nothing off the shelf and
+	 * counts nothing in the cart.
+	 *
+	 * @return void
+	 */
+	public function test_a_gift_line_never_counts_the_towels(): void {
+		$package = new PackedStockLine( array( PackedStock::MOTIFS_KEY => 'sova' ) );
+		$gift    = new PackedStockLine(
+			array(
+				PackedStock::MOTIFS_KEY => 'sova',
+				BlackFriday::ORDER_META => 'cloths:1',
+			)
+		);
+
+		( new PackedStock() )->reduce( new PackedStockOrder( array( $package, $gift ) ) );
+
+		$this->assertSame( 3, $this->products[140]->stock );
+		$this->assertArrayNotHasKey( PackedStock::REDUCED_META, $gift->meta );
+
+		$this->products[140]->stock = 1;
+		$cart                       = new \WC_Cart(
+			array(
+				array(
+					'product_id'            => 35,
+					'quantity'              => 1,
+					PackedStock::MOTIFS_KEY => 'sova',
+				),
+				array(
+					'product_id'            => 61,
+					'quantity'              => 1,
+					PackedStock::MOTIFS_KEY => 'sova',
+					BlackFriday::ITEM_KEY   => 'cloths:1',
+				),
+			)
+		);
+		Functions\when( 'WC' )->justReturn( (object) array( 'cart' => $cart ) );
+
+		( new PackedStock() )->check_cart();
+
+		$this->assertSame( array(), $this->notices );
 	}
 
 	/**

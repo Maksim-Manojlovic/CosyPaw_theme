@@ -191,6 +191,30 @@ final class WooCommerceTest extends TestCase {
 	}
 
 	/**
+	 * Only the package takes the posted towels. The Black Friday gift the
+	 * cart adds in the same request used to pick them up too, and the order
+	 * listed — and took off the shelf — the same towels twice.
+	 */
+	public function test_only_the_package_carries_the_towels(): void {
+		Functions\when( 'get_option' )->alias(
+			static fn( string $name, $fallback = false ) => WooCommerce::PACKAGE_MAP_OPTION === $name ? array( 'solo' => 34, 'duo' => 35 ) : $fallback
+		);
+
+		$wc = new WooCommerce( 'cosypaw', new Catalog() );
+
+		Functions\when( 'sanitize_text_field' )->alias( static fn( $value ) => trim( (string) $value ) );
+		Functions\when( 'get_template_directory_uri' )->justReturn( 'http://example.test/wp-content/themes/cosypaw' );
+
+		$_REQUEST['cosypaw_motifs'] = 'sova,zeka';
+		try {
+			$this->assertSame( array( 'cosypaw_motifs' => 'sova,zeka' ), $wc->add_motifs_cart_item_data( array(), 35 ) );
+			$this->assertSame( array( 'cosypaw_gift' => 'cloths:1' ), $wc->add_motifs_cart_item_data( array( 'cosypaw_gift' => 'cloths:1' ), 61 ) );
+		} finally {
+			unset( $_REQUEST['cosypaw_motifs'] );
+		}
+	}
+
+	/**
 	 * A manual per-locale name set on the product overrides the Catalog's
 	 * gettext name everywhere the catalog is rendered.
 	 */

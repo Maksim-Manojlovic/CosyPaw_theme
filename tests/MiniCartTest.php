@@ -18,6 +18,7 @@ use Theme\BundlePricing;
 use Theme\Catalog;
 use Theme\FloatingCart;
 use Theme\MiniCart;
+use Theme\Pillows;
 use Theme\Upsell;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -281,7 +282,10 @@ final class MiniCartTest extends TestCase {
 		$html = $this->mini_cart()->body();
 
 		$this->assertStringContainsString( 'Korpa je prazna', $html );
-		$this->assertSame( MiniCart::PICKS, substr_count( $html, 'data-add="' ) );
+		// Every motif on sale, in one row that scrolls — not three of them.
+		$this->assertSame( count( ( new Catalog() )->products() ), substr_count( $html, 'data-add="' ) );
+		$this->assertGreaterThan( 3, substr_count( $html, 'data-add="' ) );
+		$this->assertStringContainsString( 'data-rail="towels"', $html );
 		$this->assertStringContainsString( 'href="http://example.test/#napravi-paket"', $html );
 		$this->assertStringNotContainsString( 'data-nonce', $html );
 	}
@@ -473,6 +477,94 @@ final class MiniCartTest extends TestCase {
 		} catch ( JsonSent $sent ) {
 			$this->assertTrue( $sent->success );
 			$this->assertTrue( $sent->data['added'] );
+		}
+
+		$this->assertSame( 1, $this->cart->get_cart_contents_count() );
+	}
+
+	/**
+	 * Stock the pillow line: two round colours, the first sold out, and one
+	 * square colour.
+	 *
+	 * @return void
+	 */
+	private function stock_pillows(): void {
+		Functions\when( 'get_option' )->alias(
+			static fn( string $name, $fallback = false ) => Pillows::MAP_OPTION === $name
+				? array( 'kruzic-braon' => 901, 'kruzic-sivi' => 902, 'kockasti-roze' => 903 )
+				: WooCommerceAlias::option( $name, $fallback )
+		);
+
+		$names = array(
+			901 => 'Cuddle Puff jastuk Kružić, braon',
+			902 => 'Cuddle Puff jastuk Kružić, sivi',
+			903 => 'Cuddle Puff jastuk Kockasti, roze',
+		);
+
+		Functions\when( 'wc_get_product' )->alias(
+			static function ( $id ) use ( $names ) {
+				$id = (int) $id;
+				if ( ! isset( $names[ $id ] ) ) {
+					return false;
+				}
+
+				$product = new class( $names[ $id ], '1599', true, $id ) extends \WC_Product {
+					public function get_status(): string {
+						return 'publish';
+					}
+
+					public function add_to_cart_url(): string {
+						return '?add-to-cart=' . $this->get_id();
+					}
+				};
+
+				$product->in_stock = 901 !== $id;
+
+				return $product;
+			}
+		);
+	}
+
+	public function test_pillows_follow_in_a_row_of_their_own_one_colour_per_shape(): void {
+		$this->stock_pillows();
+
+		$html = $this->mini_cart()->body();
+
+		$this->assertStringContainsString( 'data-rail="pillows"', $html );
+		$this->assertStringContainsString( 'Cuddle Puff jastuci', $html );
+		// Braon is sold out, so the round shape is offered in grey; one tile.
+		$this->assertStringNotContainsString( 'data-add="901"', $html );
+		$this->assertSame( 1, substr_count( $html, 'data-add="902"' ) );
+		$this->assertStringContainsString( 'data-add="903"', $html );
+		// The row's title already names the line.
+		$this->assertStringContainsString( '>Kružić, sivi</a>', $html );
+		$this->assertStringContainsString( '1.599 RSD', $html );
+	}
+
+	public function test_an_offered_pillow_can_be_added_and_leaves_the_row(): void {
+		$this->stock_pillows();
+		Functions\when( 'wp_unslash' )->returnArg();
+		Functions\when( 'absint' )->alias( static fn( $n ) => abs( (int) $n ) );
+
+		$_POST['product_id'] = '903';
+
+		try {
+			$this->mini_cart()->ajax_add();
+			$this->fail( 'The endpoint should have answered.' );
+		} catch ( JsonSent $sent ) {
+			$this->assertTrue( $sent->success );
+			$this->assertStringNotContainsString( 'data-add="903"', (string) $sent->data['html'] );
+		}
+
+		$this->assertSame( 1, $this->cart->get_cart_contents_count() );
+
+		// A sold-out colour is not on offer, so it cannot be added either.
+		$_POST['product_id'] = '901';
+
+		try {
+			$this->mini_cart()->ajax_add();
+		} catch ( JsonSent $sent ) {
+			$this->assertFalse( $sent->success );
 		}
 
 		$this->assertSame( 1, $this->cart->get_cart_contents_count() );

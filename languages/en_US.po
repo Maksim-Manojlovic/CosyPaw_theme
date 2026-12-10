@@ -1436,6 +1436,42 @@ msgstr "Buy %s, 1 piece"
 msgid "Spoji %1$d peškira u paket i uštedi %2$s"
 msgstr "Put %1$d towels in a bundle and save %2$s"
 
+msgid "Uz bilo koji jastuk dostava je besplatna."
+msgstr "Add any pillow and delivery is free."
+
+msgid "Sledeći peškir je gratis, izaberi ga"
+msgstr "The next towel is free, pick it"
+
+msgid "Još 1 peškir za %s i dostava je besplatna"
+msgstr "One more towel for %s and delivery is free"
+
+msgid "Još %1$d peškira za %2$s i dostava je besplatna"
+msgstr "%1$d more towels for %2$s and delivery is free"
+
+msgid "Još 1 peškir za %s: besplatna dostava i veći poklon"
+msgstr "One more towel for %s: free delivery and a bigger gift"
+
+msgid "Još %1$d peškira za %2$s: besplatna dostava i veći poklon"
+msgstr "%1$d more towels for %2$s: free delivery and a bigger gift"
+
+msgid "Još 1 peškir za %s i biraš veći poklon"
+msgstr "One more towel for %s and you pick a bigger gift"
+
+msgid "Još %1$d peškira za %2$s i biraš veći poklon"
+msgstr "%1$d more towels for %2$s and you pick a bigger gift"
+
+msgid "Dok se jedan pere, drugi visi na kuki."
+msgstr "While one is in the wash, the other hangs on the hook."
+
+msgid "Jedan za kupatilo, jedan za kuhinju."
+msgstr "One for the bathroom, one for the kitchen."
+
+msgid "Za brata ili sestru, da se ne otimaju oko drugara."
+msgstr "One for a brother or sister, so nobody fights over the little friend."
+
+msgid "Mali poklon za vrtić, baku ili drugaricu."
+msgstr "A small gift for nursery, grandma or a friend."
+
 msgid "Tvoj paket"
 msgstr "Your bundle"
 

@@ -161,6 +161,12 @@ export class MiniCart {
 	render(data) {
 		const scrolled = this.body.querySelector('.mini-cart__scroll');
 		const top = scrolled ? scrolled.scrollTop : 0;
+		// The towel and pillow rows scroll sideways; a re-render would send
+		// both back to their first tile, away from where the shopper was.
+		const rails = {};
+		this.body.querySelectorAll('[data-rail]').forEach((rail) => {
+			rails[rail.dataset.rail] = rail.scrollLeft;
+		});
 
 		this.body.innerHTML = data.html;
 
@@ -169,6 +175,9 @@ export class MiniCart {
 			scroll.scrollTop = top;
 			this.nonce = scroll.dataset.nonce || this.nonce;
 		}
+		this.body.querySelectorAll('[data-rail]').forEach((rail) => {
+			if (rails[rail.dataset.rail]) rail.scrollLeft = rails[rail.dataset.rail];
+		});
 
 		const count = Number(data.count) || 0;
 		if (this.countEl) this.countEl.textContent = count > 0 ? `(${count})` : '';

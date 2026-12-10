@@ -538,6 +538,20 @@ $sr_source = array(
 	'Kupi %s, 1 kom'                                                                          => array( 'Buy %s, 1 piece', 'Купить %s, 1 шт' ),
 	'Spoji %1$d peškira u paket i uštedi %2$s' => array( 'Put %1$d towels in a bundle and save %2$s', 'Собери набор из полотенец (%1$d шт.) и сэкономь %2$s' ),
 	// The bundle tray: the builder's slots, floating while the gallery scrolls.
+	// The mini cart's pillow row.
+	'Uz bilo koji jastuk dostava je besplatna.' => array( 'Add any pillow and delivery is free.', 'С любой подушкой доставка бесплатная.' ),
+	// The nudge to one more towel, once the builder's package is full.
+	'Sledeći peškir je gratis, izaberi ga' => array( 'The next towel is free, pick it', 'Следующее полотенце бесплатно, выбери его' ),
+	'Još 1 peškir za %s i dostava je besplatna' => array( 'One more towel for %s and delivery is free', 'Ещё 1 полотенце за %s, и доставка бесплатная' ),
+	'Još %1$d peškira za %2$s i dostava je besplatna' => array( '%1$d more towels for %2$s and delivery is free', 'Ещё %1$d полотенца за %2$s, и доставка бесплатная' ),
+	'Još 1 peškir za %s: besplatna dostava i veći poklon' => array( 'One more towel for %s: free delivery and a bigger gift', 'Ещё 1 полотенце за %s: бесплатная доставка и подарок побольше' ),
+	'Još %1$d peškira za %2$s: besplatna dostava i veći poklon' => array( '%1$d more towels for %2$s: free delivery and a bigger gift', 'Ещё %1$d полотенца за %2$s: бесплатная доставка и подарок побольше' ),
+	'Još 1 peškir za %s i biraš veći poklon' => array( 'One more towel for %s and you pick a bigger gift', 'Ещё 1 полотенце за %s, и ты выбираешь подарок побольше' ),
+	'Još %1$d peškira za %2$s i biraš veći poklon' => array( '%1$d more towels for %2$s and you pick a bigger gift', 'Ещё %1$d полотенца за %2$s, и ты выбираешь подарок побольше' ),
+	'Dok se jedan pere, drugi visi na kuki.' => array( 'While one is in the wash, the other hangs on the hook.', 'Пока одно в стирке, другое висит на крючке.' ),
+	'Jedan za kupatilo, jedan za kuhinju.' => array( 'One for the bathroom, one for the kitchen.', 'Одно для ванной, одно для кухни.' ),
+	'Za brata ili sestru, da se ne otimaju oko drugara.' => array( 'One for a brother or sister, so nobody fights over the little friend.', 'Для брата или сестры, чтобы не спорили из-за дружка.' ),
+	'Mali poklon za vrtić, baku ili drugaricu.' => array( 'A small gift for nursery, grandma or a friend.', 'Маленький подарок для садика, бабушки или подружки.' ),
 	'Tvoj paket' => array( 'Your bundle', 'Твой набор' ),
 	'Pogledaj svoj paket' => array( 'View your bundle', 'Посмотреть свой набор' ),
 	'Dodajem…'                                                                                => array( 'Adding…', 'Добавляем…' ),

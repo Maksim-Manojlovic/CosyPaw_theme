@@ -28,6 +28,7 @@ if ( ! defined( 'HOUR_IN_SECONDS' ) ) {
 
 require_once __DIR__ . '/stubs.php';
 require_once dirname( __DIR__ ) . '/inc/Stock.php';
+require_once dirname( __DIR__ ) . '/inc/PackedStock.php';
 
 // The runtime theme is NOT Composer-autoloaded (it uses spl_autoload_register in
 // functions.php). For tests we require the classes under test directly.

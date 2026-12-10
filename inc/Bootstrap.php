@@ -218,6 +218,14 @@ final class Bootstrap {
 	private ?Stock $stock = null;
 
 	/**
+	 * Stock reduced and restored for towels and bundle parts packed inside an
+	 * order line (WooCommerce only).
+	 *
+	 * @var PackedStock|null
+	 */
+	private ?PackedStock $packed_stock = null;
+
+	/**
 	 * Promo clips in the product gallery (WooCommerce only).
 	 *
 	 * @var ProductVideos|null
@@ -333,6 +341,10 @@ final class Bootstrap {
 			// A product marked out of stock is "Rasprodato": not on its own,
 			// not in a builder package, not in a gift bundle.
 			$this->stock = new Stock( new Catalog() );
+
+			// A towel in a builder package and a part of a gift bundle leave
+			// the shelf with the order, and come back when it is cancelled.
+			$this->packed_stock = new PackedStock();
 
 			// A towel's promo clip, as the last slide of its own gallery.
 			$this->product_videos = new ProductVideos();

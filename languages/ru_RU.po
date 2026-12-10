@@ -1751,6 +1751,15 @@ msgstr "Распродано: %s. Выбери другое полотенце �
 msgid "Rasprodato: %1$s (u stavci „%2$s“). Ukloni tu stavku iz korpe i složi je ponovo."
 msgstr "Распродано: %1$s (в позиции «%2$s»). Удали эту позицию из корзины и собери её заново."
 
+msgid "Proizvoda „%1$s“ ima još %2$d kom., a u korpi ih je %3$d (zajedno sa onima u paketima). Smanji broj ili izaberi drugi."
+msgstr "Осталось только %2$d шт. «%1$s», а в корзине %3$d (вместе с теми, что в наборах). Уменьши количество или выбери другой."
+
+msgid "Zalihe smanjene za proizvode iz paketa: %s"
+msgstr "Остатки уменьшены для товаров из наборов: %s"
+
+msgid "Zalihe vraćene za proizvode iz paketa: %s"
+msgstr "Остатки восстановлены для товаров из наборов: %s"
+
 msgid "%1$d kom · %2$s / kom"
 msgstr "%1$d шт · %2$s / шт"
 

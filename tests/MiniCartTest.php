@@ -486,9 +486,10 @@ final class MiniCartTest extends TestCase {
 	 * Stock the pillow line: two round colours, the first sold out, and one
 	 * square colour.
 	 *
+	 * @param array<int,string> $prices Price by product id; 1599 otherwise.
 	 * @return void
 	 */
-	private function stock_pillows(): void {
+	private function stock_pillows( array $prices = array() ): void {
 		Functions\when( 'get_option' )->alias(
 			static fn( string $name, $fallback = false ) => Pillows::MAP_OPTION === $name
 				? array( 'kruzic-braon' => 901, 'kruzic-sivi' => 902, 'kockasti-roze' => 903 )
@@ -502,13 +503,13 @@ final class MiniCartTest extends TestCase {
 		);
 
 		Functions\when( 'wc_get_product' )->alias(
-			static function ( $id ) use ( $names ) {
+			static function ( $id ) use ( $names, $prices ) {
 				$id = (int) $id;
 				if ( ! isset( $names[ $id ] ) ) {
 					return false;
 				}
 
-				$product = new class( $names[ $id ], '1599', true, $id ) extends \WC_Product {
+				$product = new class( $names[ $id ], $prices[ $id ] ?? '1599', true, $id ) extends \WC_Product {
 					public function get_status(): string {
 						return 'publish';
 					}
@@ -539,6 +540,19 @@ final class MiniCartTest extends TestCase {
 		// The row's title already names the line.
 		$this->assertStringContainsString( '>Kružić, sivi</a>', $html );
 		$this->assertStringContainsString( '1.599 RSD', $html );
+	}
+
+	/**
+	 * The row opens on the cheapest pillow, whichever shape it is.
+	 */
+	public function test_cheaper_pillows_come_first(): void {
+		$this->stock_pillows( array( 902 => '2199', 903 => '1599' ) );
+		$html = $this->mini_cart()->body();
+		$this->assertLessThan( strpos( $html, 'data-add="902"' ), strpos( $html, 'data-add="903"' ) );
+
+		$this->stock_pillows( array( 902 => '1599', 903 => '2199' ) );
+		$html = $this->mini_cart()->body();
+		$this->assertLessThan( strpos( $html, 'data-add="903"' ), strpos( $html, 'data-add="902"' ) );
 	}
 
 	/**

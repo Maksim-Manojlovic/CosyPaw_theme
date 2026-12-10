@@ -863,8 +863,9 @@
 }
 
 /* Bundle tray — the slots in miniature, floating in the cart pill's corner
-   while the visitor is down in the builder's gallery (BundleBuilder decides
-   when). Same glass pill as .cart-fab, so it reads as the same place. */
+   from the first towel picked until the bundle is in the cart, wherever the
+   slots themselves are off screen (BundleBuilder decides). Same glass pill
+   as .cart-fab, so it reads as the same place. */
 .bundle-tray {
 	position: fixed;
 	right: 16px;
@@ -1029,7 +1030,7 @@
 }
 
 /* The tray takes the cart pill's corner while it shows; the cart has the
-   corner back the moment the visitor leaves the builder. */
+   corner back once the bundle is in it, or the builder is emptied. */
 body.has-bundle-tray .cart-fab {
 	display: none;
 }

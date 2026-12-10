@@ -323,8 +323,9 @@ if ( ! $packages ) {
 			<?php
 			/*
 			 * The bundle tray: the slots in miniature, floating where the cart
-			 * pill sits, while the visitor is down in the gallery and the real
-			 * slots are off screen. On a phone the gallery runs two screens
+			 * pill sits, from the first towel picked until the bundle is in the
+			 * cart, wherever the real slots are off screen. On a phone the
+			 * gallery runs two screens
 			 * below them, and a tap there used to change nothing in sight.
 			 * BundleBuilder moves it to <body> and fills it; without the script
 			 * it stays hidden, as there is nothing to mirror.

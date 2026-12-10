@@ -2188,16 +2188,36 @@ html.has-mini-cart {
 	font-weight: 800;
 }
 
+/* One row that scrolls sideways: every towel (and, below, every pillow)
+   without the panel growing a row taller. It runs to the panel's edges so
+   the tile cut off at the right says there is more. */
 .mini-cart__picks ul {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	display: flex;
 	gap: 8px;
-	margin: 0;
-	padding: 0;
+	margin: 0 -16px;
+	padding: 2px 16px 8px;
 	list-style: none;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x proximity;
+	scroll-padding-inline: 16px;
+	scrollbar-width: thin;
+}
+
+.mini-cart__picks--pillows {
+	margin-top: 14px;
+}
+
+.mini-cart__picks-note {
+	margin: -4px 0 8px;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--sage);
 }
 
 .mini-cart__pick {
+	flex: 0 0 104px;
+	scroll-snap-align: start;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -2222,6 +2242,22 @@ html.has-mini-cart {
 	font-size: 13px;
 	font-weight: 700;
 	line-height: 1.2;
+	color: var(--ink);
+	text-decoration: none;
+	/* Two lines at most, so the price and the button line up along the row. */
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+	min-height: 2.4em;
+}
+
+.mini-cart__pick-ph {
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	border-radius: var(--radius-sm);
+	background: var(--cream2);
 }
 
 .mini-cart__pick-price {

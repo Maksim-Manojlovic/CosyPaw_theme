@@ -1436,6 +1436,9 @@ msgstr "Купить %s, 1 шт"
 msgid "Spoji %1$d peškira u paket i uštedi %2$s"
 msgstr "Собери набор из полотенец (%1$d шт.) и сэкономь %2$s"
 
+msgid "Uz bilo koji jastuk dostava je besplatna."
+msgstr "С любой подушкой доставка бесплатная."
+
 msgid "Sledeći peškir je gratis, izaberi ga"
 msgstr "Следующее полотенце бесплатно, выбери его"
 

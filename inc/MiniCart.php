@@ -64,10 +64,13 @@ final class MiniCart {
 	public const OPEN_FLAG = 'cosypaw_mini_cart_open';
 
 	/**
-	 * Motifs offered in the panel. Three: enough to be a choice, few enough
-	 * that the checkout button is never pushed out of sight.
+	 * Most motifs offered in the panel. They sit in one row that scrolls
+	 * sideways, so the row costs the same height at three as at twenty and
+	 * never pushes the checkout button out of sight; this only bounds the
+	 * markup. It used to be three, which left most of the catalogue — and
+	 * whatever towel the shopper was looking for — out of the panel.
 	 */
-	public const PICKS = 3;
+	public const PICKS = 40;
 
 	/**
 	 * The cart page's offer: next towel, delivery, motifs.
@@ -89,6 +92,13 @@ final class MiniCart {
 	 * @var BlackFriday|null
 	 */
 	private ?BlackFriday $black_friday;
+
+	/**
+	 * pillow_offer(), once per request (reset after an add).
+	 *
+	 * @var array<int,array{name:string,label:string,price:int,permalink:string,image:string}>|null
+	 */
+	private ?array $pillows = null;
 
 	/**
 	 * Constructor.
@@ -282,7 +292,9 @@ final class MiniCart {
 		$product_id = isset( $_POST['product_id'] ) ? absint( wp_unslash( $_POST['product_id'] ) ) : 0;
 		$cart       = $this->cart();
 
-		if ( null === $cart || $product_id < 1 || ! $this->upsell->offers( $product_id ) ) {
+		$offered = $this->upsell->offers( $product_id ) || isset( $this->pillow_offer()[ $product_id ] );
+
+		if ( null === $cart || $product_id < 1 || ! $offered ) {
 			$this->respond( __( 'Taj peškir trenutno nije u ponudi.', 'cosypaw' ), 400 );
 		}
 
@@ -292,6 +304,9 @@ final class MiniCart {
 		if ( ! $valid || false === $cart->add_to_cart( $product_id, 1 ) ) {
 			$this->respond( __( 'Dodavanje nije uspelo. Pokušajte ponovo.', 'cosypaw' ), 400 );
 		}
+
+		// The pillow just added leaves the row it was offered in.
+		$this->pillows = null;
 
 		$this->respond( '', 200, true );
 	}
@@ -379,7 +394,7 @@ final class MiniCart {
 				esc_html__( 'Korpa je prazna', 'cosypaw' ),
 				esc_html__( 'Izaberite peškire za paket ili dodajte neki od ovih:', 'cosypaw' ),
 				$this->progress( $offer ),
-				$this->picks( $offer ),
+				$this->picks( $offer ) . $this->pillow_picks( $offer ),
 				esc_url( Pages::builder_url() ),
 				esc_html__( 'Izaberi paket', 'cosypaw' )
 			);
@@ -393,7 +408,7 @@ final class MiniCart {
 			$this->progress( $offer ),
 			$this->lines( $cart ),
 			$this->fees( $cart ),
-			$this->picks( $offer ),
+			$this->picks( $offer ) . $this->pillow_picks( $offer ),
 			$this->foot( $cart, $offer )
 		);
 	}
@@ -612,10 +627,139 @@ final class MiniCart {
 		}
 
 		return sprintf(
-			'<div class="mini-cart__picks"><p class="mini-cart__picks-title">%1$s</p><ul>%2$s</ul></div>',
+			'<div class="mini-cart__picks"><p class="mini-cart__picks-title">%1$s</p><ul data-rail="towels">%2$s</ul></div>',
 			esc_html( $title ),
 			$tiles
 		);
+	}
+
+	/**
+	 * A second row under the towels: the pillows, one tile per shape (its
+	 * first colour on sale) and one per Dugonja friend, each added with a
+	 * click like a towel.
+	 *
+	 * Where a pillow alone would carry the cart over the free-delivery bar,
+	 * the row says so — a pillow is the one thing in the shop that does it in
+	 * a single add.
+	 *
+	 * @param array<string,mixed> $offer Upsell::drawer_offer().
+	 * @return string
+	 */
+	private function pillow_picks( array $offer ): string {
+		$pillows = $this->pillow_offer();
+
+		if ( ! $pillows ) {
+			return '';
+		}
+
+		$tiles = '';
+
+		foreach ( $pillows as $product_id => $pillow ) {
+			$tiles .= sprintf(
+				'<li class="mini-cart__pick">' .
+					'%1$s' .
+					'<a class="mini-cart__pick-name" href="%2$s">%3$s</a>' .
+					'<span class="mini-cart__pick-price">%4$s</span>' .
+					'<button type="button" class="mini-cart__pick-add" data-add="%5$d" aria-label="%6$s">%7$s</button>' .
+				'</li>',
+				'' !== $pillow['image'] ? sprintf( '<img src="%s" width="96" height="96" alt="" loading="lazy" decoding="async">', esc_url( $pillow['image'] ) ) : '<span class="mini-cart__pick-ph"></span>',
+				esc_url( $pillow['permalink'] ),
+				esc_html( $pillow['label'] ),
+				esc_html( Catalog::format_price( $pillow['price'] ) ),
+				(int) $product_id,
+				esc_attr( sprintf( /* translators: %s: product name. */ __( 'Dodaj u korpu: %s', 'cosypaw' ), $pillow['name'] ) ),
+				esc_html__( '+ Dodaj', 'cosypaw' )
+			);
+		}
+
+		$shipping = $offer['shipping'] ?? null;
+		$cheapest = (int) min( array_column( $pillows, 'price' ) );
+		$note     = null !== $shipping && 'gap' === $shipping['state'] && (int) $shipping['gap'] > 0 && $cheapest >= (int) $shipping['gap']
+			? sprintf( '<p class="mini-cart__picks-note">%s</p>', esc_html__( 'Uz bilo koji jastuk dostava je besplatna.', 'cosypaw' ) )
+			: '';
+
+		return sprintf(
+			'<div class="mini-cart__picks mini-cart__picks--pillows"><p class="mini-cart__picks-title">%1$s</p>%2$s<ul data-rail="pillows">%3$s</ul></div>',
+			esc_html__( 'Cuddle Puff jastuci', 'cosypaw' ),
+			$note,
+			$tiles
+		);
+	}
+
+	/**
+	 * The pillows the panel offers, by product (or Dugonja variation) id:
+	 * the Dugonja's friends first, the newest pillow, then the first colour
+	 * on sale of each Cuddle Puff shape. Nothing sold out, nothing the cart
+	 * already holds.
+	 *
+	 * @return array<int,array{name:string,label:string,price:int,permalink:string,image:string}>
+	 */
+	private function pillow_offer(): array {
+		if ( null !== $this->pillows ) {
+			return $this->pillows;
+		}
+
+		$held = array();
+		$cart = $this->cart();
+
+		if ( null !== $cart ) {
+			foreach ( (array) $cart->get_cart() as $item ) {
+				$held[] = (int) ( $item['variation_id'] ?? 0 );
+				$held[] = (int) ( $item['product_id'] ?? 0 );
+			}
+		}
+
+		$groups = array();
+
+		if ( class_exists( Dugonja::class ) ) {
+			$dugonja = Dugonja::group();
+			if ( null !== $dugonja ) {
+				// Every friend: each is its own pillow, not a colour of one.
+				foreach ( $dugonja['variants'] as $variant ) {
+					$groups[] = array( $variant );
+				}
+			}
+		}
+
+		if ( class_exists( Pillows::class ) ) {
+			foreach ( Pillows::groups( Pillows::products() ) as $group ) {
+				$groups[] = (array) $group['variants'];
+			}
+		}
+
+		$out = array();
+
+		foreach ( $groups as $variants ) {
+			foreach ( $variants as $row ) {
+				$id = (int) ( $row['id'] ?? 0 );
+
+				if ( $id < 1 || ! empty( $row['sold_out'] ) || in_array( $id, $held, true ) ) {
+					continue;
+				}
+
+				$name  = (string) ( $row['name'] ?? '' );
+				$image = (int) ( $row['image_id'] ?? 0 ) > 0 && function_exists( 'wp_get_attachment_image_url' )
+					? (string) wp_get_attachment_image_url( (int) $row['image_id'], 'woocommerce_thumbnail' )
+					: '';
+
+				$out[ $id ] = array(
+					'name'      => $name,
+					// The row is titled "Cuddle Puff jastuci", so the tile can
+					// drop the line's name and keep what tells them apart.
+					'label'     => (string) preg_replace( '/^Cuddle Puff\s+\S+\s+/u', '', $name ),
+					'price'     => (int) ( $row['price'] ?? 0 ),
+					'permalink' => (string) ( $row['permalink'] ?? '' ),
+					'image'     => $image,
+				);
+
+				// One colour per shape.
+				break;
+			}
+		}
+
+		$this->pillows = $out;
+
+		return $this->pillows;
 	}
 
 	/**

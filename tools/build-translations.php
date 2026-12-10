@@ -538,6 +538,8 @@ $sr_source = array(
 	'Kupi %s, 1 kom'                                                                          => array( 'Buy %s, 1 piece', 'Купить %s, 1 шт' ),
 	'Spoji %1$d peškira u paket i uštedi %2$s' => array( 'Put %1$d towels in a bundle and save %2$s', 'Собери набор из полотенец (%1$d шт.) и сэкономь %2$s' ),
 	// The bundle tray: the builder's slots, floating while the gallery scrolls.
+	// The mini cart's pillow row.
+	'Uz bilo koji jastuk dostava je besplatna.' => array( 'Add any pillow and delivery is free.', 'С любой подушкой доставка бесплатная.' ),
 	// The nudge to one more towel, once the builder's package is full.
 	'Sledeći peškir je gratis, izaberi ga' => array( 'The next towel is free, pick it', 'Следующее полотенце бесплатно, выбери его' ),
 	'Još 1 peškir za %s i dostava je besplatna' => array( 'One more towel for %s and delivery is free', 'Ещё 1 полотенце за %s, и доставка бесплатная' ),

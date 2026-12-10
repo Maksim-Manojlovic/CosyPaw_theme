@@ -228,14 +228,22 @@ final class WooCommerce {
 	 * Attach the bundle's chosen motifs to the cart item (from the AJAX add).
 	 *
 	 * Different motif sets stay separate cart lines (the data changes the cart
-	 * item hash); identical sets stack as quantity.
+	 * item hash); identical sets stack as quantity. Only a mapped package
+	 * product takes them.
 	 *
 	 * @param array<string,mixed> $cart_item_data Existing cart item data.
 	 * @param int                 $product_id     Product being added.
 	 * @return array<string,mixed>
 	 */
 	public function add_motifs_cart_item_data( array $cart_item_data, int $product_id ): array {
-		unset( $product_id );
+		// Only the package itself carries the towels. Anything else added in
+		// the same request — the Black Friday gift the cart tops itself up
+		// with — would otherwise pick up the posted motifs too, and the order
+		// would list (and take off the shelf) the same towels twice.
+		$packages = array_map( 'intval', (array) get_option( self::PACKAGE_MAP_OPTION, array() ) );
+		if ( ! in_array( $product_id, $packages, true ) ) {
+			return $cart_item_data;
+		}
 
 		if ( ! empty( $_REQUEST['cosypaw_motifs'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$raw = sanitize_text_field( wp_unslash( $_REQUEST['cosypaw_motifs'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended

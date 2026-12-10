@@ -108,7 +108,9 @@ final class PackedStock {
 		$changes = array();
 
 		foreach ( $order->get_items() as $item ) {
-			if ( ! self::is_line( $item ) || $item->get_meta( self::REDUCED_META, true ) ) {
+			// A Black Friday gift is a product of its own, reduced by
+			// WooCommerce; towels on it are a stray copy of the package's.
+			if ( ! self::is_line( $item ) || $item->get_meta( self::REDUCED_META, true ) || $item->get_meta( BlackFriday::ORDER_META, true ) ) {
 				continue;
 			}
 
@@ -237,9 +239,10 @@ final class PackedStock {
 		$plain  = array();
 
 		foreach ( WC()->cart->get_cart() as $item ) {
-			$qty = max( 1, (int) ( $item['quantity'] ?? 1 ) );
+			$qty  = max( 1, (int) ( $item['quantity'] ?? 1 ) );
+			$gift = ! empty( $item[ BlackFriday::ITEM_KEY ] );
 
-			foreach ( self::packed( (string) ( $item[ self::MOTIFS_KEY ] ?? '' ), (string) ( $item[ GiftBundlePicker::ITEM_KEY ] ?? '' ), $qty ) as $product_id => $n ) {
+			foreach ( $gift ? array() : self::packed( (string) ( $item[ self::MOTIFS_KEY ] ?? '' ), (string) ( $item[ GiftBundlePicker::ITEM_KEY ] ?? '' ), $qty ) as $product_id => $n ) {
 				$packed[ $product_id ] = ( $packed[ $product_id ] ?? 0 ) + $n;
 			}
 

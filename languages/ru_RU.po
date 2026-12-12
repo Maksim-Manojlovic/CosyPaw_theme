@@ -2087,20 +2087,17 @@ msgstr "Полотенца ручной работы, подушки Cuddle Puff
 msgid "Kolekcije"
 msgstr "Коллекции"
 
-msgid "kad paket stigne"
-msgstr "когда посылка придёт"
+msgid "2–4 dana"
+msgstr "2–4 дня"
 
-msgid "Isporuka 2–4 dana"
-msgstr "Доставка за 2–4 дня"
+msgid "Isporuka:"
+msgstr "Доставка:"
 
-msgid "širom Srbije"
-msgstr "по всей Сербии"
+msgid "Bezbedno"
+msgstr "Безопасно"
 
-msgid "Bezbedna kupovina"
-msgstr "Безопасная покупка"
-
-msgid "bez unosa kartice"
-msgstr "без ввода карты"
+msgid "Kupovina:"
+msgstr "Покупка:"
 
 msgid "Nothing found."
 msgstr "Ничего не найдено."

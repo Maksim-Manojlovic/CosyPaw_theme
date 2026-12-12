@@ -269,7 +269,7 @@ final class Bootstrap {
 	private ?MiniCart $mini_cart = null;
 
 	/**
-	 * Badges above the checkout's "Naručite" (WooCommerce only).
+	 * Badges in the checkout's title row (WooCommerce only).
 	 *
 	 * @var CheckoutAssurance|null
 	 */
@@ -387,7 +387,7 @@ final class Bootstrap {
 
 			$this->meta_pixel = new MetaPixel();
 
-			// How paying and delivery work, once more, right above "Naručite".
+			// How paying and delivery work, in the checkout's title row.
 			$this->checkout_assurance = new CheckoutAssurance();
 		} else {
 			$this->register_missing_woocommerce_notice();

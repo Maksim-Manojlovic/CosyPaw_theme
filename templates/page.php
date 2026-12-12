@@ -28,6 +28,10 @@ $cosypaw_is_wc_page = function_exists( 'is_cart' )
 				?>
 				<header class="page-hero">
 					<h1 class="page-hero__title"><?php the_title(); ?></h1>
+					<?php
+					// The checkout's badges (CheckoutAssurance) sit in this row.
+					do_action( 'cosypaw_page_hero_after_title' );
+					?>
 				</header>
 				<div class="entry__content"><?php the_content(); ?></div>
 				<?php

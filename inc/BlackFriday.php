@@ -29,9 +29,11 @@
  * WooCommerce session, set through a wc-ajax endpoint from the popup. Without a
  * pick the cart gives the towel, in the first colour still in stock.
  *
- * Outside START–END every gift line is removed and nothing is rendered. The
- * shop can also end it early by hand: WooCommerce → Podešavanja → Opšte →
- * "Crni petak" (ENABLED_OPTION), no deploy needed. A shop manager can see it
+ * Before START every gift line is removed and nothing is rendered. It has no
+ * end date: it runs, as the New Year offer ("Novogodišnja akcija") since it
+ * outlived Black Friday, until the shop switches it off by hand under
+ * WooCommerce → Podešavanja → Opšte → "Novogodišnja akcija"
+ * (ENABLED_OPTION), no deploy needed. A shop manager can see it
  * while it is off with ?crni-petak=1 (and stop seeing it with ?crni-petak=0);
  * nobody else can.
  *
@@ -57,18 +59,13 @@ final class BlackFriday {
 	public const START = '2026-11-20 00:00:00';
 
 	/**
-	 * Last moment of the promotion, Belgrade time.
-	 */
-	public const END = '2026-12-15 23:59:59';
-
-	/**
-	 * Time zone START and END are written in.
+	 * Time zone START is written in.
 	 */
 	public const TIMEZONE = 'Europe/Belgrade';
 
 	/**
 	 * Option behind the switch in WooCommerce's general settings: "no" ends the
-	 * promotion before END. A checkbox, so WooCommerce stores "yes" or "no".
+	 * promotion. There is no end date; this is how it ends. A checkbox, so WooCommerce stores "yes" or "no".
 	 */
 	public const ENABLED_OPTION = 'cosypaw_black_friday_enabled';
 
@@ -247,7 +244,7 @@ final class BlackFriday {
 	}
 
 	/**
-	 * Whether a moment falls between START and END, inclusive.
+	 * Whether a moment falls on or after START. No end: the switch ends it.
 	 *
 	 * @param int $now Unix time.
 	 * @return bool
@@ -255,9 +252,8 @@ final class BlackFriday {
 	public static function in_window( int $now ): bool {
 		$zone  = new \DateTimeZone( self::TIMEZONE );
 		$start = ( new \DateTimeImmutable( self::START, $zone ) )->getTimestamp();
-		$end   = ( new \DateTimeImmutable( self::END, $zone ) )->getTimestamp();
 
-		return $now >= $start && $now <= $end;
+		return $now >= $start;
 	}
 
 	/**
@@ -280,13 +276,10 @@ final class BlackFriday {
 			return $settings;
 		}
 
-		$end = ( new \DateTimeImmutable( self::END, new \DateTimeZone( self::TIMEZONE ) ) )->format( 'j.n.Y.' );
-
 		$settings[] = array(
-			'title' => __( 'Crni petak', 'cosypaw' ),
+			'title' => __( 'Novogodišnja akcija', 'cosypaw' ),
 			'type'  => 'title',
-			/* translators: %s: last day of the promotion, e.g. "15.12.2026.". */
-			'desc'  => sprintf( __( 'Pokloni uz porudžbinu od 1.490, 2.500 i 3.500 RSD. Akcija se sama završava %s; ovde je možete ugasiti ranije.', 'cosypaw' ), $end ),
+			'desc'  => __( 'Pokloni uz porudžbinu od 1.490, 2.500 i 3.500 RSD. Akcija traje dok je ovde ne ugasite.', 'cosypaw' ),
 			'id'    => 'cosypaw_black_friday',
 		);
 		$settings[] = array(
@@ -863,7 +856,7 @@ final class BlackFriday {
 
 		$rows[] = array(
 			'key'   => __( 'Poklon', 'cosypaw' ),
-			'value' => __( 'Crni petak', 'cosypaw' ),
+			'value' => __( 'Novogodišnja akcija', 'cosypaw' ),
 		);
 
 		return $rows;
@@ -913,7 +906,7 @@ final class BlackFriday {
 		$order_item->add_meta_data( self::ORDER_META, (string) $values[ self::ITEM_KEY ], true );
 		// Stored in the shop's own language, like every other order note: it
 		// is read by whoever packs the order, not by the shopper's locale.
-		$order_item->add_meta_data( 'Poklon', 'Crni petak, besplatno', true );
+		$order_item->add_meta_data( 'Poklon', 'Novogodišnja akcija, besplatno', true );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -1011,7 +1004,7 @@ final class BlackFriday {
 				'<ol class="gift-ladder__steps">%4$s</ol>' .
 				'%5$s' .
 			'</section>',
-			esc_html__( 'Crni petak: pokloni uz porudžbinu', 'cosypaw' ),
+			esc_html__( 'Novogodišnji pokloni uz porudžbinu', 'cosypaw' ),
 			esc_html( $this->status( $tier, $amount, $gifts ) ),
 			esc_attr( (string) self::progress( $amount ) ),
 			$steps,
@@ -1265,7 +1258,7 @@ final class BlackFriday {
 			esc_attr__( 'Izabrano ✓', 'cosypaw' ),
 			esc_attr__( 'Čuvanje nije uspelo. Pokušajte ponovo.', 'cosypaw' ),
 			esc_attr__( 'Zatvori', 'cosypaw' ),
-			esc_html__( 'Crni petak', 'cosypaw' ),
+			esc_html__( 'Novogodišnja akcija', 'cosypaw' ),
 			esc_html__( 'Izaberite poklon', 'cosypaw' ),
 			wp_kses( sprintf( $lead, '<strong>' . esc_html( Catalog::format_price( self::TIERS[ self::CHOICE_TIER ] ) ) . '</strong>' ), array( 'strong' => array() ) ),
 			$towel,
@@ -1273,13 +1266,7 @@ final class BlackFriday {
 			esc_html__( 'Pokloni rastu sa korpom', 'cosypaw' ),
 			$steps,
 			esc_html__( 'Izabraću kasnije', 'cosypaw' ),
-			esc_html(
-				sprintf(
-					/* translators: %s: last day of the promotion, e.g. "30.11.". */
-					__( 'Akcija traje do %s, dok traju zalihe.', 'cosypaw' ),
-					( new \DateTimeImmutable( self::END, new \DateTimeZone( self::TIMEZONE ) ) )->format( 'j.n.' )
-				)
-			),
+			esc_html__( 'Pokloni važe dok traju zalihe.', 'cosypaw' ),
 			// On the cart and the checkout the gift lands in the order itself;
 			// sending the shopper back to the builder from there is a detour.
 			$on_till ? '' : self::next_step()
@@ -1510,8 +1497,6 @@ final class BlackFriday {
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
 			: __( 'Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa.', 'cosypaw' );
 
-		$end = ( new \DateTimeImmutable( self::END, new \DateTimeZone( self::TIMEZONE ) ) )->format( 'j.n.' );
-
 		return sprintf(
 			'<div class="bf-hero" role="region" aria-labelledby="bf-hero-title">' .
 				'<span class="bf-hero__badge">%1$s</span>' .
@@ -1524,13 +1509,7 @@ final class BlackFriday {
 					'<button type="button" class="hero__link bf-hero__pick" data-gift-open>%9$s<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' .
 				'</div>' .
 			'</div>',
-			esc_html(
-				sprintf(
-					/* translators: %s: last day of the promotion, e.g. "15.12.". */
-					__( 'Crni petak · do %s', 'cosypaw' ),
-					$end
-				)
-			),
+			esc_html__( 'Novogodišnja akcija', 'cosypaw' ),
 			wp_kses(
 				sprintf(
 					/* translators: %s: highlighted words "svaku porudžbinu". */

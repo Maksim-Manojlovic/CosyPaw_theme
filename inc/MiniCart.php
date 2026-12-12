@@ -427,7 +427,7 @@ final class MiniCart {
 		if ( null !== $summary ) {
 			$out .= self::bar(
 				'mini-cart__progress--gift',
-				__( 'Crni petak', 'cosypaw' ),
+				__( 'Novogodišnja akcija', 'cosypaw' ),
 				(string) $summary['text'],
 				(float) $summary['pct'],
 				sprintf( '<button type="button" class="mini-cart__gift-link" data-gift-open>%s</button>', esc_html__( 'Pokloni', 'cosypaw' ) )

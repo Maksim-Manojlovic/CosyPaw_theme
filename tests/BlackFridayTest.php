@@ -198,13 +198,14 @@ final class BlackFridayTest extends TestCase {
 		$this->assertSame( 100.0, BlackFriday::progress( 5000 ) );
 	}
 
-	public function test_the_window_is_belgrade_time_and_inclusive(): void {
+	public function test_it_starts_on_belgrade_time_and_has_no_end(): void {
 		$zone = new \DateTimeZone( BlackFriday::TIMEZONE );
 
 		$this->assertFalse( BlackFriday::in_window( ( new \DateTimeImmutable( '2026-11-19 23:59:59', $zone ) )->getTimestamp() ) );
 		$this->assertTrue( BlackFriday::in_window( ( new \DateTimeImmutable( '2026-11-20 00:00:00', $zone ) )->getTimestamp() ) );
-		$this->assertTrue( BlackFriday::in_window( ( new \DateTimeImmutable( '2026-12-15 23:59:59', $zone ) )->getTimestamp() ) );
-		$this->assertFalse( BlackFriday::in_window( ( new \DateTimeImmutable( '2026-12-16 00:00:00', $zone ) )->getTimestamp() ) );
+		// The old end date, and well past it: only the shop's switch ends it now.
+		$this->assertTrue( BlackFriday::in_window( ( new \DateTimeImmutable( '2026-12-16 00:00:00', $zone ) )->getTimestamp() ) );
+		$this->assertTrue( BlackFriday::in_window( ( new \DateTimeImmutable( '2027-01-31 12:00:00', $zone ) )->getTimestamp() ) );
 	}
 
 	public function test_the_shop_can_switch_it_off_before_the_end(): void {
@@ -568,7 +569,8 @@ final class BlackFridayTest extends TestCase {
 		$this->assertStringContainsString( 'Uzmi 3, plati 2', $html );
 		$this->assertStringContainsString( '1.490 RSD', $html );
 		$this->assertStringContainsString( 'data-gift-open', $html );
-		$this->assertStringContainsString( 'do 15.12.', $html );
+		$this->assertStringContainsString( '<span class="bf-hero__badge">Novogodišnja akcija</span>', $html );
+		$this->assertDoesNotMatchRegularExpression( '/\d{1,2}\.\d{1,2}\./', $html, 'No end date anywhere.' );
 	}
 
 	public function test_the_phone_hero_drops_a_sold_out_gift_and_goes_quiet_when_off(): void {

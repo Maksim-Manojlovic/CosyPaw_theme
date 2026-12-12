@@ -45,7 +45,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			$announcements,
 			sprintf(
 				/* translators: %s: formatted order value, e.g. "1.490 RSD". */
-				__( 'Crni petak: poklon uz svaku porudžbinu od %s', 'cosypaw' ),
+				__( 'Novogodišnji poklon uz svaku porudžbinu od %s', 'cosypaw' ),
 				\Theme\Catalog::format_price( \Theme\BlackFriday::TIERS[1] )
 			)
 		);

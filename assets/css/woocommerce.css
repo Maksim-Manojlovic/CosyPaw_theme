@@ -1896,51 +1896,77 @@
 	color: var(--ink);
 }
 
-/* Three badges right above "Naručite" (CheckoutAssurance). Three across even
-   on a 320px phone: each line is two short words, so a column of ~90px holds
-   it in two lines and the row stays one glance tall. */
+/* Three small badges in the checkout's title row (CheckoutAssurance): seen on
+   arrival, one line tall. On a wide screen they share the row with
+   "Plaćanje"; on a phone the title fills its row and they wrap to one line
+   beneath it, which holds from 360px up. */
+.woocommerce-checkout .page-hero {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 24px;
+	max-width: none;
+	margin-bottom: 22px;
+	text-align: left;
+}
+
+.woocommerce-checkout .page-hero__title {
+	margin: 0;
+}
+
 .checkout-assurance {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 6px;
-	margin: 14px 0 16px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .checkout-assurance__item {
-	display: flex;
-	flex-direction: column;
+	display: inline-flex;
 	align-items: center;
-	gap: 2px;
-	padding: 10px 4px 9px;
-	background: #fff;
-	border-radius: var(--radius-sm);
-	text-align: center;
+	gap: 4px;
+	font-size: 12px;
+	font-weight: 800;
 	line-height: 1.2;
+	color: var(--ink);
+	white-space: nowrap;
 }
 
 .checkout-assurance__icon {
-	display: flex;
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 34px;
-	height: 34px;
-	margin-bottom: 4px;
+	width: 20px;
+	height: 20px;
 	border-radius: 50%;
 	background: var(--sagelt);
 	color: var(--sage);
+	flex: none;
 }
 
-.checkout-assurance__title {
-	font-size: 13px;
-	font-weight: 800;
-	color: var(--ink);
-}
+/* Beside the title there is room to read them at body size. */
+@media (min-width: 700px) {
+	.checkout-assurance {
+		gap: 8px 18px;
+	}
 
-.checkout-assurance__text {
-	font-size: 12px;
-	color: var(--muted);
+	.checkout-assurance__item {
+		gap: 6px;
+		font-size: 14px;
+	}
+
+	.checkout-assurance__icon {
+		width: 26px;
+		height: 26px;
+	}
+
+	.checkout-assurance__icon svg {
+		width: 16px;
+		height: 16px;
+	}
 }
 
 /* One country (CheckoutSetup::serbia_only()): WooCommerce 11 prints it as a

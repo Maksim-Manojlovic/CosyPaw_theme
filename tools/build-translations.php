@@ -794,12 +794,11 @@ $sr_source = array(
 	// The shop page (Theme\ShopLoop).
 	'Ručno šiveni peškiri, Cuddle Puff jastuci i pokloni koji greju. Izaberite kolekciju ili pogledajte sve.' => array( 'Hand-sewn towels, Cuddle Puff pillows and gifts that warm the heart. Pick a collection or browse them all.', 'Полотенца ручной работы, подушки Cuddle Puff и подарки, которые согревают. Выберите коллекцию или смотрите всё.' ),
 	'Kolekcije'                                                                               => array( 'Collections', 'Коллекции' ),
-	// The badges above "Naručite" (Theme\CheckoutAssurance).
-	'kad paket stigne'                                                                        => array( 'when the parcel arrives', 'когда посылка придёт' ),
-	'Isporuka 2–4 dana'                                                                       => array( 'Delivery in 2–4 days', 'Доставка за 2–4 дня' ),
-	'širom Srbije'                                                                            => array( 'across Serbia', 'по всей Сербии' ),
-	'Bezbedna kupovina'                                                                       => array( 'Safe shopping', 'Безопасная покупка' ),
-	'bez unosa kartice'                                                                       => array( 'no card needed', 'без ввода карты' ),
+	// The badges in the checkout's title row (Theme\CheckoutAssurance).
+	'2–4 dana'                                                                                => array( '2–4 days', '2–4 дня' ),
+	'Isporuka:'                                                                               => array( 'Delivery:', 'Доставка:' ),
+	'Bezbedno'                                                                                => array( 'Secure', 'Безопасно' ),
+	'Kupovina:'                                                                               => array( 'Shopping:', 'Покупка:' ),
 );
 
 // English-source msgid => [ serbian, russian ].

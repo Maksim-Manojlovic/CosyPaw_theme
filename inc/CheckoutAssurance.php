@@ -1,11 +1,12 @@
 <?php
 /**
- * CheckoutAssurance — three badges directly above "Naručite".
+ * CheckoutAssurance — three small badges beside the checkout's title.
  *
- * The button is where a first order is decided, and on a phone it sits a long
- * scroll below the last line that said how paying and delivery work. The
- * badges repeat the three answers a first-time buyer looks for right there:
- * when do I pay, when does it arrive, is this safe.
+ * A first-time buyer lands on "Plaćanje" with three questions: when do I
+ * pay, when does it arrive, is this safe. The answers used to wait above
+ * "Naručite", a long scroll down on a phone. They now sit in the title row,
+ * one line of icon and a few words each, so they are seen on arrival and
+ * cost the form almost no height.
  *
  * Every badge states a fact the shop already promises elsewhere — cash on
  * delivery is the only gateway (CheckoutSetup), "2–4 dana" is the delivery
@@ -46,43 +47,53 @@ final class CheckoutAssurance {
 	 * Constructor — registers the hook.
 	 */
 	public function __construct() {
-		// Inside the payment box, after the privacy note and before the
-		// button. The box is re-rendered on every order-review refresh, so
-		// the badges come back with it without a fragment of their own.
-		add_action( 'woocommerce_review_order_before_submit', array( $this, 'render' ) );
+		// templates/page.php fires it right after a WooCommerce page's <h1>.
+		add_action( 'cosypaw_page_hero_after_title', array( $this, 'render' ) );
 	}
 
 	/**
 	 * The badges, in reading order.
 	 *
-	 * @return array<int,array{icon:string,title:string,text:string}>
+	 * The labels are as short as they can be and still read on their own
+	 * beside the icon: all three fit one line on a 360px phone. `hidden` is
+	 * read only by a screen reader, which has no icon to lean on.
+	 *
+	 * @return array<int,array{icon:string,label:string,hidden:string}>
 	 */
 	public function badges(): array {
 		return array(
 			array(
-				'icon'  => 'cash',
-				'title' => __( 'Plaćanje pouzećem', 'cosypaw' ),
-				'text'  => __( 'kad paket stigne', 'cosypaw' ),
+				'icon'   => 'cash',
+				'label'  => __( 'Plaćanje pouzećem', 'cosypaw' ),
+				'hidden' => '',
 			),
 			array(
-				'icon'  => 'truck',
-				'title' => __( 'Isporuka 2–4 dana', 'cosypaw' ),
-				'text'  => __( 'širom Srbije', 'cosypaw' ),
+				'icon'   => 'truck',
+				'label'  => __( '2–4 dana', 'cosypaw' ),
+				'hidden' => __( 'Isporuka:', 'cosypaw' ),
 			),
 			array(
-				'icon'  => 'shield',
-				'title' => __( 'Bezbedna kupovina', 'cosypaw' ),
-				'text'  => __( 'bez unosa kartice', 'cosypaw' ),
+				'icon'   => 'shield',
+				'label'  => __( 'Bezbedno', 'cosypaw' ),
+				'hidden' => __( 'Kupovina:', 'cosypaw' ),
 			),
 		);
 	}
 
 	/**
-	 * Print the badges.
+	 * Print the badges on the checkout form, not on the order-received page
+	 * (which is the checkout too, as far as is_checkout() is concerned).
 	 *
 	 * @return void
 	 */
 	public function render(): void {
+		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() ) {
+			return;
+		}
+		if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+			return;
+		}
+
 		echo $this->markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in markup().
 	}
 
@@ -96,28 +107,13 @@ final class CheckoutAssurance {
 
 		foreach ( $this->badges() as $badge ) {
 			$items .= sprintf(
-				'<li class="checkout-assurance__item"><span class="checkout-assurance__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%1$s</svg></span><strong class="checkout-assurance__title">%2$s</strong><span class="checkout-assurance__text">%3$s</span></li>',
+				'<li class="checkout-assurance__item"><span class="checkout-assurance__icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%1$s</svg></span>%2$s%3$s</li>',
 				self::ICONS[ $badge['icon'] ],
-				self::keep_range( esc_html( $badge['title'] ) ),
-				esc_html( $badge['text'] )
+				'' !== $badge['hidden'] ? '<span class="screen-reader-text">' . esc_html( $badge['hidden'] ) . ' </span>' : '',
+				esc_html( $badge['label'] )
 			);
 		}
 
 		return '<ul class="checkout-assurance">' . $items . '</ul>';
-	}
-
-	/**
-	 * Hold a range like "2–4 dana" together on one line.
-	 *
-	 * A browser may break after an en dash, and in a ~100px column on a
-	 * phone it did: "Isporuka 2–" over "4 dana". A word joiner after the dash
-	 * and a no-break space before the unit keep the range whole; the line
-	 * still breaks before it, after "Isporuka".
-	 *
-	 * @param string $text Escaped text.
-	 * @return string
-	 */
-	private static function keep_range( string $text ): string {
-		return (string) preg_replace( '/(\d)–(\d+) /u', "\$1–\u{2060}\$2\u{00A0}", $text );
 	}
 }

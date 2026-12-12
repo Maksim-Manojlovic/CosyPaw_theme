@@ -2087,18 +2087,15 @@ msgstr "Hand-sewn towels, Cuddle Puff pillows and gifts that warm the heart. Pic
 msgid "Kolekcije"
 msgstr "Collections"
 
-msgid "kad paket stigne"
-msgstr "when the parcel arrives"
+msgid "2–4 dana"
+msgstr "2–4 days"
 
-msgid "Isporuka 2–4 dana"
-msgstr "Delivery in 2–4 days"
+msgid "Isporuka:"
+msgstr "Delivery:"
 
-msgid "širom Srbije"
-msgstr "across Serbia"
+msgid "Bezbedno"
+msgstr "Secure"
 
-msgid "Bezbedna kupovina"
-msgstr "Safe shopping"
-
-msgid "bez unosa kartice"
-msgstr "no card needed"
+msgid "Kupovina:"
+msgstr "Shopping:"
 

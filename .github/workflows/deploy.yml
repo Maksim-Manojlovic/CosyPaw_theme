@@ -31,7 +31,7 @@ jobs:
 
     steps:
       - name: Check out the theme
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
@@ -48,7 +48,7 @@ jobs:
       # 22 matches the local toolchain and is current LTS; the runner warns that
       # Node 20 is being retired.
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -86,7 +86,7 @@ jobs:
           echo "publishing $(find build/cosypaw -type f | wc -l) files"
 
       - name: Publish over FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USER }}

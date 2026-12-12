@@ -403,7 +403,7 @@ final class ShopLoop {
 		if ( class_exists( BlackFriday::class ) && BlackFriday::active() ) {
 			$promo = sprintf(
 				/* translators: %s: formatted order value, e.g. "1.490 RSD". */
-				__( 'Crni petak: poklon uz svaku porudžbinu od %s', 'cosypaw' ),
+				__( 'Novogodišnji poklon uz svaku porudžbinu od %s', 'cosypaw' ),
 				Catalog::format_price( BlackFriday::TIERS[1] )
 			);
 		}

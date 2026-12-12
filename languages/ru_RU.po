@@ -1898,14 +1898,14 @@ msgstr "Доставка"
 msgid "Plaćanje pouzećem, isporuka 2–4 dana širom Srbije."
 msgstr "Оплата при получении, доставка 2–4 дня по всей Сербии."
 
-msgid "Crni petak"
-msgstr "Чёрная пятница"
+msgid "Novogodišnja akcija"
+msgstr "Новогодняя акция"
 
-msgid "Crni petak: poklon uz svaku porudžbinu od %s"
-msgstr "Чёрная пятница: подарок к каждому заказу от %s"
+msgid "Novogodišnji poklon uz svaku porudžbinu od %s"
+msgstr "Новогодний подарок к каждому заказу от %s"
 
-msgid "Crni petak: pokloni uz porudžbinu"
-msgstr "Чёрная пятница: подарки к заказу"
+msgid "Novogodišnji pokloni uz porudžbinu"
+msgstr "Новогодние подарки к заказу"
 
 msgid "Poklon"
 msgstr "Подарок"
@@ -1955,8 +1955,8 @@ msgstr "При заказе от %s вы выбираете один подар�
 msgid "Uz porudžbinu od %s birate jedan besplatan poklon."
 msgstr "При заказе от %s вы выбираете один подарок бесплатно."
 
-msgid "Akcija traje do %s, dok traju zalihe."
-msgstr "Акция действует до %s, пока есть в наличии."
+msgid "Pokloni važe dok traju zalihe."
+msgstr "Подарки действуют, пока есть в наличии."
 
 msgid "Čuvanje nije uspelo. Pokušajte ponovo."
 msgstr "Не удалось сохранить. Попробуйте ещё раз."
@@ -1978,9 +1978,6 @@ msgstr "Волшебная салфетка ваша. Ещё %s до полот�
 
 msgid "Vaš poklon: %1$s. Još %2$s i dobijate i peškir Meda i set magičnih krpa."
 msgstr "Ваш подарок: %1$s. Ещё %2$s — и вы получите и полотенце «Мишка», и набор салфеток."
-
-msgid "Crni petak · do %s"
-msgstr "Чёрная пятница · до %s"
 
 msgid "Poklon uz %s"
 msgstr "Подарок к %s"
@@ -2075,8 +2072,8 @@ msgstr "Акция включена"
 msgid "Prikazuj popup i dodaj poklone u korpu"
 msgstr "Показывать всплывающее окно и добавлять подарки в корзину"
 
-msgid "Pokloni uz porudžbinu od 1.490, 2.500 i 3.500 RSD. Akcija se sama završava %s; ovde je možete ugasiti ranije."
-msgstr "Подарки к заказам от 1.490, 2.500 и 3.500 RSD. Акция завершится сама %s; здесь её можно выключить раньше."
+msgid "Pokloni uz porudžbinu od 1.490, 2.500 i 3.500 RSD. Akcija traje dok je ovde ne ugasite."
+msgstr "Подарки к заказам от 1.490, 2.500 и 3.500 RSD. Акция действует, пока вы не выключите её здесь."
 
 msgid "Svi pokloni su vaši: %s."
 msgstr "Все подарки ваши: %s."

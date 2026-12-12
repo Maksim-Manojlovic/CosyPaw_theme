@@ -441,14 +441,14 @@ final class BlackFridayTest extends TestCase {
 		$this->assertSame( '2600', $cart->get_cart_item( 'paid' )['data']->get_price() );
 	}
 
-	public function test_a_gift_line_reads_gratis_with_its_value_struck(): void {
+	public function test_a_gift_line_reads_besplatno_with_its_value_struck(): void {
 		$bf   = new BlackFriday( $this->pricing() );
 		$gift = array(
 			BlackFriday::ITEM_KEY  => 'towel:meda-roze',
 			BlackFriday::VALUE_KEY => 399,
 		);
 
-		$this->assertSame( '<del>399 RSD</del> <strong class="gift-line__free">Gratis</strong>', $bf->line_price( '0 RSD', $gift ) );
+		$this->assertSame( '<del>399 RSD</del> <strong class="gift-line__free">Besplatno</strong>', $bf->line_price( '0 RSD', $gift ) );
 		$this->assertSame( '<span class="gift-line__qty">1</span>', $bf->line_quantity( '<input>', 'k', $gift ) );
 		$this->assertSame( '790 RSD', $bf->line_price( '790 RSD', array( 'quantity' => 1 ) ) );
 	}

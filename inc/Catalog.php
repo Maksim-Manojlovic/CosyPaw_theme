@@ -269,7 +269,7 @@ final class Catalog {
 	 * WooCommerce::inject_package_ids() — the values below are only the seed.
 	 *
 	 * `gratis` is how many towels the saving actually pays for — the "2+1
-	 * GRATIS" claim on the card. It is derived, never authored, so it can only
+	 * BESPLATNO" claim on the card. It is derived, never authored, so it can only
 	 * appear while the arithmetic holds; see gratis_count().
 	 *
 	 * @return array<int,array{id:string,name:string,qty:int,price:int,old:?int,per:int,badge:?string,badge_saving:bool,best:bool,free_ship:bool,gratis:int,desc:string}>
@@ -289,7 +289,7 @@ final class Catalog {
 				'desc'         => __( 'Jedan omiljeni peškir', 'cosypaw' ),
 			),
 			// Priced under two towels so the third is genuinely free — the
-			// card's "2+1 GRATIS" only renders while that holds, and anything
+			// card's "2+1 BESPLATNO" only renders while that holds, and anything
 			// from 1.580 up is enough to lose the claim.
 			//
 			// The id stays 'duo': it is the key cosypaw_package_map stores the
@@ -336,7 +336,7 @@ final class Catalog {
 	/**
 	 * How many towels in a bundle are covered by its own discount.
 	 *
-	 * The number behind "2+1 GRATIS": three towels for the price of two is one
+	 * The number behind "2+1 BESPLATNO": three towels for the price of two is one
 	 * free, so `gratis` is the quantity less the whole towels the bundle price
 	 * pays for. Rounding is deliberately against the claim — ceil() means a
 	 * bundle priced 10 RSD over two towels pays for three, returns zero, and

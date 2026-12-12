@@ -323,8 +323,8 @@ final class MiniCartTest extends TestCase {
 		$this->assertStringNotContainsString( 'data-add="' . self::MOTIF_ID . '"', $html );
 		$this->assertStringNotContainsString( 'data-add="' . ( self::MOTIF_ID + 1 ) . '"', $html );
 		// Two towels at 790 already pay for the 2+1 at 1.490: the third is free.
-		$this->assertStringContainsString( 'Sledeći peškir je gratis', $html );
-		$this->assertStringContainsString( '<del>790 RSD</del> Gratis', $html );
+		$this->assertStringContainsString( 'Sledeći peškir je besplatan', $html );
+		$this->assertStringContainsString( '<del>790 RSD</del> Besplatno', $html );
 	}
 
 	public function test_a_gift_line_cannot_be_changed_but_can_be_swapped(): void {

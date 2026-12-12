@@ -462,7 +462,7 @@ final class Assets {
 				'bundleExtra'    => __( 'Dodato. U paketu je %d peškira', 'cosypaw' ),
 				/* translators: %s: formatted price the next towel adds, e.g. "790 RSD". */
 				'slotNext'       => __( '+ %s', 'cosypaw' ),
-				'slotFree'       => __( 'Gratis', 'cosypaw' ),
+				'slotFree'       => __( 'Besplatno', 'cosypaw' ),
 				'unitShort'      => __( 'kom', 'cosypaw' ),
 				'shipFree'       => __( 'Besplatna dostava', 'cosypaw' ),
 				/* translators: 1: formatted amount still missing, 2: formatted free-delivery threshold. */
@@ -473,7 +473,7 @@ final class Assets {
 				'addFailed'      => __( 'Dodavanje nije uspelo, pokušaj ponovo', 'cosypaw' ),
 				// The nudge to one more towel, once the package is full. One
 				// sentence per thing it earns, singular and plural.
-				'nudgeFree'      => __( 'Sledeći peškir je gratis, izaberi ga', 'cosypaw' ),
+				'nudgeFree'      => __( 'Sledeći peškir je besplatan, izaberi ga', 'cosypaw' ),
 				/* translators: %s: formatted price of the towel, e.g. "700 RSD". */
 				'nudgeShip1'     => __( 'Još 1 peškir za %s i dostava je besplatna', 'cosypaw' ),
 				/* translators: 1: number of towels (2 or more), 2: formatted price they add together. */

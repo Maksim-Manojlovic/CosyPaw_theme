@@ -15,7 +15,7 @@
  *
  * Every number in the panel is one the rest of the shop already states: the
  * lines are priced by WooCommerce through the same filters as the cart table
- * (so a gift reads "Gratis" and a package lists its towels), the package
+ * (so a gift reads "Besplatno" and a package lists its towels), the package
  * saving is BundlePricing's fee, the offer is Upsell's, the gift ladder is
  * BlackFriday's and the total is the pill's.
  *
@@ -595,7 +595,7 @@ final class MiniCart {
 		$towel = $offer['towel'] ?? null;
 
 		if ( null !== $towel && (int) $towel['price'] < 1 ) {
-			$title = __( 'Sledeći peškir je gratis', 'cosypaw' );
+			$title = __( 'Sledeći peškir je besplatan', 'cosypaw' );
 		} elseif ( null !== $towel ) {
 			/* translators: %s: formatted price of one more towel, e.g. "490 RSD". */
 			$title = sprintf( __( 'Sledeći peškir za %s', 'cosypaw' ), Catalog::format_price( (int) $towel['price'] ) );
@@ -619,7 +619,7 @@ final class MiniCart {
 				esc_url( (string) ( $motif['image_th'] ?? $motif['image_sm'] ?? '' ) ),
 				esc_html( (string) ( $motif['name'] ?? '' ) ),
 				$price < $full ? '<del>' . esc_html( Catalog::format_price( $full ) ) . '</del> ' : '',
-				esc_html( $price < 1 ? __( 'Gratis', 'cosypaw' ) : Catalog::format_price( $price ) ),
+				esc_html( $price < 1 ? __( 'Besplatno', 'cosypaw' ) : Catalog::format_price( $price ) ),
 				(int) $product_id,
 				esc_attr( sprintf( /* translators: %s: towel name. */ __( 'Dodaj u korpu: %s', 'cosypaw' ), (string) ( $motif['name'] ?? '' ) ) ),
 				esc_html__( '+ Dodaj', 'cosypaw' )

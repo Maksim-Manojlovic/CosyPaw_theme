@@ -185,7 +185,7 @@ final class Upsell {
 				'<td data-title="%1$s"><strong>%2$s</strong><small>%3$s</small></td>' .
 			'</tr>',
 			esc_html__( 'Sledeći peškir', 'cosypaw' ),
-			esc_html__( 'Gratis', 'cosypaw' ),
+			esc_html__( 'Besplatno', 'cosypaw' ),
 			esc_html__( 'Dodaj još jedan, ukupna cena ostaje ista.', 'cosypaw' )
 		);
 	}
@@ -464,7 +464,7 @@ final class Upsell {
 		$price = Catalog::format_price( $towel['price'] );
 
 		if ( $towel['price'] < 1 ) {
-			$copy = __( 'Još jedan peškir je gratis, ukupna cena se ne menja.', 'cosypaw' );
+			$copy = __( 'Još jedan peškir je besplatan, ukupna cena se ne menja.', 'cosypaw' );
 		} elseif ( $closes ) {
 			/* translators: %s: formatted price of one more towel, e.g. "490 RSD". */
 			$copy = sprintf( __( 'Još jedan peškir košta %s, a dostava je onda na nama.', 'cosypaw' ), $price );

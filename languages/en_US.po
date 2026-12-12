@@ -104,7 +104,7 @@ msgstr "Show all designs (%d)"
 msgid "Prikaži manje"
 msgstr "Show less"
 
-msgid "%1$d+%2$d GRATIS"
+msgid "%1$d+%2$d BESPLATNO"
 msgstr "%1$d+%2$d FREE"
 
 msgid "Dodato u korpu"
@@ -1439,7 +1439,7 @@ msgstr "Put %1$d towels in a bundle and save %2$s"
 msgid "Uz bilo koji jastuk dostava je besplatna."
 msgstr "Add any pillow and delivery is free."
 
-msgid "Sledeći peškir je gratis, izaberi ga"
+msgid "Sledeći peškir je besplatan, izaberi ga"
 msgstr "The next towel is free, pick it"
 
 msgid "Još 1 peškir za %s i dostava je besplatna"
@@ -1676,7 +1676,7 @@ msgstr "Package saving (%s)"
 msgid "Još 1 peškir za %s"
 msgstr "1 more towel for %s"
 
-msgid "Još 1 peškir gratis"
+msgid "Još 1 besplatan peškir"
 msgstr "1 more towel free"
 
 msgid "Još malo, pa povoljnije"
@@ -1688,13 +1688,13 @@ msgstr "One more towel costs %s, and then delivery is on us."
 msgid "Još jedan peškir košta %1$s umesto pune cene, pa uštediš %2$s."
 msgstr "One more towel costs %1$s instead of the full price, so you save %2$s."
 
-msgid "Još jedan peškir je gratis, ukupna cena se ne menja."
+msgid "Još jedan peškir je besplatan, ukupna cena se ne menja."
 msgstr "One more towel is free, the total does not change."
 
 msgid "Sledeći peškir"
 msgstr "Next towel"
 
-msgid "Gratis"
+msgid "Besplatno"
 msgstr "Free"
 
 msgid "Dodaj još jedan, ukupna cena ostaje ista."
@@ -1949,10 +1949,10 @@ msgstr "Teddy towel and the cloth set"
 msgid "Pokloni rastu sa korpom"
 msgstr "The bigger the cart, the bigger the gift"
 
-msgid "Uz porudžbinu od %s birate jedan poklon gratis, a dostava je besplatna."
+msgid "Uz porudžbinu od %s birate jedan besplatan poklon, a i dostava je besplatna."
 msgstr "With an order of %s you choose one free gift, and delivery is free."
 
-msgid "Uz porudžbinu od %s birate jedan poklon gratis."
+msgid "Uz porudžbinu od %s birate jedan besplatan poklon."
 msgstr "With an order of %s you choose one free gift."
 
 msgid "Akcija traje do %s, dok traju zalihe."
@@ -1964,10 +1964,10 @@ msgstr "Saving failed. Please try again."
 msgid "Akcija trenutno nije aktivna."
 msgstr "The offer is not running right now."
 
-msgid "Sačuvano: %1$s. Stiže gratis uz porudžbinu od %2$s."
+msgid "Sačuvano: %1$s. Stiže besplatno uz porudžbinu od %2$s."
 msgstr "Saved: %1$s. It comes free with an order from %2$s."
 
-msgid "Još %s i dobijaš prvi poklon: magičnu krpu gratis."
+msgid "Još %s i dobijaš prvi poklon: besplatnu magičnu krpu."
 msgstr "Another %s and you get the first gift: a free magic cloth."
 
 msgid "Magična krpa je vaša. Još %s do peškira Meda i besplatne dostave."
@@ -1988,10 +1988,10 @@ msgstr "A gift with %s"
 msgid "svaku porudžbinu"
 msgstr "every order"
 
-msgid "Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis, a dostava je besplatna."
+msgid "Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa. I dostava je besplatna."
 msgstr "With an order of %s you choose a Meda towel or a set of magic cloths for free, and delivery is free."
 
-msgid "Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis."
+msgid "Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa."
 msgstr "With an order of %s you choose a Meda towel or a set of magic cloths for free."
 
 msgid "Sledeći korak: izaberite peškire. Poklon se sam dodaje u korpu kad porudžbina pređe %s."
@@ -2030,7 +2030,7 @@ msgstr "One more: %s"
 msgid "Ukloni: %s"
 msgstr "Remove: %s"
 
-msgid "Sledeći peškir je gratis"
+msgid "Sledeći peškir je besplatan"
 msgstr "The next towel is free"
 
 msgid "Sledeći peškir za %s"
@@ -2086,4 +2086,19 @@ msgstr "Hand-sewn towels, Cuddle Puff pillows and gifts that warm the heart. Pic
 
 msgid "Kolekcije"
 msgstr "Collections"
+
+msgid "kad paket stigne"
+msgstr "when the parcel arrives"
+
+msgid "Isporuka 2–4 dana"
+msgstr "Delivery in 2–4 days"
+
+msgid "širom Srbije"
+msgstr "across Serbia"
+
+msgid "Bezbedna kupovina"
+msgstr "Safe shopping"
+
+msgid "bez unosa kartice"
+msgstr "no card needed"
 

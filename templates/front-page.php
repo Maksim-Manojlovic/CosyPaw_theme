@@ -53,7 +53,7 @@ $tagline = sprintf(
 
 /*
  * Every offer claim in the hero is derived from the package the bundle builder
- * opens on, never authored. Reprice the package in wp-admin and the "2+1 GRATIS"
+ * opens on, never authored. Reprice the package in wp-admin and the "2+1 BESPLATNO"
  * ribbon and the "plati 2" button stop making the promise rather than keep
  * making a false one — the same rule the package card follows, and the reason
  * `gratis` is computed rather than typed. See Catalog::gratis_count().
@@ -71,8 +71,8 @@ $hero_deal   = $hero_qty > 1 && $hero_gratis > 0 && $hero_pay > 0;
 $hero_ribbon = '';
 if ( $hero_deal ) {
 	$hero_ribbon = sprintf(
-		/* translators: 1: towels paid for, 2: towels given free, e.g. "2+1 GRATIS". */
-		__( '%1$d+%2$d GRATIS', 'cosypaw' ),
+		/* translators: 1: towels paid for, 2: towels given free, e.g. "2+1 BESPLATNO". */
+		__( '%1$d+%2$d BESPLATNO', 'cosypaw' ),
 		$hero_pay,
 		$hero_gratis
 	);

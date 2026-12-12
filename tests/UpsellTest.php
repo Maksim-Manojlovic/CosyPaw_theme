@@ -370,7 +370,7 @@ final class UpsellTest extends TestCase {
 
 		$this->assertStringContainsString( 'cosypaw-free-row', $markup );
 		$this->assertStringContainsString( 'Sledeći peškir', $markup );
-		$this->assertStringContainsString( 'Gratis', $markup );
+		$this->assertStringContainsString( 'Besplatno', $markup );
 	}
 
 	/**
@@ -447,7 +447,7 @@ final class UpsellTest extends TestCase {
 		$this->assertStringContainsString( 'cosypaw-upsell', $markup );
 		// Stated as free, never as "0 RSD" — and with the reason a shopper can
 		// check against the total beside it.
-		$this->assertStringContainsString( 'Još jedan peškir je gratis', $markup );
+		$this->assertStringContainsString( 'Još jedan peškir je besplatan', $markup );
 		$this->assertStringContainsString( 'ukupna cena se ne menja', $markup );
 	}
 

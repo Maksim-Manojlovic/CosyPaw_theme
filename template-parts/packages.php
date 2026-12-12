@@ -124,7 +124,7 @@ if ( ! $packages ) {
 								<?php
 								printf(
 									/* translators: 1: towels paid for, 2: towels given free. */
-									esc_html__( '%1$d+%2$d GRATIS', 'cosypaw' ),
+									esc_html__( '%1$d+%2$d BESPLATNO', 'cosypaw' ),
 									(int) $pkg['qty'] - (int) $pkg['gratis'],
 									(int) $pkg['gratis']
 								);

@@ -104,7 +104,7 @@ msgstr "Показать все мотивы (%d)"
 msgid "Prikaži manje"
 msgstr "Свернуть"
 
-msgid "%1$d+%2$d GRATIS"
+msgid "%1$d+%2$d BESPLATNO"
 msgstr "%1$d+%2$d В ПОДАРОК"
 
 msgid "Dodato u korpu"
@@ -1439,7 +1439,7 @@ msgstr "Собери набор из полотенец (%1$d шт.) и сэко
 msgid "Uz bilo koji jastuk dostava je besplatna."
 msgstr "С любой подушкой доставка бесплатная."
 
-msgid "Sledeći peškir je gratis, izaberi ga"
+msgid "Sledeći peškir je besplatan, izaberi ga"
 msgstr "Следующее полотенце бесплатно, выбери его"
 
 msgid "Još 1 peškir za %s i dostava je besplatna"
@@ -1676,7 +1676,7 @@ msgstr "Скидка за наборы (%s)"
 msgid "Još 1 peškir za %s"
 msgstr "Ещё 1 полотенце за %s"
 
-msgid "Još 1 peškir gratis"
+msgid "Još 1 besplatan peškir"
 msgstr "Ещё 1 полотенце бесплатно"
 
 msgid "Još malo, pa povoljnije"
@@ -1688,13 +1688,13 @@ msgstr "Ещё одно полотенце стоит %s, и тогда дост
 msgid "Još jedan peškir košta %1$s umesto pune cene, pa uštediš %2$s."
 msgstr "Ещё одно полотенце стоит %1$s вместо полной цены, экономия %2$s."
 
-msgid "Još jedan peškir je gratis, ukupna cena se ne menja."
+msgid "Još jedan peškir je besplatan, ukupna cena se ne menja."
 msgstr "Ещё одно полотенце бесплатно, сумма не изменится."
 
 msgid "Sledeći peškir"
 msgstr "Следующее полотенце"
 
-msgid "Gratis"
+msgid "Besplatno"
 msgstr "Бесплатно"
 
 msgid "Dodaj još jedan, ukupna cena ostaje ista."
@@ -1949,10 +1949,10 @@ msgstr "Полотенце «Мишка» и набор салфеток"
 msgid "Pokloni rastu sa korpom"
 msgstr "Чем больше корзина, тем больше подарок"
 
-msgid "Uz porudžbinu od %s birate jedan poklon gratis, a dostava je besplatna."
+msgid "Uz porudžbinu od %s birate jedan besplatan poklon, a i dostava je besplatna."
 msgstr "При заказе от %s вы выбираете один подарок бесплатно, и доставка тоже бесплатная."
 
-msgid "Uz porudžbinu od %s birate jedan poklon gratis."
+msgid "Uz porudžbinu od %s birate jedan besplatan poklon."
 msgstr "При заказе от %s вы выбираете один подарок бесплатно."
 
 msgid "Akcija traje do %s, dok traju zalihe."
@@ -1964,10 +1964,10 @@ msgstr "Не удалось сохранить. Попробуйте ещё ра
 msgid "Akcija trenutno nije aktivna."
 msgstr "Акция сейчас не действует."
 
-msgid "Sačuvano: %1$s. Stiže gratis uz porudžbinu od %2$s."
+msgid "Sačuvano: %1$s. Stiže besplatno uz porudžbinu od %2$s."
 msgstr "Сохранено: %1$s. Придёт бесплатно к заказу от %2$s."
 
-msgid "Još %s i dobijaš prvi poklon: magičnu krpu gratis."
+msgid "Još %s i dobijaš prvi poklon: besplatnu magičnu krpu."
 msgstr "Ещё %s, и ты получишь первый подарок: волшебную салфетку бесплатно."
 
 msgid "Magična krpa je vaša. Još %s do peškira Meda i besplatne dostave."
@@ -1988,10 +1988,10 @@ msgstr "Подарок к %s"
 msgid "svaku porudžbinu"
 msgstr "каждому заказу"
 
-msgid "Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis, a dostava je besplatna."
+msgid "Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa. I dostava je besplatna."
 msgstr "При заказе от %s вы выбираете полотенце «Мишка» или набор волшебных салфеток бесплатно, и доставка тоже бесплатная."
 
-msgid "Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis."
+msgid "Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa."
 msgstr "При заказе от %s вы выбираете полотенце «Мишка» или набор волшебных салфеток бесплатно."
 
 msgid "Sledeći korak: izaberite peškire. Poklon se sam dodaje u korpu kad porudžbina pređe %s."
@@ -2030,7 +2030,7 @@ msgstr "Ещё одно: %s"
 msgid "Ukloni: %s"
 msgstr "Удалить: %s"
 
-msgid "Sledeći peškir je gratis"
+msgid "Sledeći peškir je besplatan"
 msgstr "Следующее полотенце бесплатно"
 
 msgid "Sledeći peškir za %s"
@@ -2086,6 +2086,21 @@ msgstr "Полотенца ручной работы, подушки Cuddle Puff
 
 msgid "Kolekcije"
 msgstr "Коллекции"
+
+msgid "kad paket stigne"
+msgstr "когда посылка придёт"
+
+msgid "Isporuka 2–4 dana"
+msgstr "Доставка за 2–4 дня"
+
+msgid "širom Srbije"
+msgstr "по всей Сербии"
+
+msgid "Bezbedna kupovina"
+msgstr "Безопасная покупка"
+
+msgid "bez unosa kartice"
+msgstr "без ввода карты"
 
 msgid "Nothing found."
 msgstr "Ничего не найдено."

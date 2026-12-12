@@ -53,7 +53,7 @@ $sr_source = array(
 	'Kupi'                                                                                    => array( 'Buy', 'Купить' ),
 	'Prikaži sve peškire (%d)'                                                              => array( 'Show all designs (%d)', 'Показать все мотивы (%d)' ),
 	'Prikaži manje'                                                                           => array( 'Show less', 'Свернуть' ),
-	'%1$d+%2$d GRATIS'                                                                        => array( '%1$d+%2$d FREE', '%1$d+%2$d В ПОДАРОК' ),
+	'%1$d+%2$d BESPLATNO'                                                                        => array( '%1$d+%2$d FREE', '%1$d+%2$d В ПОДАРОК' ),
 	'Dodato u korpu'                                                                          => array( 'Added to cart', 'Добавлено в корзину' ),
 	'Dodato'                                                                                  => array( 'Added', 'Добавлено' ),
 	'Rezultati za „%s”'                                                                       => array( 'Results for “%s”', 'Результаты по запросу «%s»' ),
@@ -541,7 +541,7 @@ $sr_source = array(
 	// The mini cart's pillow row.
 	'Uz bilo koji jastuk dostava je besplatna.' => array( 'Add any pillow and delivery is free.', 'С любой подушкой доставка бесплатная.' ),
 	// The nudge to one more towel, once the builder's package is full.
-	'Sledeći peškir je gratis, izaberi ga' => array( 'The next towel is free, pick it', 'Следующее полотенце бесплатно, выбери его' ),
+	'Sledeći peškir je besplatan, izaberi ga' => array( 'The next towel is free, pick it', 'Следующее полотенце бесплатно, выбери его' ),
 	'Još 1 peškir za %s i dostava je besplatna' => array( 'One more towel for %s and delivery is free', 'Ещё 1 полотенце за %s, и доставка бесплатная' ),
 	'Još %1$d peškira za %2$s i dostava je besplatna' => array( '%1$d more towels for %2$s and delivery is free', 'Ещё %1$d полотенца за %2$s, и доставка бесплатная' ),
 	'Još 1 peškir za %s: besplatna dostava i veći poklon' => array( 'One more towel for %s: free delivery and a bigger gift', 'Ещё 1 полотенце за %s: бесплатная доставка и подарок побольше' ),
@@ -630,7 +630,7 @@ $sr_source = array(
 	// numbers are placeholders because they are derived from the package the
 	// builder opens on, not written into the copy.
 	'Ručno rađeni dečiji peškiri sa alkom za kačenje. Imamo ih u %d oblika.' => array( 'Handmade children’s towels with a hanging loop. We have %d shapes.', 'Детские полотенца ручной работы с петелькой. Форм в наличии: %d.' ),
-	'%1$d+%2$d GRATIS'                                                                        => array( '%1$d+%2$d FREE', '%1$d+%2$d В ПОДАРОК' ),
+	'%1$d+%2$d BESPLATNO'                                                                        => array( '%1$d+%2$d FREE', '%1$d+%2$d В ПОДАРОК' ),
 	'besplatna dostava'                                                                       => array( 'free shipping', 'бесплатная доставка' ),
 	'Uzmi %1$d, plati %2$d'                                                                   => array( 'Take %1$d, pay for %2$d', 'Возьми %1$d, заплати за %2$d' ),
 	'ili pogledaj svih %d peškira'                                                          => array( 'or see all %d towels', 'или посмотри все %d полотенец' ),
@@ -638,15 +638,15 @@ $sr_source = array(
 	'Ušteda na paketima'                                                                      => array( 'Package saving', 'Скидка за наборы' ),
 	'Ušteda na paketima (%s)'                                                                 => array( 'Package saving (%s)', 'Скидка за наборы (%s)' ),
 	'Još 1 peškir za %s'                                                                    => array( '1 more towel for %s', 'Ещё 1 полотенце за %s' ),
-	'Još 1 peškir gratis'                                                                   => array( '1 more towel free', 'Ещё 1 полотенце бесплатно' ),
+	'Još 1 besplatan peškir'                                                                   => array( '1 more towel free', 'Ещё 1 полотенце бесплатно' ),
 
 	// Package offer on the cart, the checkout and the thank-you page (Theme\Upsell).
 	'Još malo, pa povoljnije'                                                                 => array( 'A little more, a little cheaper', 'Ещё немного — и выгоднее' ),
 	'Još jedan peškir košta %s, a dostava je onda na nama.' => array( 'One more towel costs %s, and then delivery is on us.', 'Ещё одно полотенце стоит %s, и тогда доставка за наш счёт.' ),
 	'Još jedan peškir košta %1$s umesto pune cene, pa uštediš %2$s.' => array( 'One more towel costs %1$s instead of the full price, so you save %2$s.', 'Ещё одно полотенце стоит %1$s вместо полной цены, экономия %2$s.' ),
-	'Još jedan peškir je gratis, ukupna cena se ne menja.' => array( 'One more towel is free, the total does not change.', 'Ещё одно полотенце бесплатно, сумма не изменится.' ),
+	'Još jedan peškir je besplatan, ukupna cena se ne menja.' => array( 'One more towel is free, the total does not change.', 'Ещё одно полотенце бесплатно, сумма не изменится.' ),
 	'Sledeći peškir'                                                                        => array( 'Next towel', 'Следующее полотенце' ),
-	'Gratis'                                                                                  => array( 'Free', 'Бесплатно' ),
+	'Besplatno'                                                                                  => array( 'Free', 'Бесплатно' ),
 	'Dodaj još jedan, ukupna cena ostaje ista.' => array( 'Add one more, the total stays the same.', 'Добавь ещё одно, сумма останется прежней.' ),
 	'Dodaj'                                                                                   => array( 'Add', 'Добавить' ),
 	'Prethodni peškiri'                                                                     => array( 'Previous towels', 'Предыдущие полотенца' ),
@@ -746,21 +746,21 @@ $sr_source = array(
 	'Peškir Meda i set krpa'                                                                  => array( 'Teddy towel and the cloth set', 'Полотенце «Мишка» и набор салфеток' ),
 	'Pokloni rastu sa korpom'                                                                 => array( 'The bigger the cart, the bigger the gift', 'Чем больше корзина, тем больше подарок' ),
 	'od %s'                                                                                   => array( 'from %s', 'от %s' ),
-	'Uz porudžbinu od %s birate jedan poklon gratis, a dostava je besplatna.' => array( 'With an order of %s you choose one free gift, and delivery is free.', 'При заказе от %s вы выбираете один подарок бесплатно, и доставка тоже бесплатная.' ),
-	'Uz porudžbinu od %s birate jedan poklon gratis.' => array( 'With an order of %s you choose one free gift.', 'При заказе от %s вы выбираете один подарок бесплатно.' ),
+	'Uz porudžbinu od %s birate jedan besplatan poklon, a i dostava je besplatna.' => array( 'With an order of %s you choose one free gift, and delivery is free.', 'При заказе от %s вы выбираете один подарок бесплатно, и доставка тоже бесплатная.' ),
+	'Uz porudžbinu od %s birate jedan besplatan poklon.' => array( 'With an order of %s you choose one free gift.', 'При заказе от %s вы выбираете один подарок бесплатно.' ),
 	'Akcija traje do %s, dok traju zalihe.'                                                   => array( 'Offer runs until %s, while stocks last.', 'Акция действует до %s, пока есть в наличии.' ),
 	'Čuvanje nije uspelo. Pokušajte ponovo.' => array( 'Saving failed. Please try again.', 'Не удалось сохранить. Попробуйте ещё раз.' ),
 	'Akcija trenutno nije aktivna.'                                                           => array( 'The offer is not running right now.', 'Акция сейчас не действует.' ),
-	'Sačuvano: %1$s. Stiže gratis uz porudžbinu od %2$s.'                                     => array( 'Saved: %1$s. It comes free with an order from %2$s.', 'Сохранено: %1$s. Придёт бесплатно к заказу от %2$s.' ),
-	'Još %s i dobijaš prvi poklon: magičnu krpu gratis.' => array( 'Another %s and you get the first gift: a free magic cloth.', 'Ещё %s, и ты получишь первый подарок: волшебную салфетку бесплатно.' ),
+	'Sačuvano: %1$s. Stiže besplatno uz porudžbinu od %2$s.'                                     => array( 'Saved: %1$s. It comes free with an order from %2$s.', 'Сохранено: %1$s. Придёт бесплатно к заказу от %2$s.' ),
+	'Još %s i dobijaš prvi poklon: besplatnu magičnu krpu.' => array( 'Another %s and you get the first gift: a free magic cloth.', 'Ещё %s, и ты получишь первый подарок: волшебную салфетку бесплатно.' ),
 	'Magična krpa je vaša. Još %s do peškira Meda i besplatne dostave.'                       => array( 'The magic cloth is yours. %s more to the Teddy towel and free delivery.', 'Волшебная салфетка ваша. Ещё %s до полотенца «Мишка» и бесплатной доставки.' ),
 	'Magična krpa je vaša. Još %s do peškira Meda.'                                           => array( 'The magic cloth is yours. %s more to the Teddy towel.', 'Волшебная салфетка ваша. Ещё %s до полотенца «Мишка».' ),
 	'Vaš poklon: %1$s. Još %2$s i dobijate i peškir Meda i set magičnih krpa.'                => array( 'Your gift: %1$s. %2$s more and you get both the Teddy towel and the cloth set.', 'Ваш подарок: %1$s. Ещё %2$s — и вы получите и полотенце «Мишка», и набор салфеток.' ),
 	'Crni petak · do %s'                                                                      => array( 'Black Friday · until %s', 'Чёрная пятница · до %s' ),
 	'Poklon uz %s'                                                                            => array( 'A gift with %s', 'Подарок к %s' ),
 	'svaku porudžbinu'                                                                        => array( 'every order', 'каждому заказу' ),
-	'Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis, a dostava je besplatna.' => array( 'With an order of %s you choose a Meda towel or a set of magic cloths for free, and delivery is free.', 'При заказе от %s вы выбираете полотенце «Мишка» или набор волшебных салфеток бесплатно, и доставка тоже бесплатная.' ),
-	'Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis.' => array( 'With an order of %s you choose a Meda towel or a set of magic cloths for free.', 'При заказе от %s вы выбираете полотенце «Мишка» или набор волшебных салфеток бесплатно.' ),
+	'Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa. I dostava je besplatna.' => array( 'With an order of %s you choose a Meda towel or a set of magic cloths for free, and delivery is free.', 'При заказе от %s вы выбираете полотенце «Мишка» или набор волшебных салфеток бесплатно, и доставка тоже бесплатная.' ),
+	'Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa.' => array( 'With an order of %s you choose a Meda towel or a set of magic cloths for free.', 'При заказе от %s вы выбираете полотенце «Мишка» или набор волшебных салфеток бесплатно.' ),
 	'Sledeći korak: izaberite peškire. Poklon se sam dodaje u korpu kad porudžbina pređe %s.' => array( 'Next step: choose your towels. The gift is added to the cart by itself once the order passes %s.', 'Следующий шаг: выберите полотенца. Подарок сам добавится в корзину, когда заказ превысит %s.' ),
 	// Mini cart (Theme\MiniCart).
 	'Učitavam korpu…'                                                                         => array( 'Loading your cart…', 'Загружаю корзину…' ),
@@ -774,7 +774,7 @@ $sr_source = array(
 	'Jedan manje: %s'                                                                         => array( 'One fewer: %s', 'На одно меньше: %s' ),
 	'Još jedan: %s'                                                                           => array( 'One more: %s', 'Ещё одно: %s' ),
 	'Ukloni: %s'                                                                              => array( 'Remove: %s', 'Удалить: %s' ),
-	'Sledeći peškir je gratis'                                                                => array( 'The next towel is free', 'Следующее полотенце бесплатно' ),
+	'Sledeći peškir je besplatan'                                                                => array( 'The next towel is free', 'Следующее полотенце бесплатно' ),
 	'Sledeći peškir za %s'                                                                    => array( 'The next towel for %s', 'Следующее полотенце за %s' ),
 	'Dodajte još'                                                                             => array( 'Add more', 'Добавьте ещё' ),
 	'Dodaj u korpu: %s'                                                                       => array( 'Add to cart: %s', 'В корзину: %s' ),
@@ -794,6 +794,12 @@ $sr_source = array(
 	// The shop page (Theme\ShopLoop).
 	'Ručno šiveni peškiri, Cuddle Puff jastuci i pokloni koji greju. Izaberite kolekciju ili pogledajte sve.' => array( 'Hand-sewn towels, Cuddle Puff pillows and gifts that warm the heart. Pick a collection or browse them all.', 'Полотенца ручной работы, подушки Cuddle Puff и подарки, которые согревают. Выберите коллекцию или смотрите всё.' ),
 	'Kolekcije'                                                                               => array( 'Collections', 'Коллекции' ),
+	// The badges above "Naručite" (Theme\CheckoutAssurance).
+	'kad paket stigne'                                                                        => array( 'when the parcel arrives', 'когда посылка придёт' ),
+	'Isporuka 2–4 dana'                                                                       => array( 'Delivery in 2–4 days', 'Доставка за 2–4 дня' ),
+	'širom Srbije'                                                                            => array( 'across Serbia', 'по всей Сербии' ),
+	'Bezbedna kupovina'                                                                       => array( 'Safe shopping', 'Безопасная покупка' ),
+	'bez unosa kartice'                                                                       => array( 'no card needed', 'без ввода карты' ),
 );
 
 // English-source msgid => [ serbian, russian ].

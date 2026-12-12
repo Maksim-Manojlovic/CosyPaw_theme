@@ -794,7 +794,7 @@ final class BlackFriday {
 				'colour'  => $choice['colour'],
 				'message' => sprintf(
 					/* translators: 1: the gift, e.g. "Peškir Meda, roze", 2: formatted order value, e.g. "2.500 RSD". */
-					__( 'Sačuvano: %1$s. Stiže gratis uz porudžbinu od %2$s.', 'cosypaw' ),
+					__( 'Sačuvano: %1$s. Stiže besplatno uz porudžbinu od %2$s.', 'cosypaw' ),
 					$name,
 					Catalog::format_price( self::TIERS[ self::CHOICE_TIER ] )
 				),
@@ -803,7 +803,7 @@ final class BlackFriday {
 	}
 
 	/**
-	 * "Gratis", with what the gift would have cost struck through.
+	 * "Besplatno", with what the gift would have cost struck through.
 	 *
 	 * @param string              $html Price HTML.
 	 * @param array<string,mixed> $item Cart item.
@@ -819,7 +819,7 @@ final class BlackFriday {
 		return sprintf(
 			'%1$s<strong class="gift-line__free">%2$s</strong>',
 			$value > 0 ? '<del>' . esc_html( Catalog::format_price( $value ) ) . '</del> ' : '',
-			esc_html__( 'Gratis', 'cosypaw' )
+			esc_html__( 'Besplatno', 'cosypaw' )
 		);
 	}
 
@@ -913,7 +913,7 @@ final class BlackFriday {
 		$order_item->add_meta_data( self::ORDER_META, (string) $values[ self::ITEM_KEY ], true );
 		// Stored in the shop's own language, like every other order note: it
 		// is read by whoever packs the order, not by the shopper's locale.
-		$order_item->add_meta_data( 'Poklon', 'Crni petak, gratis', true );
+		$order_item->add_meta_data( 'Poklon', 'Crni petak, besplatno', true );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -1116,7 +1116,7 @@ final class BlackFriday {
 		switch ( $tier ) {
 			case 0:
 				/* translators: %s: formatted amount still to spend, e.g. "520 RSD". */
-				return sprintf( __( 'Još %s i dobijaš prvi poklon: magičnu krpu gratis.', 'cosypaw' ), $gap );
+				return sprintf( __( 'Još %s i dobijaš prvi poklon: besplatnu magičnu krpu.', 'cosypaw' ), $gap );
 
 			case 1:
 				return self::free_delivery_at_choice()
@@ -1229,9 +1229,9 @@ final class BlackFriday {
 
 		$lead = self::free_delivery_at_choice()
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			? __( 'Uz porudžbinu od %s birate jedan poklon gratis, a dostava je besplatna.', 'cosypaw' )
+			? __( 'Uz porudžbinu od %s birate jedan besplatan poklon, a i dostava je besplatna.', 'cosypaw' )
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			: __( 'Uz porudžbinu od %s birate jedan poklon gratis.', 'cosypaw' );
+			: __( 'Uz porudžbinu od %s birate jedan besplatan poklon.', 'cosypaw' );
 
 		$launcher = $on_till ? '' : sprintf(
 			'<button type="button" class="gift-fab" data-gift-open data-gift-fab>' .
@@ -1388,7 +1388,7 @@ final class BlackFriday {
 			esc_attr( __( $first['alt'], 'cosypaw' ) ),
 			esc_html__( 'Peškir Meda', 'cosypaw' ),
 			$value > 0 ? '<del>' . esc_html( Catalog::format_price( $value ) ) . '</del> ' : '',
-			esc_html__( 'Gratis', 'cosypaw' ),
+			esc_html__( 'Besplatno', 'cosypaw' ),
 			esc_html__( 'Boja peškira', 'cosypaw' ),
 			$dots,
 			esc_html__( 'Izaberite peškir', 'cosypaw' )
@@ -1429,7 +1429,7 @@ final class BlackFriday {
 			$photos,
 			esc_html__( 'Set od 2 magične krpe', 'cosypaw' ),
 			(int) $row['price'] > 0 ? '<del>' . esc_html( Catalog::format_price( (int) $row['price'] ) ) . '</del> ' : '',
-			esc_html__( 'Gratis', 'cosypaw' ),
+			esc_html__( 'Besplatno', 'cosypaw' ),
 			esc_html__( 'Kruška i Avokado', 'cosypaw' ),
 			esc_html__( 'Izaberite krpe', 'cosypaw' )
 		);
@@ -1506,9 +1506,9 @@ final class BlackFriday {
 
 		$lead = self::free_delivery_at_choice()
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			? __( 'Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis, a dostava je besplatna.', 'cosypaw' )
+			? __( 'Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa. I dostava je besplatna.', 'cosypaw' )
 			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			: __( 'Uz porudžbinu od %s birate peškir Meda ili set magičnih krpa gratis.', 'cosypaw' );
+			: __( 'Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa.', 'cosypaw' );
 
 		$end = ( new \DateTimeImmutable( self::END, new \DateTimeZone( self::TIMEZONE ) ) )->format( 'j.n.' );
 
@@ -1551,7 +1551,7 @@ final class BlackFriday {
 	}
 
 	/**
-	 * One gift in the phone hero: photograph(s), name, struck price, "Gratis".
+	 * One gift in the phone hero: photograph(s), name, struck price, "Besplatno".
 	 *
 	 * @param array<int,string> $images Image URLs.
 	 * @param string            $name   Gift name.
@@ -1569,7 +1569,7 @@ final class BlackFriday {
 			$imgs,
 			esc_html( $name ),
 			$value > 0 ? '<del>' . esc_html( Catalog::format_price( $value ) ) . '</del> ' : '',
-			esc_html__( 'Gratis', 'cosypaw' )
+			esc_html__( 'Besplatno', 'cosypaw' )
 		);
 	}
 

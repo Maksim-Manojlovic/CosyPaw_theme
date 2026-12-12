@@ -269,6 +269,13 @@ final class Bootstrap {
 	private ?MiniCart $mini_cart = null;
 
 	/**
+	 * Badges above the checkout's "Naručite" (WooCommerce only).
+	 *
+	 * @var CheckoutAssurance|null
+	 */
+	private ?CheckoutAssurance $checkout_assurance = null;
+
+	/**
 	 * Constructor — builds and injects every sub-module.
 	 *
 	 * @param string $text_domain Theme text domain.
@@ -379,6 +386,9 @@ final class Bootstrap {
 			$this->reviews = new Reviews();
 
 			$this->meta_pixel = new MetaPixel();
+
+			// How paying and delivery work, once more, right above "Naručite".
+			$this->checkout_assurance = new CheckoutAssurance();
 		} else {
 			$this->register_missing_woocommerce_notice();
 		}

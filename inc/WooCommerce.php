@@ -724,7 +724,7 @@ final class WooCommerce {
 	 * Catalog derives the pill from its seed prices; inject_ids() has since
 	 * replaced them with what the shop charges, and the claim has to move with
 	 * them. A package under the threshold says nothing rather than promising
-	 * delivery the cart will bill for at checkout — the same rule "2+1 GRATIS"
+	 * delivery the cart will bill for at checkout — the same rule "2+1 BESPLATNO"
 	 * follows in derive_package_savings().
 	 *
 	 * @param array<int,array<string,mixed>> $packages Packages, prices already injected.
@@ -787,7 +787,7 @@ final class WooCommerce {
 			// price rise. Drop both rather than print a negative discount.
 			$row['old'] = $is_deal ? $full : null;
 
-			// Same reasoning as the struck price: the "2+1 GRATIS" line has to
+			// Same reasoning as the struck price: the "2+1 BESPLATNO" line has to
 			// come off what the shop charges today, or it keeps promising a
 			// free towel the moment someone nudges the bundle price up.
 			$row['gratis'] = Catalog::gratis_count( $qty, $price, $unit );
@@ -1024,7 +1024,7 @@ final class WooCommerce {
 	/**
 	 * The package offer, printed as a row per bundle.
 	 *
-	 * The shop's argument is on every other page — "2+1 GRATIS", free shipping
+	 * The shop's argument is on every other page — "2+1 BESPLATNO", free shipping
 	 * over the threshold, the per-piece price falling with each towel — and the
 	 * product page was the one place making none of it. The numbers come from
 	 * the catalogue, which reads the live WooCommerce prices, so a reprice
@@ -1058,7 +1058,7 @@ final class WooCommerce {
 			if ( $gratis > 0 ) {
 				$tags[] = sprintf(
 					/* translators: 1: towels paid for, 2: towels given free. */
-					__( '%1$d+%2$d GRATIS', 'cosypaw' ),
+					__( '%1$d+%2$d BESPLATNO', 'cosypaw' ),
 					(int) $package['qty'] - $gratis,
 					$gratis
 				);

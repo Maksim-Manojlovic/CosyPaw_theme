@@ -1896,6 +1896,53 @@
 	color: var(--ink);
 }
 
+/* Three badges right above "Naručite" (CheckoutAssurance). Three across even
+   on a 320px phone: each line is two short words, so a column of ~90px holds
+   it in two lines and the row stays one glance tall. */
+.checkout-assurance {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 6px;
+	margin: 14px 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.checkout-assurance__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 10px 4px 9px;
+	background: #fff;
+	border-radius: var(--radius-sm);
+	text-align: center;
+	line-height: 1.2;
+}
+
+.checkout-assurance__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	margin-bottom: 4px;
+	border-radius: 50%;
+	background: var(--sagelt);
+	color: var(--sage);
+}
+
+.checkout-assurance__title {
+	font-size: 13px;
+	font-weight: 800;
+	color: var(--ink);
+}
+
+.checkout-assurance__text {
+	font-size: 12px;
+	color: var(--muted);
+}
+
 /* One country (CheckoutSetup::serbia_only()): WooCommerce 11 prints it as a
    select with that one option (older versions as text with a hidden input),
    and the row only took up space. Hidden while there is no second option; the

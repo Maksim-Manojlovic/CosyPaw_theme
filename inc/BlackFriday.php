@@ -1,19 +1,21 @@
 <?php
 /**
- * BlackFriday — "Crni petak": a gift in the cart that grows with the order.
+ * BlackFriday — "Crni petak", now the New Year offer: a gift in the cart.
  *
- * Three steps, measured on the same number free delivery is measured on
+ * One step, measured on the same number free delivery is measured on
  * (BundlePricing::payable_total(): line items, less coupons, less the package
  * saving), so the gift and the delivery can never disagree about one cart:
  *
  *   from 1.490 RSD  one magična krpica (the price of the 2+1 package, so the
- *                   shop's most common order already earns something);
- *   from 2.500 RSD  a Meda towel in a colour of the shopper's choice, OR the
- *                   set of two cloths — picked in the popup — plus free delivery;
- *   from 3.500 RSD  the Meda towel AND the set of two cloths.
+ *                   shop's most common order earns it).
  *
- * Each step replaces the one below it rather than adding to it, so the most a
- * cart can carry is one towel and one set.
+ * It used to be three steps (1.490 / 2.500 / 3.500, with a towel-or-cloths
+ * pick at the second), and the bar, the popup and the cart each quoted a
+ * different one of them. The ad traffic of December 2026 read that as three
+ * different offers, so the offer is one amount now, quoted everywhere from
+ * TIERS[1]. gifts() still knows the higher steps — it is pure and takes the
+ * step as an argument — so bringing them back is a change to TIERS and to the
+ * copy, not to the cart logic.
  *
  * The gifts are real cart lines at a price of zero, flagged with ITEM_KEY.
  * Being real products they reduce stock when the order is placed, show on the
@@ -72,20 +74,14 @@ final class BlackFriday {
 	/**
 	 * Step => least the order has to be worth for it (RSD).
 	 *
-	 * Step 1 is the 2+1 package's price on purpose; step 2 was the free-delivery
-	 * threshold when the promotion was printed, and stays 2.500 after the bar
-	 * moved to 2.980: it is a promise already made. (The popup only adds "and
-	 * delivery is free" while the bar is at or below step 2 — see
-	 * free_delivery_at_choice().) Neither is read from those sources: a reprice of the
-	 * package or a move of the delivery bar must not silently move a promise
-	 * printed in a popup, so a change here is a decision of its own.
+	 * Step 1 is the 2+1 package's price on purpose. It is not read from the
+	 * package: a reprice must not silently move a promise printed in the
+	 * announcement bar, so a change here is a decision of its own.
 	 *
 	 * @var array<int,int>
 	 */
 	public const TIERS = array(
 		1 => 1490,
-		2 => 2500,
-		3 => 3500,
 	);
 
 	/**
@@ -279,7 +275,7 @@ final class BlackFriday {
 		$settings[] = array(
 			'title' => __( 'Novogodišnja akcija', 'cosypaw' ),
 			'type'  => 'title',
-			'desc'  => __( 'Pokloni uz porudžbinu od 1.490, 2.500 i 3.500 RSD. Akcija traje dok je ovde ne ugasite.', 'cosypaw' ),
+			'desc'  => __( 'Magična krpa na poklon uz porudžbinu od 1.490 RSD. Akcija traje dok je ovde ne ugasite.', 'cosypaw' ),
 			'id'    => 'cosypaw_black_friday',
 		);
 		$settings[] = array(
@@ -789,7 +785,7 @@ final class BlackFriday {
 					/* translators: 1: the gift, e.g. "Peškir Meda, roze", 2: formatted order value, e.g. "2.500 RSD". */
 					__( 'Sačuvano: %1$s. Stiže besplatno uz porudžbinu od %2$s.', 'cosypaw' ),
 					$name,
-					Catalog::format_price( self::TIERS[ self::CHOICE_TIER ] )
+					Catalog::format_price( self::TIERS[ self::CHOICE_TIER ] ?? self::TIERS[1] )
 				),
 			)
 		);
@@ -980,31 +976,37 @@ final class BlackFriday {
 			}
 		}
 
-		$steps = '';
+		// One step is a sentence and a bar. The column of amounts under the bar
+		// and the "pick a gift" button only mean something with a pick to make.
+		$steps  = '';
+		$button = '';
 
-		foreach ( $this->step_labels() as $step => $label ) {
-			$steps .= sprintf(
-				'<li class="gift-ladder__step%1$s"><strong>%2$s</strong><span>%3$s</span></li>',
-				$step <= $tier ? ' is-reached' : '',
-				esc_html( Catalog::format_price( self::TIERS[ $step ] ) ),
-				esc_html( $label )
+		if ( self::has_choice() ) {
+			foreach ( $this->step_labels() as $step => $label ) {
+				$steps .= sprintf(
+					'<li class="gift-ladder__step%1$s"><strong>%2$s</strong><span>%3$s</span></li>',
+					$step <= $tier ? ' is-reached' : '',
+					esc_html( Catalog::format_price( self::TIERS[ $step ] ) ),
+					esc_html( $label )
+				);
+			}
+
+			$steps  = '<ol class="gift-ladder__steps">' . $steps . '</ol>';
+			$button = sprintf(
+				'<button type="button" class="gift-ladder__change" data-gift-open>%s</button>',
+				$tier >= self::CHOICE_TIER ? esc_html__( 'Promeni poklon', 'cosypaw' ) : esc_html__( 'Izaberite poklon', 'cosypaw' )
 			);
 		}
-
-		$button = sprintf(
-			'<button type="button" class="gift-ladder__change" data-gift-open>%s</button>',
-			$tier >= self::CHOICE_TIER ? esc_html__( 'Promeni poklon', 'cosypaw' ) : esc_html__( 'Izaberite poklon', 'cosypaw' )
-		);
 
 		return sprintf(
 			'<section class="gift-ladder%6$s" aria-labelledby="gift-ladder-title">' .
 				'<p class="gift-ladder__eyebrow" id="gift-ladder-title">%1$s</p>' .
 				'<p class="gift-ladder__status">%2$s</p>' .
 				'<span class="gift-ladder__bar" aria-hidden="true"><span class="gift-ladder__fill" style="width:%3$s%%"></span></span>' .
-				'<ol class="gift-ladder__steps">%4$s</ol>' .
+				'%4$s' .
 				'%5$s' .
 			'</section>',
-			esc_html__( 'Novogodišnji pokloni uz porudžbinu', 'cosypaw' ),
+			esc_html( self::has_choice() ? __( 'Novogodišnji pokloni uz porudžbinu', 'cosypaw' ) : __( 'Novogodišnji poklon uz porudžbinu', 'cosypaw' ) ),
 			esc_html( $this->status( $tier, $amount, $gifts ) ),
 			esc_attr( (string) self::progress( $amount ) ),
 			$steps,
@@ -1106,6 +1108,13 @@ final class BlackFriday {
 	private function status( int $tier, float $amount, array $gifts ): string {
 		$gap = Catalog::format_price( self::gap( $amount ) );
 
+		if ( ! self::has_choice() ) {
+			return 0 === $tier
+				/* translators: %s: formatted amount still to spend, e.g. "520 RSD". */
+				? sprintf( __( 'Još %s i dobijaš poklon: besplatnu magičnu krpu.', 'cosypaw' ), $gap )
+				: __( 'Magična krpa je vaša, stiže besplatno uz porudžbinu.', 'cosypaw' );
+		}
+
 		switch ( $tier ) {
 			case 0:
 				/* translators: %s: formatted amount still to spend, e.g. "520 RSD". */
@@ -1153,9 +1162,40 @@ final class BlackFriday {
 	 * @return bool
 	 */
 	private static function free_delivery_at_choice(): bool {
+		if ( ! self::has_choice() ) {
+			return false;
+		}
+
 		$min = Catalog::free_shipping_min();
 
 		return $min > 0 && $min <= self::TIERS[ self::CHOICE_TIER ];
+	}
+
+	/**
+	 * Whether the offer has the step where the shopper picks a gift. It has
+	 * not since December 2026: one step, one cloth.
+	 *
+	 * @return bool
+	 */
+	public static function has_choice(): bool {
+		return isset( self::TIERS[ self::CHOICE_TIER ] );
+	}
+
+	/**
+	 * The cloth the first step gives right now: the first in CLOTHS on sale.
+	 *
+	 * @return string|null Cloths::ITEMS key.
+	 */
+	private static function gift_cloth(): ?string {
+		foreach ( self::CLOTHS as $key ) {
+			$row = Cloths::row( $key );
+
+			if ( null !== $row && empty( $row['sold_out'] ) ) {
+				return $key;
+			}
+		}
+
+		return null;
 	}
 
 	/* ---------------------------------------------------------------------
@@ -1172,59 +1212,32 @@ final class BlackFriday {
 	}
 
 	/**
-	 * The popup: pick a towel (and its colour) or the cloths, and the three
-	 * steps under them.
+	 * The popup: the gift, the amount that earns it, and the way to the
+	 * packages.
 	 *
-	 * The markup is the same for every visitor — the pick is restored in the
-	 * browser — so a cached page cannot show one shopper another's choice.
+	 * It never opens on its own. From 14 to 17 December 2026 its "×" was the
+	 * most tapped thing on the front page (53 of 306 taps; the next had 11):
+	 * the ads land on the packages, and the popup stood between the visitor
+	 * and them. It waits for the launcher pill, the strip above the shop and
+	 * the phone hero's link now.
+	 *
+	 * The markup is the same for every visitor, so page caching is safe.
 	 *
 	 * @return string
 	 */
 	public function popup(): string {
-		if ( ! self::active() || ! class_exists( '\WC_AJAX' ) ) {
+		if ( ! self::active() ) {
 			return '';
 		}
 
-		$towel = $this->towel_card();
-		$set   = $this->cloths_card();
+		$card = $this->cloth_card();
 
-		if ( '' === $towel && '' === $set ) {
+		if ( '' === $card ) {
 			return '';
 		}
 
 		$on_till = ( function_exists( 'is_cart' ) && is_cart() ) || ( function_exists( 'is_checkout' ) && is_checkout() );
-
-		// Over the shop it hid the very products it is about before a single
-		// one was seen. There it waits for the launcher, or for the strip
-		// above the loop (ShopLoop::intro()); it still opens on its own on
-		// the next page that is not a list of products.
-		$browsing = ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() );
-
-		// The builder's own page: an ad or the hero's buy button sent the
-		// visitor straight to the packages, and the popup covered them.
-		$browsing = $browsing || ( function_exists( 'is_page' ) && is_page( Pages::REGISTRY['builder']['slug'] ) );
-
-		$steps = '';
-		foreach ( $this->step_labels() as $step => $label ) {
-			$steps .= sprintf(
-				'<li%1$s><strong>%2$s</strong> <span>%3$s</span></li>',
-				self::CHOICE_TIER === $step ? ' class="is-main"' : '',
-				esc_html(
-					sprintf(
-						/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-						__( 'od %s', 'cosypaw' ),
-						Catalog::format_price( self::TIERS[ $step ] )
-					)
-				),
-				esc_html( $label )
-			);
-		}
-
-		$lead = self::free_delivery_at_choice()
-			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			? __( 'Uz porudžbinu od %s birate jedan besplatan poklon, a i dostava je besplatna.', 'cosypaw' )
-			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			: __( 'Uz porudžbinu od %s birate jedan besplatan poklon.', 'cosypaw' );
+		$amount  = '<strong>' . esc_html( Catalog::format_price( self::TIERS[1] ) ) . '</strong>';
 
 		$launcher = $on_till ? '' : sprintf(
 			'<button type="button" class="gift-fab" data-gift-open data-gift-fab>' .
@@ -1236,50 +1249,43 @@ final class BlackFriday {
 		);
 
 		return $launcher . sprintf(
-			'<dialog class="gift-popup" data-gift-popup data-gift-auto="%1$s" data-gift-promo="%2$s" data-gift-endpoint="%3$s" data-gift-chosen="%4$s" data-gift-error="%5$s" aria-labelledby="gift-popup-title">' .
+			'<dialog class="gift-popup gift-popup--one" data-gift-popup data-gift-promo="%1$s" aria-labelledby="gift-popup-title">' .
 				// Focus lands on the content, not on the close button: a
 				// ring around the "×" is the first thing anyone would see.
 				'<div class="gift-popup__inner" tabindex="-1" autofocus>' .
-					'<form method="dialog" class="gift-popup__x"><button type="submit" aria-label="%6$s">&times;</button></form>' .
-					'<p class="gift-popup__badge">%7$s</p>' .
-					'<h2 class="gift-popup__title" id="gift-popup-title">%8$s</h2>' .
-					'<p class="gift-popup__lead">%9$s</p>' .
-					'<div class="gift-popup__cards">%10$s%11$s</div>' .
-					'<p class="gift-popup__status" data-gift-status role="status" aria-live="polite"></p>' .
-					'%16$s' .
-					'<div class="gift-popup__ladder"><p class="gift-popup__ladder-title">%12$s</p><ol>%13$s</ol></div>' .
-					'<form method="dialog" class="gift-popup__later"><button type="submit">%14$s</button></form>' .
-					'<p class="gift-popup__fine">%15$s</p>' .
+					'<form method="dialog" class="gift-popup__x"><button type="submit" aria-label="%2$s">&times;</button></form>' .
+					'<p class="gift-popup__badge">%3$s</p>' .
+					'<h2 class="gift-popup__title" id="gift-popup-title">%4$s</h2>' .
+					'<p class="gift-popup__lead">%5$s</p>' .
+					'<div class="gift-popup__cards">%6$s</div>' .
+					'%7$s' .
+					'<form method="dialog" class="gift-popup__later"><button type="submit">%8$s</button></form>' .
+					'<p class="gift-popup__fine">%9$s</p>' .
 				'</div>' .
 			'</dialog>',
-			$on_till || $browsing ? '0' : '1',
 			esc_attr( self::PROMO_ID ),
-			esc_url( \WC_AJAX::get_endpoint( self::AJAX_ACTION ) ),
-			esc_attr__( 'Izabrano ✓', 'cosypaw' ),
-			esc_attr__( 'Čuvanje nije uspelo. Pokušajte ponovo.', 'cosypaw' ),
 			esc_attr__( 'Zatvori', 'cosypaw' ),
 			esc_html__( 'Novogodišnja akcija', 'cosypaw' ),
-			esc_html__( 'Izaberite poklon', 'cosypaw' ),
-			wp_kses( sprintf( $lead, '<strong>' . esc_html( Catalog::format_price( self::TIERS[ self::CHOICE_TIER ] ) ) . '</strong>' ), array( 'strong' => array() ) ),
-			$towel,
-			$set,
-			esc_html__( 'Pokloni rastu sa korpom', 'cosypaw' ),
-			$steps,
-			esc_html__( 'Izabraću kasnije', 'cosypaw' ),
-			esc_html__( 'Pokloni važe dok traju zalihe.', 'cosypaw' ),
-			// On the cart and the checkout the gift lands in the order itself;
-			// sending the shopper back to the builder from there is a detour.
-			$on_till ? '' : self::next_step()
+			esc_html__( 'Poklon uz svaku porudžbinu', 'cosypaw' ),
+			wp_kses(
+				/* translators: %s: formatted order value, e.g. "1.490 RSD". */
+				sprintf( __( 'Uz porudžbinu od %s magična krpa stiže besplatno. Sama se dodaje u korpu, ništa ne birate.', 'cosypaw' ), $amount ),
+				array( 'strong' => array() )
+			),
+			$card,
+			// On the cart and the checkout the gift is already a line of the
+			// order; sending the shopper back to the builder is a detour.
+			$on_till ? '' : self::next_step(),
+			esc_html__( 'Zatvori', 'cosypaw' ),
+			esc_html__( 'Poklon važi dok traju zalihe.', 'cosypaw' )
 		);
 	}
 
 	/**
-	 * What to do once a gift is picked: the hero's own buy button, to the
-	 * package builder, with a line saying the gift then comes by itself.
+	 * The hero's own buy button, to the package builder.
 	 *
-	 * Hidden until a pick is made (or restored); GiftPopup.js shows it. The link
-	 * goes to the front page's builder; on a page that has the builder itself
-	 * the script scrolls there instead of reloading.
+	 * On a page that has the builder itself GiftPopup.js scrolls there instead
+	 * of reloading.
 	 *
 	 * @return string
 	 */
@@ -1289,20 +1295,11 @@ final class BlackFriday {
 		);
 
 		return sprintf(
-			'<div class="gift-popup__next" data-gift-next hidden>' .
-				'<p class="gift-popup__next-note">%1$s</p>' .
-				'<a href="%2$s" class="btn btn--primary gift-popup__buy" data-gift-buy>' .
-					'<span class="gift-popup__buy-label">%3$s</span><span class="gift-popup__buy-price">%4$s</span>' .
+			'<div class="gift-popup__next" data-gift-next>' .
+				'<a href="%1$s" class="btn btn--primary gift-popup__buy" data-gift-buy>' .
+					'<span class="gift-popup__buy-label">%2$s</span><span class="gift-popup__buy-price">%3$s</span>' .
 				'</a>' .
 			'</div>',
-			esc_html(
-				sprintf(
-					/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-					__( 'Sledeći korak: izaberite peškire. Poklon se sam dodaje u korpu kad porudžbina pređe %s.', 'cosypaw' ),
-					// No break between the amount and its currency.
-					str_replace( ' ', " ", Catalog::format_price( self::TIERS[ self::CHOICE_TIER ] ) )
-				)
-			),
 			esc_url( Pages::builder_url() ),
 			esc_html( $button['label'] ),
 			esc_html( $button['price'] )
@@ -1310,115 +1307,33 @@ final class BlackFriday {
 	}
 
 	/**
-	 * The Meda card: photograph, colour dots, price struck through, pick button.
+	 * The cloth the order earns: photograph, name, price struck through.
 	 *
-	 * @return string Empty where no colour is on sale.
+	 * @return string Empty where no cloth is on sale.
 	 */
-	private function towel_card(): string {
-		$dots  = '';
-		$first = null;
-		$value = 0;
+	private function cloth_card(): string {
+		$key = self::gift_cloth();
 
-		foreach ( self::colours() as $key ) {
-			$row = LongTowels::row( $key );
-
-			if ( null === $row ) {
-				continue;
-			}
-
-			$item     = LongTowels::ITEMS[ $key ];
-			$sold_out = ! empty( $row['sold_out'] );
-			$image    = $this->asset( 'assets/long-towels/' . $item['image'] );
-			$value    = max( $value, (int) $row['price'] );
-
-			if ( null === $first && ! $sold_out ) {
-				$first = array(
-					'image' => $image,
-					'alt'   => (string) $item['alt'],
-				);
-			}
-
-			$dots .= sprintf(
-				'<label class="gift-card__dot%1$s" title="%2$s">' .
-					'<input type="radio" name="gift-colour" value="%3$s" data-image="%4$s" data-alt="%5$s"%6$s%7$s>' .
-					'<span style="--swatch:%8$s" aria-hidden="true"></span>' .
-					'<span class="screen-reader-text">%2$s</span>' .
-				'</label>',
-				$sold_out ? ' is-sold-out' : '',
-				// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- stored colour names are their own msgids (see ProductLine::translate()).
-				esc_attr( __( (string) $item['color'], 'cosypaw' ) ),
-				esc_attr( $key ),
-				esc_url( $image ),
-				// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-				esc_attr( __( (string) $item['alt'], 'cosypaw' ) ),
-				$sold_out ? ' disabled' : '',
-				null !== $first && $first['image'] === $image ? ' checked' : '',
-				esc_attr( (string) $item['swatch'] )
-			);
-		}
-
-		if ( null === $first ) {
+		if ( null === $key ) {
 			return '';
 		}
 
-		return sprintf(
-			'<article class="gift-card" data-gift-card="%1$s">' .
-				'<div class="gift-card__media"><img src="%2$s" alt="%3$s" width="600" height="800" loading="lazy" decoding="async" data-gift-image></div>' .
-				'<h3 class="gift-card__name">%4$s</h3>' .
-				'<p class="gift-card__price">%5$s<strong>%6$s</strong></p>' .
-				'<fieldset class="gift-card__dots"><legend class="screen-reader-text">%7$s</legend>%8$s</fieldset>' .
-				'<button type="button" class="gift-card__pick" data-gift-pick="%1$s" data-label="%9$s">%9$s</button>' .
-			'</article>',
-			esc_attr( self::PICK_TOWEL ),
-			esc_url( $first['image'] ),
-			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-			esc_attr( __( $first['alt'], 'cosypaw' ) ),
-			esc_html__( 'Peškir Meda', 'cosypaw' ),
-			$value > 0 ? '<del>' . esc_html( Catalog::format_price( $value ) ) . '</del> ' : '',
-			esc_html__( 'Besplatno', 'cosypaw' ),
-			esc_html__( 'Boja peškira', 'cosypaw' ),
-			$dots,
-			esc_html__( 'Izaberite peškir', 'cosypaw' )
-		);
-	}
-
-	/**
-	 * The cloths card: both cloths side by side, price struck through.
-	 *
-	 * @return string Empty where the set is not on sale or sold out.
-	 */
-	private function cloths_card(): string {
-		$row = Cloths::row( Cloths::SET );
-
-		if ( null === $row || ! empty( $row['sold_out'] ) ) {
-			return '';
-		}
-
-		$photos = '';
-		foreach ( Cloths::ITEMS[ Cloths::SET ]['holds'] ?? array() as $held ) {
-			$photos .= sprintf(
-				'<img src="%1$s" alt="%2$s" width="600" height="800" loading="lazy" decoding="async">',
-				esc_url( $this->asset( 'assets/cloths/' . Cloths::ITEMS[ $held ]['image'] ) ),
-				// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-				esc_attr( __( (string) Cloths::ITEMS[ $held ]['alt'], 'cosypaw' ) )
-			);
-		}
+		$row  = Cloths::row( $key );
+		$item = Cloths::ITEMS[ $key ];
 
 		return sprintf(
-			'<article class="gift-card" data-gift-card="%1$s">' .
-				'<div class="gift-card__media gift-card__media--pair">%2$s</div>' .
+			'<article class="gift-card gift-card--solo">' .
+				'<div class="gift-card__media"><img src="%1$s" alt="%2$s" width="600" height="800" loading="lazy" decoding="async"></div>' .
 				'<h3 class="gift-card__name">%3$s</h3>' .
 				'<p class="gift-card__price">%4$s<strong>%5$s</strong></p>' .
-				'<p class="gift-card__note">%6$s</p>' .
-				'<button type="button" class="gift-card__pick" data-gift-pick="%1$s" data-label="%7$s">%7$s</button>' .
 			'</article>',
-			esc_attr( self::PICK_CLOTHS ),
-			$photos,
-			esc_html__( 'Set od 2 magične krpe', 'cosypaw' ),
-			(int) $row['price'] > 0 ? '<del>' . esc_html( Catalog::format_price( (int) $row['price'] ) ) . '</del> ' : '',
-			esc_html__( 'Besplatno', 'cosypaw' ),
-			esc_html__( 'Kruška i Avokado', 'cosypaw' ),
-			esc_html__( 'Izaberite krpe', 'cosypaw' )
+			esc_url( self::hero_image( $row, 'assets/cloths/' . $item['image'] ) ),
+			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- stored product copy is its own msgid (see ProductLine::translate()).
+			esc_attr( __( (string) $item['alt'], 'cosypaw' ) ),
+			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
+			esc_html( __( (string) $item['name'], 'cosypaw' ) ),
+			(int) ( $row['price'] ?? 0 ) > 0 ? '<del>' . esc_html( Catalog::format_price( (int) $row['price'] ) ) . '</del> ' : '',
+			esc_html__( 'Besplatno', 'cosypaw' )
 		);
 	}
 
@@ -1446,67 +1361,27 @@ final class BlackFriday {
 			return '';
 		}
 
-		$gifts = array();
+		$key = self::gift_cloth();
 
-		foreach ( self::colours() as $key ) {
-			$row = LongTowels::row( $key );
-
-			if ( null !== $row && empty( $row['sold_out'] ) ) {
-				$gifts[] = self::hero_gift(
-					array( self::hero_image( $row, 'assets/long-towels/' . LongTowels::ITEMS[ $key ]['image'] ) ),
-					__( 'Peškir Meda', 'cosypaw' ),
-					(int) $row['price']
-				);
-				break;
-			}
-		}
-
-		$set = Cloths::row( Cloths::SET );
-
-		if ( null !== $set && empty( $set['sold_out'] ) ) {
-			$images = array();
-
-			foreach ( Cloths::ITEMS[ Cloths::SET ]['holds'] ?? array() as $held ) {
-				$held_row = Cloths::row( (string) $held );
-				$images[] = self::hero_image( $held_row, 'assets/cloths/' . Cloths::ITEMS[ $held ]['image'] );
-			}
-
-			// "2 magične krpe", not the popup's "Set od 2 …": the hero's card
-			// is ~140px wide, and a name on two lines put the two cards out of
-			// step.
-			$gifts[] = self::hero_gift( $images, __( '2 magične krpe', 'cosypaw' ), (int) $set['price'] );
-		}
-
-		if ( ! $gifts ) {
+		if ( null === $key ) {
 			return '';
 		}
 
-		$steps = '';
-		foreach ( self::TIERS as $step => $min ) {
-			$steps .= sprintf(
-				'<li%1$s><strong>%2$s</strong><span>%3$s</span></li>',
-				self::CHOICE_TIER === $step ? ' class="is-main"' : '',
-				esc_html( Catalog::format_price( $min ) ),
-				esc_html( self::short_step( $step ) )
-			);
-		}
-
-		$lead = self::free_delivery_at_choice()
-			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			? __( 'Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa. I dostava je besplatna.', 'cosypaw' )
-			/* translators: %s: formatted order value, e.g. "2.500 RSD". */
-			: __( 'Uz porudžbinu od %s birate besplatan poklon: peškir Meda ili set magičnih krpa.', 'cosypaw' );
+		$row  = Cloths::row( $key );
+		$gift = self::hero_gift(
+			array( self::hero_image( $row, 'assets/cloths/' . Cloths::ITEMS[ $key ]['image'] ) ),
+			__( 'Magična krpa', 'cosypaw' ),
+			(int) ( $row['price'] ?? 0 )
+		);
 
 		return sprintf(
-			'<div class="bf-hero" role="region" aria-labelledby="bf-hero-title">' .
+			'<div class="bf-hero bf-hero--one" role="region" aria-labelledby="bf-hero-title">' .
 				'<span class="bf-hero__badge">%1$s</span>' .
 				'<p class="bf-hero__title" id="bf-hero-title">%2$s</p>' .
 				'<p class="bf-hero__lead">%3$s</p>' .
 				'<div class="bf-hero__gifts">%4$s</div>' .
-				'<ol class="bf-hero__steps" aria-label="%5$s">%6$s</ol>' .
 				'<div class="bf-hero__cta">' .
-					'<a href="%10$s" class="btn btn--primary hero__buy"><span class="hero__buy-label">%7$s</span><span class="hero__buy-price">%8$s</span></a>' .
-					'<button type="button" class="hero__link bf-hero__pick" data-gift-open>%9$s<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' .
+					'<a href="%7$s" class="btn btn--primary hero__buy"><span class="hero__buy-label">%5$s</span><span class="hero__buy-price">%6$s</span></a>' .
 				'</div>' .
 			'</div>',
 			esc_html__( 'Novogodišnja akcija', 'cosypaw' ),
@@ -1518,13 +1393,17 @@ final class BlackFriday {
 				),
 				array( 'em' => array() )
 			),
-			wp_kses( sprintf( $lead, '<strong>' . esc_html( Catalog::format_price( self::TIERS[ self::CHOICE_TIER ] ) ) . '</strong>' ), array( 'strong' => array() ) ),
-			implode( count( $gifts ) > 1 ? '<span class="bf-hero__or">' . esc_html__( 'ili', 'cosypaw' ) . '</span>' : '', $gifts ),
-			esc_attr__( 'Pokloni rastu sa korpom', 'cosypaw' ),
-			$steps,
+			wp_kses(
+				sprintf(
+					/* translators: %s: formatted order value, e.g. "1.490 RSD". */
+					__( 'Uz porudžbinu od %s magična krpa stiže besplatno.', 'cosypaw' ),
+					'<strong>' . esc_html( Catalog::format_price( self::TIERS[1] ) ) . '</strong>'
+				),
+				array( 'strong' => array() )
+			),
+			$gift,
 			esc_html( $buy_label ),
 			esc_html( $buy_price ),
-			esc_html__( 'Izaberite poklon', 'cosypaw' ),
 			esc_url( Pages::builder_url() )
 		);
 	}
@@ -1564,25 +1443,6 @@ final class BlackFriday {
 		$url = $id > 0 && function_exists( 'wp_get_attachment_image_url' ) ? (string) wp_get_attachment_image_url( $id, 'woocommerce_thumbnail' ) : '';
 
 		return '' !== $url ? $url : self::asset( $fallback );
-	}
-
-	/**
-	 * A step in two or three words, for the hero's narrow columns.
-	 *
-	 * @param int $step Step.
-	 * @return string
-	 */
-	private static function short_step( int $step ): string {
-		switch ( $step ) {
-			case 1:
-				return __( 'Magična krpa', 'cosypaw' );
-			case 2:
-				return self::free_delivery_at_choice()
-					? __( 'Peškir ili krpe + dostava', 'cosypaw' )
-					: __( 'Peškir ili krpe', 'cosypaw' );
-		}
-
-		return __( 'Peškir i krpe', 'cosypaw' );
 	}
 
 	/**

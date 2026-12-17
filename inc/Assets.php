@@ -469,6 +469,11 @@ final class Assets {
 				'shipMissing'    => __( 'Još %1$s do besplatne dostave (od %2$s)', 'cosypaw' ),
 				'notFull'        => __( 'Paket nije popunjen, izaberi još %d', 'cosypaw' ),
 				'removeMotif'    => __( 'Ukloni peškir', 'cosypaw' ),
+				'swapMotif'      => __( 'Zameni', 'cosypaw' ),
+				/* translators: %s: towel name, e.g. "Žirafa". */
+				'swapMotifLabel' => __( 'Zameni peškir %s', 'cosypaw' ),
+				/* translators: %s: towel name, e.g. "Žirafa". */
+				'swapped'        => __( 'U paketu: %s', 'cosypaw' ),
 				'adding'         => __( 'Dodajem…', 'cosypaw' ),
 				'addFailed'      => __( 'Dodavanje nije uspelo, pokušaj ponovo', 'cosypaw' ),
 				// The nudge to one more towel, once the package is full. One

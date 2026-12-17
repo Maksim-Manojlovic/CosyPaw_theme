@@ -3374,3 +3374,217 @@ a.testimonial__meta:focus-visible {
 		padding-inline: 8px;
 	}
 }
+
+/* ---------- "Uzmi 3, plati 2": two cards, filled slots, "Zameni" ----------
+   The ads land on #paketi. The heading and the two cards are the first
+   screen there; the builder underneath arrives filled. */
+.packages__head {
+	margin-bottom: 22px;
+}
+
+/* The range moved into the "Zameni" dialog: nothing under the summary to
+   rule off any more. */
+.builder-summary,
+.builder-summary.is-full {
+	padding-bottom: 0;
+	margin-bottom: 0;
+	border-bottom: none;
+}
+
+/* The single is printed for the builder's arithmetic, never shown. */
+.pkg-card[hidden] {
+	display: none;
+}
+
+/* Two cards side by side at every width: the pair is the choice. */
+.pkg-grid--two {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	max-width: 720px;
+	margin: 0 auto;
+}
+
+.pkg-grid--two .pkg-card {
+	padding: 22px 20px 20px;
+}
+
+/* The second card is framed, so the eye goes to it even while the first is
+   the one selected. */
+.pkg-card--framed {
+	box-shadow: var(--shadow-md), inset 0 0 0 2px var(--sandmid);
+}
+
+.pkg-grid--two .pkg-price-row {
+	flex-wrap: wrap;
+	gap: 2px 8px;
+	margin-top: 6px;
+}
+
+.pkg-note-line {
+	margin-top: auto;
+	padding-top: 8px;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+.pkg-grid--two .pkg-freeship {
+	align-self: flex-start;
+}
+
+@media (max-width: 560px) {
+	/* The heading, the cards, the towels and the button on one phone screen. */
+	.packages {
+		padding-top: 24px;
+	}
+
+	.packages__head {
+		margin-bottom: 14px;
+	}
+
+	.packages .section__title {
+		font-size: 28px;
+	}
+
+	.pkg-grid--two {
+		gap: 10px;
+	}
+
+	.pkg-grid--two .pkg-card {
+		padding: 16px 12px 14px;
+		border-radius: var(--radius-lg, 22px);
+	}
+
+	.pkg-grid--two .pkg-card__ring {
+		border-radius: var(--radius-lg, 22px);
+	}
+
+	.pkg-grid--two .pkg-name {
+		font-size: 18px;
+	}
+
+	.pkg-grid--two .pkg-price {
+		font-size: 26px;
+	}
+
+	.pkg-grid--two .pkg-old {
+		font-size: 14px;
+	}
+
+	.pkg-note-line {
+		font-size: 13px;
+	}
+}
+
+/* One line per name, so the "Zameni" buttons stay in a row. */
+.builder-summary .builder-slot__name {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* "Zameni" under a towel in the bundle. */
+.builder-slot {
+	position: relative;
+}
+
+.builder-slot__swap {
+	min-height: 32px;
+	padding: 4px 12px;
+	border: none;
+	border-radius: var(--radius-pill);
+	background: #fff;
+	box-shadow: inset 0 0 0 1.5px var(--color-border-control);
+	color: var(--claydk);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.builder-slot__swap:hover {
+	background: var(--cream);
+}
+
+.builder-slot.is-empty[data-slot-swap] {
+	cursor: pointer;
+}
+
+/* The whole range, behind "Zameni". */
+.motif-picker {
+	width: min(760px, calc(100vw - 24px));
+	max-height: min(88vh, 900px);
+	margin: auto;
+	padding: 0;
+	border: none;
+	border-radius: var(--radius-xl);
+	background: #fff;
+	color: var(--ink);
+	box-shadow: var(--shadow-md);
+	overflow: hidden;
+}
+
+.motif-picker::backdrop {
+	background: rgba(62, 51, 42, 0.45);
+}
+
+.motif-picker__panel {
+	display: flex;
+	flex-direction: column;
+	max-height: inherit;
+}
+
+.motif-picker__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 18px 12px;
+	border-bottom: 1px solid var(--line);
+}
+
+.motif-picker__title {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-size: 22px;
+}
+
+.motif-picker__close {
+	width: 44px;
+	height: 44px;
+	border: none;
+	border-radius: 50%;
+	background: var(--cream);
+	color: var(--ink);
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.motif-picker .builder-gallery {
+	padding: 16px 18px 20px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+html.has-motif-picker {
+	overflow: hidden;
+}
+
+@media (max-width: 560px) {
+	.motif-picker {
+		width: 100vw;
+		max-width: 100vw;
+		max-height: 92vh;
+		margin: auto 0 0;
+		border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+	}
+
+	.motif-picker .builder-gallery {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 10px;
+		padding: 12px 12px 18px;
+	}
+}

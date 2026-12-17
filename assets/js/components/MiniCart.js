@@ -10,7 +10,8 @@
  * builder), and on the first page after a product page's own add.
  *
  * Inside: quantity buttons and remove (with the nonce the contents carry),
- * "+ Dodaj" on the offered motifs, and the gift links, which open the gift
+ * "+ Dodaj" on the offered motifs, "Dodaj još N" (the towels that make
+ * delivery free), and the gift links, which open the gift
  * popup over the panel. A gift picked there refreshes the panel.
  */
 export class MiniCart {
@@ -116,6 +117,14 @@ export class MiniCart {
 		const add = inBody(event.target.closest('[data-add]'));
 		if (add) {
 			this.request(this.dialog.dataset.endpointAdd, { product_id: add.dataset.add });
+			return;
+		}
+
+		// "Dodaj još N": the server works the towels out again, so nothing
+		// but the tap is sent.
+		const fill = inBody(event.target.closest('[data-fill]'));
+		if (fill) {
+			this.request(this.dialog.dataset.endpointFill);
 		}
 	}
 

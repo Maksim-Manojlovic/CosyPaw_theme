@@ -2096,3 +2096,75 @@ msgstr "Secure"
 msgid "Kupovina:"
 msgstr "Shopping:"
 
+msgid "Zameni"
+msgstr "Swap"
+
+msgid "Zameni peškir %s"
+msgstr "Swap towel %s"
+
+msgid "U paketu: %s"
+msgstr "In the bundle: %s"
+
+msgid "Magična krpa na poklon uz porudžbinu od 1.490 RSD. Akcija traje dok je ovde ne ugasite."
+msgstr "A free magic cloth with orders of 1,490 RSD. The offer runs until you switch it off here."
+
+msgid "Novogodišnji poklon uz porudžbinu"
+msgstr "New Year gift with your order"
+
+msgid "Još %s i dobijaš poklon: besplatnu magičnu krpu."
+msgstr "%s more and you get a gift: a free magic cloth."
+
+msgid "Magična krpa je vaša, stiže besplatno uz porudžbinu."
+msgstr "The magic cloth is yours, it comes free with your order."
+
+msgid "Poklon uz svaku porudžbinu"
+msgstr "A gift with every order"
+
+msgid "Uz porudžbinu od %s magična krpa stiže besplatno. Sama se dodaje u korpu, ništa ne birate."
+msgstr "With an order of %s a magic cloth comes free. It goes into your cart by itself, nothing to choose."
+
+msgid "Poklon važi dok traju zalihe."
+msgstr "The gift is available while stocks last."
+
+msgid "Uz porudžbinu od %s magična krpa stiže besplatno."
+msgstr "With an order of %s a magic cloth comes free."
+
+msgid "%1$s do %2$s"
+msgstr "%1$s to %2$s"
+
+msgid "Dodaj još %d"
+msgstr "Add %d more"
+
+msgid "kuriru ukupno %1$s sa dostavom, umesto %2$s"
+msgstr "%1$s in total to the courier with delivery, instead of %2$s"
+
+msgid "Dodajemo najprodavanije: %s. Dostava je onda besplatna."
+msgstr "We add our bestsellers: %s. Delivery is then free."
+
+msgid "Dostava je besplatna."
+msgstr "Delivery is free."
+
+msgid "Poštarinu plaćate kuriru pri preuzimanju."
+msgstr "You pay the postage to the courier on delivery."
+
+msgid "Ukupno sa dostavom"
+msgstr "Total with delivery"
+
+msgid "Besplatna dostava je blizu"
+msgstr "Free delivery is close"
+
+msgid "Dostava besplatna"
+msgstr "Free delivery"
+
+msgid "Sa dostavom kuriru ukupno %s"
+msgstr "With delivery, %s in total to the courier"
+
+msgid "Štediš %s poštarine"
+msgstr "You save %s on postage"
+
+msgid "%d peškirića"
+msgstr "%d towels"
+
+msgid "Izaberi peškir"
+msgstr "Choose a towel"
+

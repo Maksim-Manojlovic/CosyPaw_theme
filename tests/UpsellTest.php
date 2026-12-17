@@ -320,6 +320,89 @@ final class UpsellTest extends TestCase {
 	}
 
 	/**
+	 * A package of three in the cart: one button adds the three bestsellers
+	 * it does not hold, which is what takes it to free delivery (five reach
+	 * the bar, the sixth is free), instead of a row of single towels.
+	 */
+	public function test_the_cart_offers_three_more_for_free_delivery(): void {
+		Functions\when( 'wp_nonce_field' )->justReturn( '<input type="hidden" name="cosypaw_fill_nonce" value="n">' );
+
+		$html = $this->panel( array( array( 'id' => self::MOTIF_ID, 'qty' => 3, 'price' => 790 ) ), 2980 );
+
+		$this->assertStringContainsString( '<span class="cosypaw-fill__main">Dodaj još 3</span>', $html );
+		$this->assertStringContainsString( 'kuriru ukupno 2.980 RSD sa dostavom, umesto 1.990 do 2.190 RSD', $html );
+		$this->assertStringContainsString( 'name="cosypaw_fill" value="1"', $html );
+		$this->assertStringContainsString( 'method="post"', $html );
+		// Žirafa is in the cart already; the next bestsellers come instead.
+		$this->assertStringContainsString( 'Dodajemo najprodavanije: Kapibara, Panda, Trešnja.', $html );
+		// The row of single towels and its arrows are gone.
+		$this->assertStringNotContainsString( 'data-upsell-slider', $html );
+	}
+
+	public function test_four_towels_need_two_more(): void {
+		Functions\when( 'wp_nonce_field' )->justReturn( '' );
+
+		$html = $this->panel( array( array( 'id' => self::MOTIF_ID, 'qty' => 4, 'price' => 790 ) ), 2980 );
+
+		$this->assertStringContainsString( 'Dodaj još 2', $html );
+		$this->assertStringContainsString( 'kuriru ukupno 2.980 RSD sa dostavom, umesto 2.780 do 2.980 RSD', $html );
+	}
+
+	public function test_no_fill_once_delivery_is_free(): void {
+		$html = $this->panel( array( array( 'id' => self::MOTIF_ID, 'qty' => 6, 'price' => 790 ) ), 2980 );
+
+		$this->assertStringNotContainsString( 'cosypaw-fill', $html );
+	}
+
+	/**
+	 * Above "Naručite", the amount the courier collects: the order plus the
+	 * postage range below the bar, the order alone once delivery is free.
+	 * The order's own "Ukupno" leaves the postage out.
+	 *
+	 * @param int $price Order value.
+	 * @return string
+	 */
+	private function pay_total( int $price ): string {
+		$this->cart = new \WC_Cart(
+			array(
+				array(
+					'product_id' => self::MOTIF_ID,
+					'quantity'   => 1,
+					'data'       => new \WC_Product( '2+1 paket', (string) $price, true, self::MOTIF_ID ),
+				),
+			)
+		);
+
+		$method             = new \stdClass();
+		$method->id         = 'free_shipping';
+		$method->requires   = 'min_amount';
+		$method->min_amount = 2980;
+
+		\WC_Shipping_Zones::$zone = new \WC_Shipping_Zone( array( $method ) );
+
+		$shipping = new \WC_Mock_Shipping( array() );
+		Functions\when( 'WC' )->alias( fn () => new \WC_Mock_WC( $this->cart, $shipping ) );
+
+		return ( new Upsell( 'cosypaw', new BundlePricing( 'cosypaw', new Catalog() ), new Catalog() ) )->total_with_delivery();
+	}
+
+	public function test_the_checkout_states_the_total_with_postage(): void {
+		$html = $this->pay_total( 1490 );
+
+		$this->assertStringContainsString( 'Ukupno sa dostavom', $html );
+		$this->assertStringContainsString( '1.990–2.190 RSD', $html );
+		$this->assertStringContainsString( 'Poštarinu plaćate kuriru', $html );
+	}
+
+	public function test_the_checkout_states_the_total_alone_once_delivery_is_free(): void {
+		$html = $this->pay_total( 2980 );
+
+		$this->assertStringContainsString( '2.980 RSD', $html );
+		$this->assertStringNotContainsString( '–', $html );
+		$this->assertStringContainsString( 'Dostava je besplatna.', $html );
+	}
+
+	/**
 	 * The cart page has no rated shipping package until a country is known —
 	 * WC_Cart::show_shipping() will not calculate one — so a cart holding a
 	 * single package used to say nothing at all about free delivery, on the one
@@ -477,22 +560,52 @@ final class UpsellTest extends TestCase {
 	}
 
 	/**
-	 * A package carries its motifs as item data rather than as products, so a
-	 * cart holding one says nothing about which single towels its owner has
-	 * seen: the strip offers the whole catalogue.
+	 * A package without motifs recorded on it holds none of the bestsellers,
+	 * so they are offered from the top; one towel clears a bar of 2.000.
 	 */
-	public function test_a_package_only_cart_gets_the_whole_strip(): void {
-		// A whole package has no cheap next towel, so the panel is there on the
-		// strength of the delivery bar alone — which is what this cart is for:
-		// the strip, not the offer above it.
+	public function test_a_package_only_cart_is_offered_the_first_bestseller(): void {
+		Functions\when( 'wp_nonce_field' )->justReturn( '' );
+
 		$markup = $this->panel(
 			array( array( 'id' => self::DUO_ID, 'qty' => 1, 'price' => self::LIVE_PRICES['duo'] ) ),
 			2000
 		);
 
-		$this->assertStringContainsString( 'cosypaw-upsell', $markup );
-		$this->assertStringContainsString( 'add-to-cart=' . self::MOTIF_ID . '&', $markup );
-		$this->assertSame( 20, substr_count( $markup, 'class="cosypaw-upsell__slide"' ) );
+		$this->assertStringContainsString( 'Dodaj još 1', $markup );
+		$this->assertStringContainsString( 'Dodajemo najprodavanije: Žirafa.', $markup );
+	}
+
+	/**
+	 * Towels inside a package count as held: the fill skips them.
+	 */
+	public function test_the_fill_skips_towels_inside_a_package(): void {
+		Functions\when( 'wp_nonce_field' )->justReturn( '' );
+
+		$this->cart = new \WC_Cart(
+			array(
+				array(
+					'product_id'     => self::DUO_ID,
+					'quantity'       => 1,
+					'cosypaw_motifs' => 'zirafa,kapibara,panda',
+					'data'           => new \WC_Product( '2+1 paket', '1490', true, self::DUO_ID ),
+				),
+			)
+		);
+
+		$method             = new \stdClass();
+		$method->id         = 'free_shipping';
+		$method->requires   = 'min_amount';
+		$method->min_amount = 2980;
+
+		\WC_Shipping_Zones::$zone = new \WC_Shipping_Zone( array( $method ) );
+		$shipping                 = new \WC_Mock_Shipping( array() );
+		Functions\when( 'WC' )->alias( fn () => new \WC_Mock_WC( $this->cart, $shipping ) );
+
+		$offer = ( new Upsell( 'cosypaw', new BundlePricing( 'cosypaw', new Catalog() ), new Catalog() ) )->fill_offer();
+
+		$this->assertNotNull( $offer );
+		$this->assertSame( 3, $offer['count'] );
+		$this->assertSame( array( 'Trešnja', 'Javorov list', 'Pingvin' ), $offer['names'] );
 	}
 
 	/**
@@ -530,13 +643,19 @@ final class UpsellTest extends TestCase {
 	 * Short of the bar, the panel's delivery line says what the bar is worth.
 	 */
 	public function test_the_panel_prices_the_postage(): void {
-		$markup = $this->panel(
+		// The cart page answers with the fill button now; the checkout's strip
+		// still carries the delivery line.
+		Functions\when( 'wp_nonce_field' )->justReturn( '' );
+		$this->panel(
 			array( array( 'id' => self::DUO_ID, 'qty' => 1, 'price' => self::LIVE_PRICES['duo'] ) ),
 			2400
 		);
 
+		ob_start();
+		( new Upsell( 'cosypaw', new BundlePricing( 'cosypaw', new Catalog() ), new Catalog() ) )->checkout_panel();
+		$markup = (string) ob_get_clean();
+
 		$this->assertStringContainsString( 'do besplatne dostave, umesto 500–700 RSD poštarine kuriru', $markup );
-		$this->assertStringContainsString( 'cosypaw-upsell__bar', $markup );
 	}
 
 	/**

@@ -173,28 +173,30 @@ final class BlackFridayTest extends TestCase {
 		);
 	}
 
-	public function test_each_step_starts_at_its_amount(): void {
+	/**
+	 * One amount, quoted everywhere: the bar, the popup and the cart read the
+	 * same TIERS[1], so they cannot name three different thresholds again.
+	 */
+	public function test_there_is_one_step_at_the_package_price(): void {
+		$this->assertSame( array( 1 => 1490 ), BlackFriday::TIERS );
+		$this->assertFalse( BlackFriday::has_choice() );
+
 		$this->assertSame( 0, BlackFriday::tier_for( 0 ) );
 		$this->assertSame( 0, BlackFriday::tier_for( 1489 ) );
 		$this->assertSame( 1, BlackFriday::tier_for( 1490 ) );
-		$this->assertSame( 1, BlackFriday::tier_for( 2499.99 ) );
-		$this->assertSame( 2, BlackFriday::tier_for( 2500 ) );
-		$this->assertSame( 3, BlackFriday::tier_for( 3500 ) );
-		$this->assertSame( 3, BlackFriday::tier_for( 12000 ) );
+		$this->assertSame( 1, BlackFriday::tier_for( 12000 ) );
 	}
 
-	public function test_the_gap_is_to_the_next_step_only(): void {
+	public function test_the_gap_is_to_the_one_step_only(): void {
 		$this->assertSame( 490, BlackFriday::gap( 1000 ) );
-		$this->assertSame( 1010, BlackFriday::gap( 1490 ) );
-		$this->assertSame( 1000, BlackFriday::gap( 2500 ) );
+		$this->assertSame( 0, BlackFriday::gap( 1490 ) );
 		$this->assertSame( 0, BlackFriday::gap( 3500 ) );
 	}
 
-	public function test_the_bar_fills_a_third_per_step(): void {
+	public function test_the_bar_fills_toward_the_one_step(): void {
 		$this->assertSame( 0.0, BlackFriday::progress( 0 ) );
-		$this->assertSame( 33.3, BlackFriday::progress( 1490 ) );
-		$this->assertSame( 66.7, BlackFriday::progress( 2500 ) );
-		$this->assertSame( 83.3, BlackFriday::progress( 3000 ) );
+		$this->assertSame( 67.1, BlackFriday::progress( 1000 ) );
+		$this->assertSame( 100.0, BlackFriday::progress( 1490 ) );
 		$this->assertSame( 100.0, BlackFriday::progress( 5000 ) );
 	}
 
@@ -401,7 +403,7 @@ final class BlackFridayTest extends TestCase {
 		$bf->reconcile( $cart );
 
 		$slots = array_column( array_filter( $cart->get_cart(), array( BlackFriday::class, 'is_gift' ) ), BlackFriday::ITEM_KEY );
-		$this->assertSame( array( 'towel:meda-krem', 'set:' . Cloths::SET ), array_values( $slots ) );
+		$this->assertSame( array( 'cloth:avokado-zalfija' ), array_values( $slots ) );
 		$this->assertSame( 1, $cart->calculations );
 
 		$bf->reconcile( $cart );
@@ -412,7 +414,7 @@ final class BlackFridayTest extends TestCase {
 		$cart = new \WC_Cart( array( 'paid' => self::paid_line( 3600 ) ) );
 		$bf   = new BlackFriday( $this->pricing() );
 		$bf->reconcile( $cart );
-		$this->assertCount( 3, $cart->get_cart() );
+		$this->assertCount( 2, $cart->get_cart() );
 
 		// Switched off by the shop, and nobody previewing.
 		$this->options[ BlackFriday::ENABLED_OPTION ] = 'no';
@@ -460,28 +462,30 @@ final class BlackFridayTest extends TestCase {
 
 		$html = ( new BlackFriday( $this->pricing() ) )->ladder();
 
-		$this->assertStringContainsString( 'Još 490 RSD i dobijaš prvi poklon', $html );
-		$this->assertStringContainsString( 'width:22.4%', $html );
-		$this->assertStringNotContainsString( 'is-reached', $html );
+		$this->assertStringContainsString( 'Još 490 RSD i dobijaš poklon: besplatnu magičnu krpu.', $html );
+		$this->assertStringContainsString( 'width:67.1%', $html );
+		// One step: no column of amounts, no button to pick with.
+		$this->assertStringNotContainsString( 'gift-ladder__steps', $html );
+		$this->assertStringNotContainsString( 'data-gift-open', $html );
 	}
 
 	/**
-	 * The checkout prints the short ladder, and hands it to the order review's
-	 * refresh so a gift picked there moves it on.
+	 * The checkout carries no ladder: it was never tapped there, and it
+	 * pushed the form down.
 	 */
-	public function test_the_checkout_ladder_is_compact_and_refreshes(): void {
-		$cart = new \WC_Cart( array( 'paid' => self::paid_line( 1000 ) ) );
-		Functions\when( 'WC' )->justReturn( new \WC_Mock_WC( $cart ) );
+	public function test_the_checkout_has_no_ladder(): void {
+		$hooked = array();
+		Functions\when( 'add_action' )->alias(
+			static function ( string $hook ) use ( &$hooked ) {
+				$hooked[] = $hook;
+				return true;
+			}
+		);
 
-		$bf = new BlackFriday( $this->pricing() );
+		new BlackFriday( $this->pricing() );
 
-		$this->assertStringNotContainsString( 'gift-ladder--compact', $bf->ladder() );
-		$this->assertStringContainsString( '<section class="gift-ladder gift-ladder--compact"', $bf->ladder( true ) );
-
-		$fragments = $bf->checkout_ladder_fragment( array( 'keep' => 'x' ) );
-
-		$this->assertSame( 'x', $fragments['keep'] );
-		$this->assertStringContainsString( 'Još 490 RSD i dobijaš prvi poklon', $fragments['section.gift-ladder--compact'] );
+		$this->assertContains( 'woocommerce_before_cart_table', $hooked );
+		$this->assertNotContains( 'woocommerce_before_checkout_form', $hooked );
 	}
 
 	/**
@@ -490,96 +494,62 @@ final class BlackFridayTest extends TestCase {
 	 */
 	public function test_the_mini_cart_bar_measures_toward_the_next_gift(): void {
 		$this->assertSame( 53.0, BlackFriday::progress_to_next( 790 ) );
-		$this->assertSame( 80.0, BlackFriday::progress_to_next( 2000 ) );
+		$this->assertSame( 100.0, BlackFriday::progress_to_next( 1490 ) );
 		$this->assertSame( 100.0, BlackFriday::progress_to_next( 3600 ) );
-
-		// The checkout's ladder keeps its thirds: it has the steps under it.
-		$this->assertSame( 17.7, BlackFriday::progress( 790 ) );
 	}
 
-	public function test_the_popup_offers_both_gifts_and_states_the_steps(): void {
+	public function test_the_popup_shows_the_one_gift_and_never_opens_itself(): void {
 		Functions\when( 'is_cart' )->justReturn( false );
 		Functions\when( 'is_checkout' )->justReturn( false );
-		Functions\when( 'is_page' )->justReturn( false );
-
-		if ( ! class_exists( '\WC_AJAX' ) ) {
-			eval( 'class WC_AJAX { public static function get_endpoint( $a ) { return "/?wc-ajax=" . $a; } }' );
-		}
 
 		$html = ( new BlackFriday( $this->pricing() ) )->popup();
 
-		$this->assertStringContainsString( 'data-gift-pick="towel"', $html );
-		$this->assertStringContainsString( 'data-gift-pick="cloths"', $html );
-		$this->assertSame( 4, substr_count( $html, 'name="gift-colour"' ) );
-		$this->assertSame( 1, substr_count( $html, ' checked' ) );
-		$this->assertStringContainsString( 'data-gift-auto="1"', $html );
-		$this->assertStringContainsString( 'od 1.490 RSD', $html );
-		$this->assertStringContainsString( 'od 3.500 RSD', $html );
+		$this->assertStringContainsString( 'class="gift-card gift-card--solo"', $html );
+		$this->assertStringContainsString( 'Magična krpa Avokado', $html );
+		$this->assertStringContainsString( '<strong>1.490 RSD</strong>', $html );
+		$this->assertStringNotContainsString( '2.500', $html );
+		$this->assertStringNotContainsString( '3.500', $html );
+		$this->assertStringNotContainsString( 'data-gift-pick', $html );
+		$this->assertStringNotContainsString( 'data-gift-auto', $html );
 		$this->assertStringContainsString( 'data-gift-fab', $html );
 
-		// After a pick: the hero's button, to the builder, hidden until then.
-		$this->assertStringContainsString( '<div class="gift-popup__next" data-gift-next hidden>', $html );
+		// The way on is shown at once: there is nothing to pick first.
+		$this->assertStringContainsString( '<div class="gift-popup__next" data-gift-next>', $html );
 		$this->assertStringContainsString( 'href="https://example.test/#napravi-paket"', $html );
 		$this->assertMatchesRegularExpression( '/gift-popup__buy-label">(Uzmi \d, plati \d|Izaberi paket)</', $html );
 	}
 
-	public function test_the_popup_waits_to_be_asked_on_the_builder_page(): void {
-		Functions\when( 'is_cart' )->justReturn( false );
-		Functions\when( 'is_checkout' )->justReturn( false );
-		Functions\expect( 'is_page' )->with( 'napravi-paket' )->andReturn( true );
-
-		if ( ! class_exists( '\WC_AJAX' ) ) {
-			eval( 'class WC_AJAX { public static function get_endpoint( $a ) { return "/?wc-ajax=" . $a; } }' );
-		}
-
-		$html = ( new BlackFriday( $this->pricing() ) )->popup();
-
-		$this->assertStringContainsString( 'data-gift-auto="0"', $html );
-		// The launcher stays: the gift is one tap away.
-		$this->assertStringContainsString( 'data-gift-fab', $html );
-	}
-
-	public function test_a_sold_out_colour_cannot_be_picked_in_the_popup(): void {
+	public function test_the_popup_names_the_next_cloth_once_one_sells_out(): void {
 		Functions\when( 'is_cart' )->justReturn( true );
 		Functions\when( 'is_checkout' )->justReturn( false );
-		Functions\when( 'is_page' )->justReturn( false );
 
-		if ( ! class_exists( '\WC_AJAX' ) ) {
-			eval( 'class WC_AJAX { public static function get_endpoint( $a ) { return "/?wc-ajax=" . $a; } }' );
-		}
-
-		$this->sold_out[ self::TOWEL_IDS['meda-krem'] ] = true;
+		$this->sold_out[ self::CLOTH_IDS['avokado-zalfija'] ] = true;
 
 		$html = ( new BlackFriday( $this->pricing() ) )->popup();
 
-		$this->assertMatchesRegularExpression( '/value="meda-krem"[^>]*disabled/', $html );
-		$this->assertMatchesRegularExpression( '/value="meda-roze"[^>]*checked/', $html );
-		// On the cart it waits to be asked, and the cart has its own button.
-		$this->assertStringContainsString( 'data-gift-auto="0"', $html );
+		$this->assertStringContainsString( 'Magična krpa Kruška', $html );
+		// On the cart the gift is already a line: no launcher, no way back.
 		$this->assertStringNotContainsString( 'data-gift-fab', $html );
 		$this->assertStringNotContainsString( 'data-gift-next', $html );
+
+		$this->sold_out[ self::CLOTH_IDS['avokado-limeta'] ] = true;
+		$this->assertSame( '', ( new BlackFriday( $this->pricing() ) )->popup() );
 	}
 
-	public function test_the_phone_hero_shows_both_gifts_and_keeps_the_hero_button(): void {
+	public function test_the_phone_hero_shows_the_cloth_and_keeps_the_hero_button(): void {
 		$html = BlackFriday::hero( 'Uzmi 3, plati 2', '1.490 RSD' );
 
-		$this->assertStringContainsString( 'class="bf-hero"', $html );
-		$this->assertSame( 2, substr_count( $html, 'class="bf-hero__gift"' ) );
-		$this->assertStringContainsString( '<span class="bf-hero__or">ili</span>', $html );
+		$this->assertStringContainsString( 'class="bf-hero bf-hero--one"', $html );
+		$this->assertSame( 1, substr_count( $html, 'class="bf-hero__gift"' ) );
+		$this->assertStringNotContainsString( 'bf-hero__or', $html );
+		$this->assertStringNotContainsString( 'bf-hero__steps', $html );
 		$this->assertStringContainsString( 'Uzmi 3, plati 2', $html );
-		$this->assertStringContainsString( '1.490 RSD', $html );
-		$this->assertStringContainsString( 'data-gift-open', $html );
+		$this->assertStringContainsString( '<strong>1.490 RSD</strong>', $html );
 		$this->assertStringContainsString( '<span class="bf-hero__badge">Novogodišnja akcija</span>', $html );
 		$this->assertDoesNotMatchRegularExpression( '/\d{1,2}\.\d{1,2}\./', $html, 'No end date anywhere.' );
 	}
 
-	public function test_the_phone_hero_drops_a_sold_out_gift_and_goes_quiet_when_off(): void {
-		$this->sold_out[ self::CLOTH_IDS['avokado-limeta'] ] = true;
-
-		$html = BlackFriday::hero( 'Izaberi paket', '790 RSD' );
-		$this->assertSame( 1, substr_count( $html, 'class="bf-hero__gift"' ) );
-		$this->assertStringNotContainsString( 'bf-hero__or', $html );
-
+	public function test_the_phone_hero_goes_quiet_when_off_or_out_of_cloths(): void {
 		$this->options[ BlackFriday::ENABLED_OPTION ] = 'no';
 		unset( $_COOKIE[ BlackFriday::PREVIEW_COOKIE ] );
 		$this->assertSame( '', BlackFriday::hero( 'Izaberi paket', '790 RSD' ) );

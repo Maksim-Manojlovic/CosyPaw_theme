@@ -53,6 +53,11 @@ final class MiniCart {
 	public const AJAX_ADD = 'cosypaw_mini_cart_add';
 
 	/**
+	 * wc-ajax action: "Dodaj još N", the towels that make delivery free.
+	 */
+	public const AJAX_FILL = 'cosypaw_mini_cart_fill';
+
+	/**
 	 * Nonce action for changing quantities.
 	 */
 	public const NONCE = 'cosypaw-mini-cart';
@@ -117,6 +122,7 @@ final class MiniCart {
 		add_action( 'wc_ajax_' . self::AJAX_VIEW, array( $this, 'ajax_view' ) );
 		add_action( 'wc_ajax_' . self::AJAX_QTY, array( $this, 'ajax_qty' ) );
 		add_action( 'wc_ajax_' . self::AJAX_ADD, array( $this, 'ajax_add' ) );
+		add_action( 'wc_ajax_' . self::AJAX_FILL, array( $this, 'ajax_fill' ) );
 
 		add_action( 'woocommerce_add_to_cart', array( $this, 'flag_open' ), 10, 6 );
 	}
@@ -154,7 +160,7 @@ final class MiniCart {
 		}
 
 		return sprintf(
-			'<dialog class="mini-cart" data-mini-cart data-endpoint-view="%1$s" data-endpoint-qty="%2$s" data-endpoint-add="%3$s" data-cart-url="%8$s"%4$s aria-labelledby="mini-cart-title">' .
+			'<dialog class="mini-cart" data-mini-cart data-endpoint-view="%1$s" data-endpoint-qty="%2$s" data-endpoint-add="%3$s" data-endpoint-fill="%9$s" data-cart-url="%8$s"%4$s aria-labelledby="mini-cart-title">' .
 				'<div class="mini-cart__panel">' .
 					'<div class="mini-cart__head">' .
 						'<h2 class="mini-cart__title" id="mini-cart-title">%5$s <span class="mini-cart__count" data-mini-cart-count></span></h2>' .
@@ -172,7 +178,8 @@ final class MiniCart {
 			esc_html__( 'Korpa', 'cosypaw' ),
 			esc_attr__( 'Zatvori', 'cosypaw' ),
 			esc_html__( 'Učitavam korpu…', 'cosypaw' ),
-			esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) )
+			esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) ),
+			esc_url( \WC_AJAX::get_endpoint( self::AJAX_FILL ) )
 		);
 	}
 
@@ -312,6 +319,21 @@ final class MiniCart {
 	}
 
 	/**
+	 * Add the towels the fill button offers. No nonce, for the reason
+	 * ajax_add() gives; Upsell::fill_cart() works the towels out again rather
+	 * than taking them from the request.
+	 *
+	 * @return void
+	 */
+	public function ajax_fill(): void {
+		if ( ! $this->upsell->fill_cart() ) {
+			$this->respond( __( 'Dodavanje nije uspelo. Pokušajte ponovo.', 'cosypaw' ), 400 );
+		}
+
+		$this->respond( '', 200, true );
+	}
+
+	/**
 	 * Recalculate and answer with the panel, the pill and the count.
 	 *
 	 * @param string $error  Message to show at the top of the panel.
@@ -408,7 +430,7 @@ final class MiniCart {
 			$this->progress( $offer ),
 			$this->lines( $cart ),
 			$this->fees( $cart ),
-			$this->picks( $offer ) . $this->pillow_picks( $offer ),
+			$this->fill_or_picks( $offer ) . $this->pillow_picks( $offer ),
 			$this->foot( $cart, $offer )
 		);
 	}
@@ -576,6 +598,24 @@ final class MiniCart {
 		}
 
 		return '' !== $out ? '<ul class="mini-cart__fees">' . $out . '</ul>' : '';
+	}
+
+	/**
+	 * "Dodaj još N" while one tap can win free delivery; the row of single
+	 * towels otherwise. The row was mostly scrolled and almost never added
+	 * from, and a single towel did not reach the bar anyway.
+	 *
+	 * @param array<string,mixed> $offer Upsell::drawer_offer().
+	 * @return string
+	 */
+	private function fill_or_picks( array $offer ): string {
+		$fill = $offer['fill'] ?? null;
+
+		if ( is_array( $fill ) ) {
+			return '<div class="mini-cart__fill">' . Upsell::fill_button( $fill, false ) . '</div>';
+		}
+
+		return $this->picks( $offer );
 	}
 
 	/**

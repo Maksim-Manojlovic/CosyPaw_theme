@@ -1,23 +1,18 @@
 /**
- * GiftPopup — the "Crni petak" gift picker (Theme\BlackFriday::popup()).
+ * GiftPopup — the New Year gift popup (Theme\BlackFriday::popup()).
  *
  * A native <dialog>: it brings its own focus trap, Esc to close and a
  * backdrop. Anything carrying [data-gift-open] opens it — the launcher pill,
- * the ladder in the cart, the "Promeni poklon" link under a gift line — and it
- * opens itself once per promotion, as soon as the first page of a visit has
- * painted — except on the cart and the checkout, where the shopper is
- * already busy.
+ * the strip above the shop. It never opens by itself: over the front page its
+ * "×" was the most tapped thing there, between the ad visitor and the
+ * packages.
  *
- * The pick is posted to a wc-ajax endpoint that stores it in the WooCommerce
- * session; the cart reads it from there. It is also remembered in the browser,
- * because the popup's markup is the same for every visitor (page caching) and
- * the chosen card has to be marked from here.
+ * Where the markup offers a pick ([data-gift-pick], only while the offer has
+ * a step to choose at), the pick is posted to a wc-ajax endpoint that stores
+ * it in the WooCommerce session, and remembered in the browser so the chosen
+ * card can be marked on cached pages.
  */
-const SEEN_KEY = 'cosypaw-gift-seen';
 const CHOICE_KEY = 'cosypaw-gift-choice';
-// Long enough for the page to paint behind the backdrop, short enough to read
-// as "at once": five seconds lost most visitors to their first click.
-const AUTO_OPEN_MS = 600;
 
 const store = {
 	get(key) {
@@ -56,13 +51,6 @@ export class GiftPopup {
 
 		this.restore();
 		this.tuckBesideHero();
-
-		if (dialog.dataset.giftAuto === '1' && store.get(SEEN_KEY) !== this.promo) {
-			this.timer = window.setTimeout(() => {
-				// Not over another dialog the visitor has open.
-				if (!document.querySelector('dialog[open]')) this.open();
-			}, AUTO_OPEN_MS);
-		}
 	}
 
 	/**
@@ -77,8 +65,9 @@ export class GiftPopup {
 	 */
 	tuckBesideHero() {
 		// The shop's own strip (.shop-promo) opens the same picker, so the
-		// pill steps aside beside it too.
-		const targets = document.querySelectorAll('.bf-hero, .shop-promo, .site-footer');
+		// pill steps aside beside it too. And beside the builder's "Dodaj u
+		// korpu": on a phone the pill sat on top of it.
+		const targets = document.querySelectorAll('.bf-hero, .shop-promo, .site-footer, [data-add-bundle]');
 		if (!targets.length || !this.fab || !('IntersectionObserver' in window)) return;
 
 		const showing = new Set();
@@ -93,9 +82,6 @@ export class GiftPopup {
 	}
 
 	open() {
-		window.clearTimeout(this.timer);
-		store.set(SEEN_KEY, this.promo);
-
 		if (this.dialog.open) return;
 
 		if (typeof this.dialog.showModal === 'function') {

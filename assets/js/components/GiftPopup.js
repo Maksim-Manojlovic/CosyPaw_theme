@@ -67,7 +67,12 @@ export class GiftPopup {
 		// The shop's own strip (.shop-promo) opens the same picker, so the
 		// pill steps aside beside it too. And beside the builder's "Dodaj u
 		// korpu": on a phone the pill sat on top of it.
-		const targets = document.querySelectorAll('.bf-hero, .shop-promo, .site-footer, [data-add-bundle]');
+		// On a phone also beside the two package cards: at 320px they fill
+		// the screen and the pill sat on the first card's courier total.
+		const phone = window.matchMedia && window.matchMedia('(max-width: 560px)').matches;
+		const targets = document.querySelectorAll(
+			'.bf-hero, .shop-promo, .site-footer, [data-add-bundle]' + (phone ? ', .pkg-grid--two' : '')
+		);
 		if (!targets.length || !this.fab || !('IntersectionObserver' in window)) return;
 
 		const showing = new Set();

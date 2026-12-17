@@ -322,12 +322,66 @@ final class Upsell {
 		$ok = true;
 
 		foreach ( $offer['motifs'] as $product_id ) {
-			/** This filter is documented in woocommerce/includes/class-wc-form-handler.php */
-			$valid = (bool) apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, 1 );
-			$ok    = $valid && false !== $cart->add_to_cart( $product_id, 1 ) && $ok;
+			$ok = $this->add_offered( $cart, (int) $product_id ) && $ok;
 		}
 
 		return $ok;
+	}
+
+	/**
+	 * Put one offered towel in the cart: the fill button's, and the mini
+	 * cart's "Dodaj".
+	 *
+	 * The penguin is a variable product, and WooCommerce refuses its parent
+	 * without a colour: it goes in by the first colour on sale, as its card
+	 * lists them. Every other towel is a simple product.
+	 *
+	 * @param \WC_Cart $cart       The cart.
+	 * @param int      $product_id Motif product id.
+	 * @return bool Whether it went in.
+	 */
+	public function add_offered( \WC_Cart $cart, int $product_id ): bool {
+		$variation    = $this->motif_variation( $product_id );
+		$variation_id = (int) ( $variation['variation_id'] ?? 0 );
+		$variation    = $variation_id > 0 ? array( 'attribute_' . PenguinColours::ATTRIBUTE_KEY => (string) $variation['value'] ) : array();
+
+		/** This filter is documented in woocommerce/includes/class-wc-form-handler.php */
+		$valid = (bool) apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, 1, $variation_id, $variation );
+
+		return $valid && false !== $cart->add_to_cart( $product_id, 1, $variation_id, $variation );
+	}
+
+	/**
+	 * The colour an offered motif goes into the cart in, by product id.
+	 *
+	 * @param int $product_id Motif product id.
+	 * @return array{variation_id:int,value:string}|null
+	 */
+	private function motif_variation( int $product_id ): ?array {
+		return $this->motif_colour( $this->motifs()[ $product_id ] ?? array() );
+	}
+
+	/**
+	 * The colour a motif goes into the cart in: the first its row lists
+	 * (PenguinColours::card_colours(), on sale only, in the product page's
+	 * order), or null for a motif without colours.
+	 *
+	 * @param array<string,mixed> $motif Catalogue row.
+	 * @return array{variation_id:int,value:string}|null
+	 */
+	private function motif_colour( array $motif ): ?array {
+		foreach ( (array) ( $motif['colours'] ?? array() ) as $colour ) {
+			$id = (int) ( $colour['variation_id'] ?? 0 );
+
+			if ( $id > 0 && '' !== (string) ( $colour['value'] ?? '' ) ) {
+				return array(
+					'variation_id' => $id,
+					'value'        => (string) $colour['value'],
+				);
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -1370,13 +1424,20 @@ final class Upsell {
 			? (string) wc_get_checkout_url()
 			: (string) ( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) );
 
-		return add_query_arg(
-			array(
-				'add-to-cart'    => $product_id,
-				self::STAY_PARAM => $stay,
-			),
-			$base
-		);
+		$args = array( 'add-to-cart' => $product_id );
+
+		// The penguin's link names its colour: WooCommerce refuses the bare
+		// parent. CheckoutUpsell.js posts the variation id for the same reason.
+		$colour = $this->motif_variation( $product_id );
+
+		if ( null !== $colour ) {
+			$args['variation_id']                                = $colour['variation_id'];
+			$args[ 'attribute_' . PenguinColours::ATTRIBUTE_KEY ] = $colour['value'];
+		}
+
+		$args[ self::STAY_PARAM ] = $stay;
+
+		return add_query_arg( $args, $base );
 	}
 
 	/**
@@ -1397,9 +1458,17 @@ final class Upsell {
 			// Rows carry no 'available' key at all until WooCommerce injects
 			// one; a retired motif carries it as false and must not be offered,
 			// and neither must one that is sold out.
-			if ( $product_id > 0 && Storefront::sellable( $motif ) ) {
-				$motifs[ $product_id ] = $motif;
+			if ( $product_id < 1 || ! Storefront::sellable( $motif ) ) {
+				continue;
 			}
+
+			// The penguin goes in by a colour: without one on sale it cannot
+			// be added, so nothing offers it.
+			if ( PenguinColours::MOTIF === ( $motif['id'] ?? '' ) && null === $this->motif_colour( $motif ) ) {
+				continue;
+			}
+
+			$motifs[ $product_id ] = $motif;
 		}
 
 		$this->motifs = $motifs;

@@ -258,32 +258,44 @@ if ( ! class_exists( 'WC_Cart' ) ) {
 
 		/**
 		 * Add a line the way WooCommerce does: keyed by product and item data,
-		 * the product as `data`.
+		 * the product as `data`. A product listed in $variable is refused without a variation, as
+		 * WooCommerce refuses a variable product's parent.
 		 *
 		 * @param int                 $product_id     Product id.
 		 * @param int                 $quantity       Quantity.
-		 * @param int                 $variation_id   Unused.
-		 * @param array<string,mixed> $variation      Unused.
+		 * @param int                 $variation_id   Variation id.
+		 * @param array<string,mixed> $variation      Variation attributes.
 		 * @param array<string,mixed> $cart_item_data Extra item data.
-		 * @return string Cart item key.
+		 * @return string|false Cart item key, or false when refused.
 		 */
 		public function add_to_cart( $product_id = 0, $quantity = 1, $variation_id = 0, $variation = array(), $cart_item_data = array() ) {
-			unset( $variation_id, $variation );
+			if ( in_array( (int) $product_id, $this->variable, true ) && (int) $variation_id < 1 ) {
+				return false;
+			}
 
-			$key = md5( $product_id . serialize( $cart_item_data ) );
+			$key = md5( $product_id . $variation_id . serialize( $cart_item_data ) );
 
 			$this->contents[ $key ] = array_merge(
 				$cart_item_data,
 				array(
-					'key'        => $key,
-					'product_id' => (int) $product_id,
-					'quantity'   => (int) $quantity,
-					'data'       => new \WC_Product( 'Proizvod ' . $product_id, '399', true, (int) $product_id ),
+					'key'          => $key,
+					'product_id'   => (int) $product_id,
+					'variation_id' => (int) $variation_id,
+					'variation'    => (array) $variation,
+					'quantity'     => (int) $quantity,
+					'data'         => new \WC_Product( 'Proizvod ' . $product_id, '399', true, (int) $product_id ),
 				)
 			);
 
 			return $key;
 		}
+
+		/**
+		 * Variable products: add_to_cart() refuses them without a variation.
+		 *
+		 * @var int[]
+		 */
+		public array $variable = array();
 
 		/**
 		 * Remove a line, keeping it in the removed list as WooCommerce does.

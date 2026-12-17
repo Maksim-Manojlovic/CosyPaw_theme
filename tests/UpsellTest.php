@@ -31,6 +31,7 @@ require_once dirname( __DIR__ ) . '/inc/WooCommerce.php';
 require_once dirname( __DIR__ ) . '/inc/BundlePricing.php';
 require_once dirname( __DIR__ ) . '/inc/CheckoutSetup.php';
 require_once dirname( __DIR__ ) . '/inc/Storefront.php';
+require_once dirname( __DIR__ ) . '/inc/PenguinColours.php';
 require_once dirname( __DIR__ ) . '/inc/Upsell.php';
 
 final class UpsellTest extends TestCase {
@@ -66,9 +67,27 @@ final class UpsellTest extends TestCase {
 	 */
 	private \WC_Cart $cart;
 
+	/**
+	 * Extra keys for a motif's catalogue row, by motif id: what other modules
+	 * add through the same filter (the penguin's colours).
+	 *
+	 * @var array<string,array<string,mixed>>
+	 */
+	private array $row_extra = array();
+
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
+
+		// As the live shop has it: the penguin on sale in more than one colour.
+		$this->row_extra = array(
+			'pingvin' => array(
+				'colours' => array(
+					array( 'value' => 'Plava', 'variation_id' => 307 ),
+					array( 'value' => 'Roze', 'variation_id' => 315 ),
+				),
+			),
+		);
 
 		Functions\stubs(
 			array(
@@ -106,7 +125,7 @@ final class UpsellTest extends TestCase {
 		Functions\when( 'get_option' )->justReturn( array( 'zirafa' => self::MOTIF_ID ) );
 
 		Functions\when( 'apply_filters' )->alias(
-			static function ( string $hook, $value = null ) {
+			function ( string $hook, $value = null ) {
 				if ( 'cosypaw_catalog_packages' === $hook ) {
 					$product_id = 100;
 					foreach ( $value as &$package ) {
@@ -128,6 +147,7 @@ final class UpsellTest extends TestCase {
 						$motif['price']      = self::LIVE_PRICES['solo'];
 						$motif['available']  = true;
 						$motif['permalink']  = 'http://example.test/peskiric/' . $motif['id'] . '/';
+						$motif               = array_merge( $motif, $this->row_extra[ $motif['id'] ] ?? array() );
 					}
 					unset( $motif );
 
@@ -606,6 +626,96 @@ final class UpsellTest extends TestCase {
 		$this->assertNotNull( $offer );
 		$this->assertSame( 3, $offer['count'] );
 		$this->assertSame( array( 'Pingvin', 'Koala', 'Meda' ), $offer['names'] );
+	}
+
+	/**
+	 * The penguin is a variable product: WooCommerce refuses its parent
+	 * without a colour. On the live cart (17 Dec) "Dodaj još 3" named Pingvin,
+	 * Koala and Meda and put in only Koala and Meda. The tap adds the penguin
+	 * by its first colour on sale, so every towel the button names goes in.
+	 */
+	public function test_the_fill_puts_the_penguin_in_by_its_colour(): void {
+		$this->cart = new \WC_Cart(
+			array(
+				array(
+					'product_id'     => self::DUO_ID,
+					'quantity'       => 1,
+					'cosypaw_motifs' => 'zirafa,kapibara,krofna',
+					'data'           => new \WC_Product( '2+1 paket', '1490', true, self::DUO_ID ),
+				),
+			)
+		);
+
+		$method             = new \stdClass();
+		$method->id         = 'free_shipping';
+		$method->requires   = 'min_amount';
+		$method->min_amount = 2980;
+
+		\WC_Shipping_Zones::$zone = new \WC_Shipping_Zone( array( $method ) );
+		$shipping                 = new \WC_Mock_Shipping( array() );
+		Functions\when( 'WC' )->alias( fn () => new \WC_Mock_WC( $this->cart, $shipping ) );
+
+		$upsell = new Upsell( 'cosypaw', new BundlePricing( 'cosypaw', new Catalog() ), new Catalog() );
+		$offer  = $upsell->fill_offer();
+
+		$this->assertNotNull( $offer );
+		$this->assertSame( 'Pingvin', $offer['names'][0] );
+
+		$penguin             = (int) $offer['motifs'][0];
+		$this->cart->variable = array( $penguin );
+
+		$this->assertTrue( $upsell->fill_cart() );
+
+		$added = array_values( array_filter( $this->cart->get_cart(), static fn( array $line ): bool => self::DUO_ID !== $line['product_id'] ) );
+
+		$this->assertSame( $offer['motifs'], array_column( $added, 'product_id' ) );
+		$this->assertSame( 307, $added[0]['variation_id'] );
+		$this->assertSame( array( 'attribute_boja' => 'Plava' ), $added[0]['variation'] );
+	}
+
+	/**
+	 * The strip's penguin tile names a colour: a bare add-to-cart of the
+	 * variable parent is refused, on the link and over AJAX alike.
+	 */
+	public function test_the_penguin_tile_adds_a_colour(): void {
+		$markup = $this->panel( array( array( 'id' => self::MOTIF_ID, 'qty' => 3, 'price' => self::LIVE_PRICES['solo'] ) ) );
+
+		$this->assertMatchesRegularExpression( '/add-to-cart=\d+&amp;variation_id=307&amp;attribute_boja=Plava&amp;cosypaw-stay=|add-to-cart=\d+&variation_id=307&attribute_boja=Plava&cosypaw-stay=/', $markup );
+	}
+
+	/**
+	 * A penguin row without a colour on sale cannot be added, so the button
+	 * does not name it: the next bestseller takes its place.
+	 */
+	public function test_the_fill_passes_over_a_penguin_without_a_colour(): void {
+		$this->row_extra = array();
+
+		$this->cart = new \WC_Cart(
+			array(
+				array(
+					'product_id'     => self::DUO_ID,
+					'quantity'       => 1,
+					'cosypaw_motifs' => 'zirafa,kapibara,krofna',
+					'data'           => new \WC_Product( '2+1 paket', '1490', true, self::DUO_ID ),
+				),
+			)
+		);
+
+		$method             = new \stdClass();
+		$method->id         = 'free_shipping';
+		$method->requires   = 'min_amount';
+		$method->min_amount = 2980;
+
+		\WC_Shipping_Zones::$zone = new \WC_Shipping_Zone( array( $method ) );
+		$shipping                 = new \WC_Mock_Shipping( array() );
+		Functions\when( 'WC' )->alias( fn () => new \WC_Mock_WC( $this->cart, $shipping ) );
+
+		$offer = ( new Upsell( 'cosypaw', new BundlePricing( 'cosypaw', new Catalog() ), new Catalog() ) )->fill_offer();
+
+		$this->assertNotNull( $offer );
+		$this->assertSame( 3, $offer['count'] );
+		$this->assertNotContains( 'Pingvin', $offer['names'] );
+		$this->assertSame( array( 'Koala', 'Meda' ), array_slice( $offer['names'], 0, 2 ) );
 	}
 
 	/**

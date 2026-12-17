@@ -54,7 +54,11 @@ export class CheckoutUpsell {
 			return;
 		}
 
-		const id = new URL(pick.href, window.location.href).searchParams.get('add-to-cart');
+		// The penguin's link names a colour. WooCommerce's AJAX add takes a
+		// variation's own id and works out the parent and colour from it; the
+		// bare parent it refuses.
+		const query = new URL(pick.href, window.location.href).searchParams;
+		const id = query.get('variation_id') || query.get('add-to-cart');
 
 		if (!id || !this.$ || !this.params || !this.params.wc_ajax_url) return;
 

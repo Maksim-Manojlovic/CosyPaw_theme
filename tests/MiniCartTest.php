@@ -37,6 +37,7 @@ require_once dirname( __DIR__ ) . '/inc/WooCommerce.php';
 require_once dirname( __DIR__ ) . '/inc/BundlePricing.php';
 require_once dirname( __DIR__ ) . '/inc/CheckoutSetup.php';
 require_once dirname( __DIR__ ) . '/inc/Storefront.php';
+require_once dirname( __DIR__ ) . '/inc/PenguinColours.php';
 require_once dirname( __DIR__ ) . '/inc/Upsell.php';
 require_once dirname( __DIR__ ) . '/inc/FloatingCart.php';
 require_once dirname( __DIR__ ) . '/inc/ProductLine.php';
@@ -90,6 +91,21 @@ final class MiniCartTest extends TestCase {
 	 * @var array<string,mixed>
 	 */
 	private array $session = array();
+
+	/**
+	 * Extra keys for a motif's catalogue row, by motif id: the penguin's
+	 * colours, as PenguinColours adds them on the live shop.
+	 *
+	 * @var array<string,array<string,mixed>>
+	 */
+	private array $row_extra = array(
+		'pingvin' => array(
+			'colours' => array(
+				array( 'value' => 'Plava', 'variation_id' => 307 ),
+				array( 'value' => 'Roze', 'variation_id' => 315 ),
+			),
+		),
+	);
 
 	protected function setUp(): void {
 		parent::setUp();
@@ -146,7 +162,7 @@ final class MiniCartTest extends TestCase {
 		);
 
 		Functions\when( 'apply_filters' )->alias(
-			static function ( string $hook, $value = null ) {
+			function ( string $hook, $value = null ) {
 				if ( 'cosypaw_catalog_packages' === $hook ) {
 					$product_id = 100;
 					foreach ( $value as &$package ) {
@@ -165,6 +181,7 @@ final class MiniCartTest extends TestCase {
 						$motif['product_id'] = ++$product_id;
 						$motif['price']      = 790;
 						$motif['available']  = true;
+						$motif               = array_merge( $motif, $this->row_extra[ $motif['id'] ] ?? array() );
 					}
 					unset( $motif );
 
@@ -480,6 +497,40 @@ final class MiniCartTest extends TestCase {
 		}
 
 		$this->assertSame( 1, $this->cart->get_cart_contents_count() );
+	}
+
+	/**
+	 * The penguin is a variable product: WooCommerce refuses its parent
+	 * without a colour, so "Dodaj" puts it in by its first colour on sale.
+	 */
+	public function test_the_penguin_goes_in_by_its_colour(): void {
+		Functions\when( 'wp_unslash' )->returnArg();
+		Functions\when( 'absint' )->alias( static fn( $n ) => abs( (int) $n ) );
+
+		$penguin = 0;
+		foreach ( ( new Catalog() )->products() as $motif ) {
+			if ( 'pingvin' === $motif['id'] ) {
+				$penguin = (int) $motif['product_id'];
+			}
+		}
+
+		$this->assertGreaterThan( 0, $penguin );
+
+		$this->cart->variable = array( $penguin );
+		$_POST['product_id']  = (string) $penguin;
+
+		try {
+			$this->mini_cart()->ajax_add();
+			$this->fail( 'The endpoint should have answered.' );
+		} catch ( JsonSent $sent ) {
+			$this->assertTrue( $sent->success );
+		}
+
+		$line = array_values( $this->cart->get_cart() )[0] ?? array();
+
+		$this->assertSame( $penguin, $line['product_id'] ?? 0 );
+		$this->assertSame( 307, $line['variation_id'] ?? 0 );
+		$this->assertSame( array( 'attribute_boja' => 'Plava' ), $line['variation'] ?? array() );
 	}
 
 	/**

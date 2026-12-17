@@ -305,10 +305,16 @@ final class MiniCart {
 			$this->respond( __( 'Taj peškir trenutno nije u ponudi.', 'cosypaw' ), 400 );
 		}
 
-		/** This filter is documented in woocommerce/includes/class-wc-form-handler.php */
-		$valid = (bool) apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, 1 );
+		if ( $this->upsell->offers( $product_id ) ) {
+			// A towel; the penguin among them goes in by a colour.
+			$added = $this->upsell->add_offered( $cart, $product_id );
+		} else {
+			/** This filter is documented in woocommerce/includes/class-wc-form-handler.php */
+			$added = (bool) apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, 1 )
+				&& false !== $cart->add_to_cart( $product_id, 1 );
+		}
 
-		if ( ! $valid || false === $cart->add_to_cart( $product_id, 1 ) ) {
+		if ( ! $added ) {
 			$this->respond( __( 'Dodavanje nije uspelo. Pokušajte ponovo.', 'cosypaw' ), 400 );
 		}
 

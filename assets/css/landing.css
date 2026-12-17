@@ -3447,6 +3447,14 @@ a.testimonial__meta:focus-visible {
 		font-size: 28px;
 	}
 
+	/* In the site's own font "Dodaj u korpu • 1.490 RSD" broke onto two
+	   lines and pushed the button under the fold. */
+	.builder-summary .builder-cta__btn {
+		padding: 15px 16px;
+		font-size: clamp(15px, 4.4vw, 18px);
+		white-space: nowrap;
+	}
+
 	.pkg-grid--two {
 		gap: 10px;
 	}
@@ -3464,8 +3472,10 @@ a.testimonial__meta:focus-visible {
 		font-size: 18px;
 	}
 
+	/* "1.490 RSD" stays on one line on a 320px phone too. */
 	.pkg-grid--two .pkg-price {
-		font-size: 26px;
+		font-size: clamp(20px, 6.6vw, 26px);
+		white-space: nowrap;
 	}
 
 	.pkg-grid--two .pkg-old {

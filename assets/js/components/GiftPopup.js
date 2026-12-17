@@ -65,8 +65,9 @@ export class GiftPopup {
 	 */
 	tuckBesideHero() {
 		// The shop's own strip (.shop-promo) opens the same picker, so the
-		// pill steps aside beside it too.
-		const targets = document.querySelectorAll('.bf-hero, .shop-promo, .site-footer');
+		// pill steps aside beside it too. And beside the builder's "Dodaj u
+		// korpu": on a phone the pill sat on top of it.
+		const targets = document.querySelectorAll('.bf-hero, .shop-promo, .site-footer, [data-add-bundle]');
 		if (!targets.length || !this.fab || !('IntersectionObserver' in window)) return;
 
 		const showing = new Set();

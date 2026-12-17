@@ -1,10 +1,15 @@
 /**
  * BundleBuilder
  *
- * Interactive "Napravi svoj paket" section: pick a package tier (solo/duo),
- * fill its motif slots from the gallery, then add the assembled bundle to the
- * cart. Mirrors the design prototype's UX (slots, used-count badges, "Iznenadi
- * me", "Očisti", CTA states, warn toasts).
+ * Interactive "Uzmi 3, plati 2" section: two cards (the package, and two of
+ * it), each arriving already filled — the towel from the ad (?motif=) first,
+ * the shop's bestsellers (data-bestsellers) after it — so "Dodaj u korpu"
+ * works on the first tap. "Zameni" under a towel opens the whole range in a
+ * dialog ([data-motif-picker]); a tap there swaps that one towel.
+ *
+ * Towels the builder put in itself are marked as such (this.auto): a towel the
+ * visitor chooses anywhere on the page replaces the first of those rather
+ * than growing the bundle past its card.
  *
  * The tier is where the bundle starts, not where it ends. Once its slots are
  * full the next one unlocks, so a fourth towel is a single on top of the
@@ -58,6 +63,9 @@ export class BundleBuilder {
 				shipMissing: 'Još %1$s do besplatne dostave (od %2$s)',
 				notFull: 'Paket nije popunjen, izaberi još %d',
 				removeMotif: 'Ukloni peškir',
+				swapMotif: 'Zameni',
+				swapMotifLabel: 'Zameni peškir %s',
+				swapped: 'U paketu: %s',
 				adding: 'Dodajem…',
 				addFailed: 'Dodavanje nije uspelo, pokušaj ponovo',
 				nudgeFree: 'Sledeći peškir je besplatan, izaberi ga',
@@ -109,6 +117,19 @@ export class BundleBuilder {
 		this._why = why.length ? why[Math.floor(Math.random() * why.length)] : '';
 
 		this.picks = [];
+		// Parallel to picks: true where the builder chose the towel itself.
+		this.auto = [];
+		// The bestsellers that fill a package, as far as the gallery sells them.
+		this.bestsellers = (root.dataset.bestsellers || '')
+			.split(',')
+			.map((id) => id.trim())
+			.filter((id) => id && this._motifById(id));
+		// The range behind "Zameni", and the slot it is swapping.
+		this.pickerEl = root.querySelector('[data-motif-picker]');
+		this.swapIndex = null;
+		// The tray follows the visitor only once they have touched the
+		// bundle: a package filled on arrival is not one they started.
+		this.touched = false;
 		// The markup ships one tier already pressed (see front-page.php). The
 		// fallbacks cover markup that does not: prefer data-default-package,
 		// then the first tier, so the builder is never a dead grid.
@@ -132,8 +153,104 @@ export class BundleBuilder {
 		root.addEventListener('click', this._onClick);
 
 		this._initTray();
-		this._render();
+		this._initPicker();
 		this._applyDeepLink();
+		// A size named in the link is the ad's choice, not the visitor's.
+		this.touched = false;
+		this._prefill();
+		this._render();
+	}
+
+	/**
+	 * Fill the selected package up to its size: bestsellers first, then the
+	 * rest of the range, never a towel twice while others are left.
+	 * @private
+	 */
+	_prefill() {
+		if (!this.selected) return;
+		const qty = this._qty();
+		const pool = this.bestsellers.concat(this.motifs.map((m) => m.dataset.motifId));
+
+		this._syncAuto();
+		for (const id of pool) {
+			if (this.picks.length >= qty) break;
+			if (this.picks.includes(id)) continue;
+			this.picks.push(id);
+			this.auto.push(true);
+		}
+	}
+
+	/** Keep this.auto as long as this.picks; added towels are the visitor's. @private */
+	_syncAuto() {
+		while (this.auto.length < this.picks.length) this.auto.push(false);
+		this.auto.length = this.picks.length;
+	}
+
+	/**
+	 * Wire the "Zameni" dialog: a tap on the backdrop closes it, and focus
+	 * goes back to the swap button of the slot it was opened for.
+	 * @private
+	 */
+	_initPicker() {
+		if (!this.pickerEl) return;
+
+		this.pickerEl.addEventListener('click', (e) => {
+			if (e.target === this.pickerEl) this._closePicker();
+		});
+		this.pickerEl.addEventListener('close', () => {
+			const index = this.swapIndex;
+			this.swapIndex = null;
+			document.documentElement.classList.remove('has-motif-picker');
+			const back = index === null || !this.slotsEl ? null : this.slotsEl.querySelector(`[data-slot-swap="${index}"]`);
+			if (back) back.focus();
+		});
+	}
+
+	/** @private */
+	_openPicker(index) {
+		if (!this.pickerEl) return;
+		this.swapIndex = index;
+		if (typeof this.pickerEl.showModal === 'function') {
+			if (!this.pickerEl.open) this.pickerEl.showModal();
+		} else {
+			this.pickerEl.setAttribute('open', '');
+		}
+		document.documentElement.classList.add('has-motif-picker');
+	}
+
+	/** @private */
+	_closePicker() {
+		if (!this.pickerEl) return;
+		if (typeof this.pickerEl.close === 'function') {
+			this.pickerEl.close();
+		} else {
+			this.pickerEl.removeAttribute('open');
+			this.pickerEl.dispatchEvent(new Event('close'));
+		}
+	}
+
+	/**
+	 * Put a towel in a slot, as the visitor's own choice.
+	 * @private
+	 */
+	_swap(index, id) {
+		if (index < 0 || index >= this._qty() || !this._motifById(id)) return;
+		this._syncAuto();
+		this.touched = true;
+		this.picks[index] = id;
+		this.auto[index] = false;
+
+		// A towel the builder put in on its own does not stay as a second copy
+		// of the one just chosen: it moves on to the next unused one.
+		const pool = this.bestsellers.concat(this.motifs.map((m) => m.dataset.motifId));
+		this.picks.forEach((pick, i) => {
+			if (i === index || pick !== id || !this.auto[i]) return;
+			const next = pool.find((p) => !this.picks.includes(p));
+			if (next) this.picks[i] = next;
+		});
+
+		this._freshFrom = index;
+		this._render();
 	}
 
 	/**
@@ -159,9 +276,9 @@ export class BundleBuilder {
 
 		if (!wanted || !this._motifById(wanted) || !this.selected) return;
 
-		this.addMotif(wanted);
-		// A one-towel package is complete on arrival: show it with its price.
-		if (this.picks.length === this._qty()) this._revealSummary();
+		// First, and the visitor's own: the towel the ad showed them.
+		this.picks = [wanted];
+		this.auto = [false];
 	}
 
 	/* ---------- helpers ---------- */
@@ -257,7 +374,23 @@ export class BundleBuilder {
 			return;
 		}
 
+		const swap = e.target.closest('[data-slot-swap]');
+		if (swap && this.root.contains(swap)) {
+			e.preventDefault();
+			this._openPicker(parseInt(swap.dataset.slotSwap, 10));
+			return;
+		}
+
 		const motif = e.target.closest('[data-motif-id]');
+		if (motif && this.root.contains(motif) && this.swapIndex !== null) {
+			e.preventDefault();
+			const index = this.swapIndex;
+			this._swap(index, motif.dataset.motifId);
+			this._toast(this.l10n.swapped.replace('%s', motif.dataset.name || ''));
+			this._closePicker();
+			return;
+		}
+
 		if (motif && this.root.contains(motif)) {
 			e.preventDefault();
 			const before = this.picks.length;
@@ -299,19 +432,59 @@ export class BundleBuilder {
 		if (el === this.selected) return;
 
 		this.selected = el;
+		this.touched = true;
 		this.tiers.forEach((t) => t.setAttribute('aria-pressed', t === el ? 'true' : 'false'));
+		// Down to the size, or up to it: from three to six the three already
+		// chosen stay first, and the next bestsellers join them.
+		this._syncAuto();
 		this.picks = this.picks.slice(0, this._qty());
+		this.auto = this.auto.slice(0, this._qty());
+		this._freshFrom = this.picks.length;
+		this._prefill();
 		this._render();
 	}
 
+	/**
+	 * A towel the visitor chose. Into an empty slot; else in place of the
+	 * first towel the builder chose itself; past the package only when every
+	 * towel in it is the visitor's own.
+	 *
+	 * @param {string} id
+	 * @returns {'added'|'replaced'|'kept'|null} What happened; null when nothing.
+	 */
 	addMotif(id) {
+		this._syncAuto();
+		this.touched = true;
+		const qty = this._qty();
+
+		if (this.picks.length >= qty) {
+			// Already there as a filler: it is the visitor's now.
+			const filler = this.picks.findIndex((p, i) => p === id && this.auto[i]);
+			if (filler !== -1) {
+				this.auto[filler] = false;
+				this._render();
+				return 'kept';
+			}
+
+			const first = this.auto.indexOf(true);
+			if (first !== -1) {
+				this.picks[first] = id;
+				this.auto[first] = false;
+				this._freshFrom = first;
+				this._render();
+				return 'replaced';
+			}
+		}
+
 		if (this.picks.length >= MAX_TOWELS) {
 			this._toast(this.l10n.bundleMax.replace('%d', String(MAX_TOWELS)), 'warn');
-			return;
+			return null;
 		}
 		this._freshFrom = this.picks.length;
 		this.picks.push(id);
+		this.auto.push(false);
 		this._render();
+		return 'added';
 	}
 
 	/**
@@ -336,12 +509,18 @@ export class BundleBuilder {
 			if (tier && tier !== this.selected) this.selectTier(tier);
 		}
 
-		const before = this.picks.length;
-		this.addMotif(id);
+		const result = this.addMotif(id);
 
 		// Nothing landed: the bundle is at its limit, and addMotif has said so.
-		if (this.picks.length === before) {
+		if (!result) {
 			this._scrollTo(this.step2El);
+			return;
+		}
+
+		// In place of a towel the builder had chosen: the package stays whole.
+		if (result !== 'added') {
+			this._toast(this.l10n.swapped.replace('%s', this._motifName(id)));
+			this._revealSummary();
 			return;
 		}
 
@@ -371,7 +550,9 @@ export class BundleBuilder {
 	removeSlot(index) {
 		if (index < 0 || index >= this.picks.length) return;
 
+		this._syncAuto();
 		this.picks.splice(index, 1);
+		this.auto.splice(index, 1);
 		this._render();
 
 		// _render rebuilds the slot row, destroying the button that was focused
@@ -390,6 +571,7 @@ export class BundleBuilder {
 
 	clear() {
 		this.picks = [];
+		this.auto = [];
 		this._render();
 	}
 
@@ -571,7 +753,7 @@ export class BundleBuilder {
 		if (!this.trayEl) return;
 
 		const show =
-			!!this.selected && this.picks.length > 0 && !this._slotsInView;
+			!!this.selected && this.touched && this.picks.length > 0 && !this._slotsInView;
 		this.trayEl.hidden = !show;
 		document.body.classList.toggle('has-bundle-tray', show);
 		if (!show) return;
@@ -762,12 +944,14 @@ export class BundleBuilder {
 	 * @private
 	 */
 	_cartLines(ids) {
-		if (ids.length <= this._qty()) {
+		// A card that is several packages (data-multi) is split like any
+		// bundle past its size.
+		if (ids.length <= this._qty() && !this.selected.dataset.multi) {
 			return [{ productId: this.selected.dataset.productId, motifs: ids }];
 		}
 
 		const tiers = this._tierData();
-		const pack = tiers.find((t) => t.qty > 1 && t.el.dataset.productId) || null;
+		const pack = tiers.find((t) => t.qty > 1 && t.el.dataset.productId && !t.el.dataset.multi) || null;
 		const single = tiers.find((t) => t.qty === 1 && t.el.dataset.productId) || null;
 		const lines = [];
 		let rest = ids.slice();
@@ -846,7 +1030,11 @@ export class BundleBuilder {
 			.reduce((chain, line) => chain.then(() => post(line)), Promise.resolve())
 			.then(() => {
 				announce();
+				// Ready for another, as it was on arrival.
 				this.picks = [];
+				this.auto = [];
+				this.touched = false;
+				this._prefill();
 				this._setBusy(false);
 				this._render();
 			})
@@ -855,6 +1043,7 @@ export class BundleBuilder {
 				// and the user with no indication that nothing had happened.
 				announce();
 				this.picks = this.picks.slice(added);
+				this.auto = this.auto.slice(added);
 				this._setBusy(false);
 				this._render();
 				this._toast(this.l10n.addFailed, 'warn');
@@ -898,6 +1087,7 @@ export class BundleBuilder {
 		if (!this.selected) return;
 
 		const qty = this._qty();
+		this._syncAuto();
 
 		this._renderSlots(this._count());
 		// Consumed: a later render (a removal, a size change) rebuilds the row
@@ -1019,33 +1209,25 @@ export class BundleBuilder {
 				const img = this._motifById(id) ? this._motifById(id).dataset.image : '';
 				slot.classList.add('is-filled');
 				if (i >= this._freshFrom) slot.classList.add('is-new');
+				// Within the card: "Zameni". A towel beyond it (the visitor
+				// added one more from the page) can be taken out again.
+				const action =
+					i < this._qty()
+						? `<button type="button" class="builder-slot__swap" data-slot-swap="${i}" aria-label="${this._esc(this.l10n.swapMotifLabel.replace('%s', name))}">${this._esc(this.l10n.swapMotif)}</button>`
+						: `<button type="button" class="builder-slot__remove" data-slot-remove="${i}" aria-label="${this._esc(this.l10n.removeMotif)}">` +
+						  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+						  '</button>';
 				slot.innerHTML =
-					`<div class="builder-slot__img" role="img" aria-label="${this._esc(name)}" style="background-image:url('${this._esc(img)}')">` +
-					`<button type="button" class="builder-slot__remove" data-slot-remove="${i}" aria-label="${this._esc(this.l10n.removeMotif)}">` +
-					'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
-					'</button></div>' +
-					`<span class="builder-slot__name">${this._esc(name)}</span>`;
+					`<div class="builder-slot__img" role="img" aria-label="${this._esc(name)}" style="background-image:url('${this._esc(img)}')"></div>` +
+					`<span class="builder-slot__name">${this._esc(name)}</span>` +
+					action;
 			} else {
 				slot.classList.add('is-empty');
+				slot.dataset.slotSwap = String(i);
 				slot.innerHTML =
 					'<div class="builder-slot__placeholder"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>' +
 					`<span class="builder-slot__name builder-slot__name--muted">${this._esc(this.l10n.slotLabel.replace('%d', String(i + 1)))}</span>`;
 			}
-			this.slotsEl.appendChild(slot);
-		}
-
-		// The package is full: the next slot is open, and says what the towel
-		// in it would add to the total — often nothing, when it completes a
-		// package that is already being paid for.
-		const n = this.picks.length;
-		if (n >= this._qty() && n < MAX_TOWELS) {
-			const extra = this._plan(n + 1).total - this._plan(n).total;
-			const label = extra <= 0 ? this.l10n.slotFree : this.l10n.slotNext.replace('%s', this._fmt(extra));
-			const slot = document.createElement('div');
-			slot.className = 'builder-slot is-empty is-extra' + (extra <= 0 ? ' is-free' : '');
-			slot.innerHTML =
-				'<div class="builder-slot__placeholder"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>' +
-				`<span class="builder-slot__name builder-slot__name--muted">${this._esc(label)}</span>`;
 			this.slotsEl.appendChild(slot);
 		}
 	}

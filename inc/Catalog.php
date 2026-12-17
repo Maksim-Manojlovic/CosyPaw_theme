@@ -420,8 +420,8 @@ final class Catalog {
 	 * what the cart's "add three more" adds. A list rather than a count of
 	 * sales: a towel sold in a package rides on the package's product (its
 	 * motif is only item meta), so WooCommerce's total_sales would rank the
-	 * towels by how often they were bought alone. Starts as the hero's
-	 * featured six; the shop sets its own through the filter.
+	 * towels by how often they were bought alone. The shop's own top five
+	 * (December 2026); the filter can still reorder it.
 	 *
 	 * Ids that are not on sale are skipped by whoever reads this, so a sold
 	 * out towel never has to be taken off the list.
@@ -434,7 +434,7 @@ final class Catalog {
 		 *
 		 * @param string[] $ids Motif ids, best first.
 		 */
-		return array_values( array_map( 'strval', (array) apply_filters( 'cosypaw_bestseller_ids', $this->featured_ids() ) ) );
+		return array_values( array_map( 'strval', (array) apply_filters( 'cosypaw_bestseller_ids', array( 'zirafa', 'kapibara', 'pingvin', 'koala', 'meda' ) ) ) );
 	}
 
 	/**

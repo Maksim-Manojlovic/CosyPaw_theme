@@ -349,6 +349,19 @@ final class BundlePricing {
 	}
 
 	/**
+	 * What this many towels are charged under the best plan; 0 where the
+	 * shop's packages cannot price it.
+	 *
+	 * @param int $towels Towels.
+	 * @return int
+	 */
+	public function charged( int $towels ): int {
+		$tiers = $this->tiers();
+
+		return $towels < 1 || count( $tiers ) < 2 ? 0 : $this->charged_total( $towels, $tiers );
+	}
+
+	/**
 	 * What one more towel would cost, when the packages make it cheap.
 	 *
 	 * The pill's nudge. It is the marginal price of the next towel under the

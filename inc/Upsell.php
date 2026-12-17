@@ -56,6 +56,20 @@ final class Upsell {
 	public const STAY_CHECKOUT = 'checkout';
 
 	/**
+	 * POST field of the cart's "Dodaj još N" button, and its nonce action.
+	 *
+	 * @var string
+	 */
+	public const FILL_FIELD = 'cosypaw_fill';
+
+	/**
+	 * Most towels the fill button adds: two packages' worth.
+	 *
+	 * @var int
+	 */
+	private const FILL_MAX = 6;
+
+	/**
 	 * How many motifs the thank-you page offers.
 	 *
 	 * Three: one row on a phone, and few enough to read as a suggestion rather
@@ -167,6 +181,229 @@ final class Upsell {
 		// payment block, which the order review's refresh redraws, so the line
 		// follows every change to the order.
 		add_action( 'woocommerce_review_order_before_submit', array( $this, 'checkout_total_line' ) );
+
+		// The cart's "Dodaj još N" button posts here. On wp_loaded, where
+		// WooCommerce handles its own cart forms, so the redirect that follows
+		// is the usual post/redirect/get.
+		add_action( 'wp_loaded', array( $this, 'handle_fill' ), 25 );
+	}
+
+	/* ---------------------------------------------------------------------
+	 * "Dodaj još N": the towels that make delivery free, in one tap.
+	 * ------------------------------------------------------------------- */
+
+	/**
+	 * The towels that take this cart to free delivery, and what it then costs.
+	 *
+	 * The cart used to offer a row of single towels with arrows. From 9 to 17
+	 * December 2026 20 of the 38 taps in the cart were on those arrows, and
+	 * "Dodaj" was never pressed; a single towel took the 2+1 package to 2.280,
+	 * which does not reach free delivery at 2.980 anyway. This is the one
+	 * step that does: as many towels as reach the bar, plus any the packages
+	 * then give for nothing (three towels to a package of three reach the bar
+	 * at five, and the sixth is free).
+	 *
+	 * The towels are the bestsellers the cart does not hold yet.
+	 *
+	 * @return array{count:int,motifs:array<int,int>,names:array<int,string>,total:int,now:string}|null
+	 *         count: towels added; motifs: their product ids; names: their
+	 *         names; total: what the courier then collects; now: what the
+	 *         courier collects today, as a postage range. Null where there is
+	 *         nothing to offer.
+	 */
+	public function fill_offer(): ?array {
+		$cart = $this->cart();
+
+		if ( null === $cart || $cart->is_empty() ) {
+			return null;
+		}
+
+		$shipping = $this->free_shipping();
+		$range    = class_exists( CheckoutSetup::class ) ? CheckoutSetup::courier_cost() : array();
+		$towels   = $this->pricing->cart_towels( $cart );
+		$base     = $this->pricing->charged( $towels );
+
+		if ( null === $shipping || 'gap' !== $shipping['state'] || ! $range || $towels < 1 || $base < 1 ) {
+			return null;
+		}
+
+		$add   = 0;
+		$extra = 0;
+
+		while ( $extra < $shipping['gap'] && $add < self::FILL_MAX ) {
+			++$add;
+			$extra = $this->pricing->charged( $towels + $add ) - $base;
+		}
+
+		if ( $extra < $shipping['gap'] ) {
+			return null;
+		}
+
+		// Towels the packages now give for nothing come along.
+		while ( $add < self::FILL_MAX && $this->pricing->charged( $towels + $add + 1 ) - $base === $extra ) {
+			++$add;
+		}
+
+		$picks = array_slice( $this->fill_motifs(), 0, $add, true );
+
+		if ( count( $picks ) < $add ) {
+			return null;
+		}
+
+		$now = (int) round( (float) $cart->get_cart_contents_total() + (float) $cart->get_fee_total() );
+
+		return array(
+			'count'  => $add,
+			'motifs' => array_keys( $picks ),
+			'names'  => array_values( array_map( static fn( array $m ): string => (string) ( $m['name'] ?? '' ), $picks ) ),
+			'total'  => $now + $extra,
+			'now'    => $range[0] === $range[1]
+				? Catalog::format_price( $now + $range[0] )
+				/* translators: 1: lower total, e.g. "1.990", 2: higher total with currency, e.g. "2.190 RSD". */
+				: sprintf( __( '%1$s do %2$s', 'cosypaw' ), number_format( $now + $range[0], 0, ',', '.' ), Catalog::format_price( $now + $range[1] ) ),
+		);
+	}
+
+	/**
+	 * Sellable towels the cart does not hold, bestsellers first.
+	 *
+	 * A towel inside a package counts as held: it rides on the package as
+	 * item data, so the product ids alone would offer it a second time.
+	 *
+	 * @return array<int,array<string,mixed>> Product id => motif row.
+	 */
+	private function fill_motifs(): array {
+		$cart = $this->cart();
+		$held = array();
+
+		foreach ( null !== $cart ? $cart->get_cart() : array() as $item ) {
+			foreach ( explode( ',', (string) ( $item['cosypaw_motifs'] ?? '' ) ) as $id ) {
+				$held[ trim( $id ) ] = true;
+			}
+		}
+
+		$free    = array();
+		$in_cart = $this->cart_motif_ids();
+
+		foreach ( $this->motifs() as $product_id => $motif ) {
+			if ( ! isset( $held[ (string) ( $motif['id'] ?? '' ) ] ) && ! in_array( $product_id, $in_cart, true ) ) {
+				$free[ (string) ( $motif['id'] ?? '' ) ] = array( $product_id, $motif );
+			}
+		}
+
+		$out = array();
+
+		foreach ( array_merge( $this->catalog->bestseller_ids(), array_keys( $free ) ) as $id ) {
+			if ( isset( $free[ $id ] ) && ! isset( $out[ $free[ $id ][0] ] ) ) {
+				$out[ $free[ $id ][0] ] = $free[ $id ][1];
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Put the fill offer's towels in the cart.
+	 *
+	 * Worked out again here rather than taken from the request, so the
+	 * request names no products and cannot add anything the button did not
+	 * offer.
+	 *
+	 * @return bool Whether every towel went in.
+	 */
+	public function fill_cart(): bool {
+		$cart  = $this->cart();
+		$offer = $this->fill_offer();
+
+		if ( null === $cart || null === $offer ) {
+			return false;
+		}
+
+		$ok = true;
+
+		foreach ( $offer['motifs'] as $product_id ) {
+			/** This filter is documented in woocommerce/includes/class-wc-form-handler.php */
+			$valid = (bool) apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, 1 );
+			$ok    = $valid && false !== $cart->add_to_cart( $product_id, 1 ) && $ok;
+		}
+
+		return $ok;
+	}
+
+	/**
+	 * The cart page's button, posted.
+	 *
+	 * @return void
+	 */
+	public function handle_fill(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked on the next line.
+		if ( empty( $_POST[ self::FILL_FIELD ] ) ) {
+			return;
+		}
+
+		$nonce = isset( $_POST[ self::FILL_FIELD . '_nonce' ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::FILL_FIELD . '_nonce' ] ) ) : '';
+
+		// An expired form adds nothing and leaves the cart page to load as usual.
+		if ( ! wp_verify_nonce( $nonce, self::FILL_FIELD ) ) {
+			return;
+		}
+
+		$this->fill_cart();
+
+		wp_safe_redirect( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) );
+		exit;
+	}
+
+	/**
+	 * The fill offer as a button: a form on the cart page, an AJAX button in
+	 * the mini cart.
+	 *
+	 * @param array<string,mixed> $offer fill_offer().
+	 * @param bool                $form  Whether to wrap it in its own form.
+	 * @return string
+	 */
+	public static function fill_button( array $offer, bool $form ): string {
+		$button = sprintf(
+			'<button type="%1$s" class="btn btn--primary cosypaw-fill__btn"%2$s>' .
+				'<span class="cosypaw-fill__main">%3$s</span>' .
+				'<span class="cosypaw-fill__sub">%4$s</span>' .
+			'</button>',
+			$form ? 'submit' : 'button',
+			$form ? ' name="' . esc_attr( self::FILL_FIELD ) . '" value="1"' : ' data-fill',
+			/* translators: %d: towels added, e.g. 3. */
+			esc_html( sprintf( __( 'Dodaj još %d', 'cosypaw' ), (int) $offer['count'] ) ),
+			esc_html(
+				sprintf(
+					/* translators: 1: total with delivery after the add, e.g. "2.980 RSD", 2: today's total with postage, e.g. "1.990 do 2.190 RSD". */
+					__( 'kuriru ukupno %1$s sa dostavom, umesto %2$s', 'cosypaw' ),
+					Catalog::format_price( (int) $offer['total'] ),
+					(string) $offer['now']
+				)
+			)
+		);
+
+		$note = sprintf(
+			'<p class="cosypaw-fill__note">%s</p>',
+			esc_html(
+				sprintf(
+					/* translators: %s: towel names, e.g. "Žirafa, Kapibara, Panda". */
+					__( 'Dodajemo najprodavanije: %s. Dostava je onda besplatna.', 'cosypaw' ),
+					implode( ', ', (array) $offer['names'] )
+				)
+			)
+		);
+
+		if ( ! $form ) {
+			return '<div class="cosypaw-fill">' . $button . $note . '</div>';
+		}
+
+		return sprintf(
+			'<form class="cosypaw-fill" method="post" action="%1$s">%2$s%3$s%4$s</form>',
+			esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' ) ),
+			wp_nonce_field( self::FILL_FIELD, self::FILL_FIELD . '_nonce', false, false ),
+			$button,
+			$note
+		);
 	}
 
 	/**
@@ -461,6 +698,22 @@ final class Upsell {
 	 * @return void
 	 */
 	private function offer( string $stay, bool $bar ): void {
+		// On the cart page, while one tap can still win free delivery, that tap
+		// is the whole offer: the row of single towels it replaces was all
+		// arrows and no adds. The checkout keeps its strip, whose tiles add
+		// over AJAX without leaving the form.
+		$fill = self::STAY_CART === $stay ? $this->fill_offer() : null;
+
+		if ( null !== $fill ) {
+			printf(
+				'<div class="cosypaw-upsell cosypaw-upsell--fill"><span class="cosypaw-upsell__title">%1$s</span>%2$s</div>',
+				esc_html__( 'Besplatna dostava je blizu', 'cosypaw' ),
+				self::fill_button( $fill, true ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fill_button() escapes every part it interpolates.
+			);
+
+			return;
+		}
+
 		$towel    = $this->next_towel();
 		$shipping = $this->free_shipping();
 		$picks    = $this->offer_motifs();
@@ -635,7 +888,7 @@ final class Upsell {
 	 * different prices for the same next towel.
 	 *
 	 * @param int $limit How many motifs.
-	 * @return array{towel:array{price:int,saving:int}|null,shipping:array<string,int|string>|null,postage:string,motifs:array<int,array<string,mixed>>,unit:int}
+	 * @return array{towel:array{price:int,saving:int}|null,shipping:array<string,int|string>|null,postage:string,motifs:array<int,array<string,mixed>>,unit:int,fill:array<string,mixed>|null}
 	 */
 	public function drawer_offer( int $limit ): array {
 		return array(
@@ -644,6 +897,7 @@ final class Upsell {
 			'postage'  => $this->postage(),
 			'motifs'   => array_slice( $this->offer_motifs(), 0, max( 0, $limit ), true ),
 			'unit'     => $this->unit_price(),
+			'fill'     => $this->fill_offer(),
 		);
 	}
 

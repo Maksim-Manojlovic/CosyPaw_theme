@@ -334,7 +334,7 @@ final class UpsellTest extends TestCase {
 		$this->assertStringContainsString( 'name="cosypaw_fill" value="1"', $html );
 		$this->assertStringContainsString( 'method="post"', $html );
 		// Žirafa is in the cart already; the next bestsellers come instead.
-		$this->assertStringContainsString( 'Dodajemo najprodavanije: Kapibara, Panda, Trešnja.', $html );
+		$this->assertStringContainsString( 'Dodajemo najprodavanije: Kapibara, Pingvin, Koala.', $html );
 		// The row of single towels and its arrows are gone.
 		$this->assertStringNotContainsString( 'data-upsell-slider', $html );
 	}
@@ -605,7 +605,7 @@ final class UpsellTest extends TestCase {
 
 		$this->assertNotNull( $offer );
 		$this->assertSame( 3, $offer['count'] );
-		$this->assertSame( array( 'Trešnja', 'Javorov list', 'Pingvin' ), $offer['names'] );
+		$this->assertSame( array( 'Pingvin', 'Koala', 'Meda' ), $offer['names'] );
 	}
 
 	/**

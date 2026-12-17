@@ -470,22 +470,22 @@ final class BlackFridayTest extends TestCase {
 	}
 
 	/**
-	 * The checkout prints the short ladder, and hands it to the order review's
-	 * refresh so a gift picked there moves it on.
+	 * The checkout carries no ladder: it was never tapped there, and it
+	 * pushed the form down.
 	 */
-	public function test_the_checkout_ladder_is_compact_and_refreshes(): void {
-		$cart = new \WC_Cart( array( 'paid' => self::paid_line( 1000 ) ) );
-		Functions\when( 'WC' )->justReturn( new \WC_Mock_WC( $cart ) );
+	public function test_the_checkout_has_no_ladder(): void {
+		$hooked = array();
+		Functions\when( 'add_action' )->alias(
+			static function ( string $hook ) use ( &$hooked ) {
+				$hooked[] = $hook;
+				return true;
+			}
+		);
 
-		$bf = new BlackFriday( $this->pricing() );
+		new BlackFriday( $this->pricing() );
 
-		$this->assertStringNotContainsString( 'gift-ladder--compact', $bf->ladder() );
-		$this->assertStringContainsString( '<section class="gift-ladder gift-ladder--compact"', $bf->ladder( true ) );
-
-		$fragments = $bf->checkout_ladder_fragment( array( 'keep' => 'x' ) );
-
-		$this->assertSame( 'x', $fragments['keep'] );
-		$this->assertStringContainsString( 'Još 490 RSD i dobijaš poklon', $fragments['section.gift-ladder--compact'] );
+		$this->assertContains( 'woocommerce_before_cart_table', $hooked );
+		$this->assertNotContains( 'woocommerce_before_checkout_form', $hooked );
 	}
 
 	/**

@@ -203,14 +203,11 @@ final class BlackFriday {
 		add_action( 'woocommerce_checkout_create_order_line_item', array( $this, 'save_order_item' ), 20, 3 );
 
 		// Where the shopper stands, inside the cart form (so WooCommerce's own
-		// refresh of that form refreshes it too) and above the checkout.
+		// refresh of that form refreshes it too). Not on the checkout any
+		// more: from 9 to 17 December 2026 the block at the top of the form
+		// was not tapped once in 18 visits, and it pushed the form down. The
+		// gift is a line of the order there, which says enough.
 		add_action( 'woocommerce_before_cart_table', array( $this, 'cart_ladder' ) );
-		add_action( 'woocommerce_before_checkout_form', array( $this, 'checkout_ladder' ), 4 );
-
-		// The checkout's ladder is outside the order review, so its own refresh
-		// never reached it: a gift picked in the popup, or a towel added from
-		// the strip under the form, left it on the old step.
-		add_filter( 'woocommerce_update_order_review_fragments', array( $this, 'checkout_ladder_fragment' ) );
 
 		add_action( 'wp_footer', array( $this, 'render_popup' ) );
 	}
@@ -916,35 +913,6 @@ final class BlackFriday {
 	 */
 	public function cart_ladder(): void {
 		echo $this->ladder(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ladder() escapes every part it interpolates.
-	}
-
-	/**
-	 * The ladder above the checkout form.
-	 *
-	 * @return void
-	 */
-	public function checkout_ladder(): void {
-		echo $this->ladder( true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ladder() escapes every part it interpolates.
-	}
-
-	/**
-	 * The checkout ladder, as an order-review fragment.
-	 *
-	 * Only while there is a ladder to print: an empty fragment would remove
-	 * the element, and the next refresh would have nothing to replace.
-	 *
-	 * @param mixed $fragments Fragments (selector => HTML).
-	 * @return array<string,string>
-	 */
-	public function checkout_ladder_fragment( $fragments ): array {
-		$fragments = is_array( $fragments ) ? $fragments : array();
-		$html      = $this->ladder( true );
-
-		if ( '' !== $html ) {
-			$fragments['section.gift-ladder--compact'] = $html;
-		}
-
-		return $fragments;
 	}
 
 	/**

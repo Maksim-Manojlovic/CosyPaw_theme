@@ -320,6 +320,54 @@ final class UpsellTest extends TestCase {
 	}
 
 	/**
+	 * Above "Naručite", the amount the courier collects: the order plus the
+	 * postage range below the bar, the order alone once delivery is free.
+	 * The order's own "Ukupno" leaves the postage out.
+	 *
+	 * @param int $price Order value.
+	 * @return string
+	 */
+	private function pay_total( int $price ): string {
+		$this->cart = new \WC_Cart(
+			array(
+				array(
+					'product_id' => self::MOTIF_ID,
+					'quantity'   => 1,
+					'data'       => new \WC_Product( '2+1 paket', (string) $price, true, self::MOTIF_ID ),
+				),
+			)
+		);
+
+		$method             = new \stdClass();
+		$method->id         = 'free_shipping';
+		$method->requires   = 'min_amount';
+		$method->min_amount = 2980;
+
+		\WC_Shipping_Zones::$zone = new \WC_Shipping_Zone( array( $method ) );
+
+		$shipping = new \WC_Mock_Shipping( array() );
+		Functions\when( 'WC' )->alias( fn () => new \WC_Mock_WC( $this->cart, $shipping ) );
+
+		return ( new Upsell( 'cosypaw', new BundlePricing( 'cosypaw', new Catalog() ), new Catalog() ) )->total_with_delivery();
+	}
+
+	public function test_the_checkout_states_the_total_with_postage(): void {
+		$html = $this->pay_total( 1490 );
+
+		$this->assertStringContainsString( 'Ukupno sa dostavom', $html );
+		$this->assertStringContainsString( '1.990–2.190 RSD', $html );
+		$this->assertStringContainsString( 'Poštarinu plaćate kuriru', $html );
+	}
+
+	public function test_the_checkout_states_the_total_alone_once_delivery_is_free(): void {
+		$html = $this->pay_total( 2980 );
+
+		$this->assertStringContainsString( '2.980 RSD', $html );
+		$this->assertStringNotContainsString( '–', $html );
+		$this->assertStringContainsString( 'Dostava je besplatna.', $html );
+	}
+
+	/**
 	 * The cart page has no rated shipping package until a country is known —
 	 * WC_Cart::show_shipping() will not calculate one — so a cart holding a
 	 * single package used to say nothing at all about free delivery, on the one

@@ -2047,6 +2047,36 @@
 	}
 }
 
+/* "Ukupno sa dostavom", directly above "Naručite" (Upsell::total_with_delivery()). */
+.woocommerce-checkout #payment .cosypaw-pay-total {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 2px 12px;
+	margin: 0 0 12px;
+	padding: 12px 14px;
+	border-radius: var(--radius-sm);
+	background: var(--cream2);
+	color: var(--ink);
+}
+
+.cosypaw-pay-total__label {
+	font-weight: 700;
+}
+
+.cosypaw-pay-total__value {
+	font-family: var(--font-heading);
+	font-size: 1.25rem;
+	line-height: 1.2;
+}
+
+.cosypaw-pay-total__note {
+	flex-basis: 100%;
+	color: var(--muted);
+	font-size: 0.8125rem;
+}
+
 /* ---------- Account / forms ---------- */
 .woocommerce-account .woocommerce-MyAccount-navigation ul {
 	list-style: none;

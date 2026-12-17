@@ -159,6 +159,75 @@ final class Upsell {
 		// was in fact cleared. The verdict belongs on the same table as the
 		// number that contradicts it.
 		add_action( 'woocommerce_cart_totals_before_order_total', array( $this, 'cart_shipping_row' ) );
+
+		// Directly above "Naručite": what the buyer hands the courier. The
+		// order's own "Ukupno" leaves the postage out, because the courier
+		// collects it, so an order the courier charges 1.990–2.190 for read
+		// "Ukupno 1.490 RSD" on the last screen before the button. Inside the
+		// payment block, which the order review's refresh redraws, so the line
+		// follows every change to the order.
+		add_action( 'woocommerce_review_order_before_submit', array( $this, 'checkout_total_line' ) );
+	}
+
+	/**
+	 * Print the total with delivery above the checkout's button.
+	 *
+	 * @return void
+	 */
+	public function checkout_total_line(): void {
+		echo $this->total_with_delivery(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- total_with_delivery() escapes every part it interpolates.
+	}
+
+	/**
+	 * "Ukupno sa dostavom": the order plus the courier's postage, or the
+	 * order alone where delivery is free.
+	 *
+	 * The order is the mini cart's number (contents plus fees, so the package
+	 * saving is in it); the postage is the range CheckoutSetup quotes. Empty
+	 * where neither free delivery nor a postage price can be stated.
+	 *
+	 * @return string
+	 */
+	public function total_with_delivery(): string {
+		$cart = $this->cart();
+
+		if ( null === $cart || $cart->is_empty() ) {
+			return '';
+		}
+
+		$total    = (int) round( (float) $cart->get_cart_contents_total() + (float) $cart->get_fee_total() );
+		$shipping = $this->free_shipping();
+		$range    = class_exists( CheckoutSetup::class ) ? CheckoutSetup::courier_cost() : array();
+
+		if ( null !== $shipping && 'earned' === $shipping['state'] ) {
+			$value = Catalog::format_price( $total );
+			$note  = __( 'Dostava je besplatna.', 'cosypaw' );
+		} elseif ( $range ) {
+			$value = self::price_range( $total + $range[0], $total + $range[1] );
+			$note  = __( 'Poštarinu plaćate kuriru pri preuzimanju.', 'cosypaw' );
+		} else {
+			return '';
+		}
+
+		return sprintf(
+			'<p class="cosypaw-pay-total"><span class="cosypaw-pay-total__label">%1$s</span> <strong class="cosypaw-pay-total__value">%2$s</strong> <small class="cosypaw-pay-total__note">%3$s</small></p>',
+			esc_html__( 'Ukupno sa dostavom', 'cosypaw' ),
+			esc_html( $value ),
+			esc_html( $note )
+		);
+	}
+
+	/**
+	 * Two amounts as one price, "1.990–2.190 RSD"; one where they agree.
+	 *
+	 * @param int $low  Lower amount.
+	 * @param int $high Higher amount.
+	 * @return string
+	 */
+	public static function price_range( int $low, int $high ): string {
+		return $low === $high
+			? Catalog::format_price( $low )
+			: number_format( $low, 0, ',', '.' ) . '–' . Catalog::format_price( $high );
 	}
 
 	/**
@@ -1032,9 +1101,7 @@ final class Upsell {
 			return '';
 		}
 
-		return $range[0] === $range[1]
-			? Catalog::format_price( $range[0] )
-			: number_format( $range[0], 0, ',', '.' ) . '–' . Catalog::format_price( $range[1] );
+		return self::price_range( $range[0], $range[1] );
 	}
 
 	/**

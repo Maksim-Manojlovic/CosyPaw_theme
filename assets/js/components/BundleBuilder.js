@@ -128,7 +128,8 @@ export class BundleBuilder {
 		this.pickerEl = root.querySelector('[data-motif-picker]');
 		this.swapIndex = null;
 		// The tray follows the visitor only once they have touched the
-		// bundle: a package filled on arrival is not one they started.
+		// bundle: a package filled on arrival is not one they started. On a
+		// small phone it shows earlier, while the packages are on screen.
 		this.touched = false;
 		// The markup ships one tier already pressed (see front-page.php). The
 		// fallbacks cover markup that does not: prefer data-default-package,
@@ -736,6 +737,34 @@ export class BundleBuilder {
 			}
 		);
 		if (slots) this._trayObserver.observe(slots);
+
+		// On a small phone the visitor from an ad sees the cards and the
+		// towels, and the filled bundle's button sits under the fold. There,
+		// while the packages are on screen, the tray stands in for that
+		// button whenever it is out of sight, touched or not.
+		this._phone = window.matchMedia ? window.matchMedia('(max-width: 560px)') : null;
+		this._packagesInView = false;
+		this._ctaInView = false;
+		const section = this.root.closest('.packages') || this.root;
+		this._sectionObserver = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.target === this.ctaBtn) {
+						this._ctaInView = entry.intersectionRatio >= 0.9;
+					} else {
+						this._packagesInView = entry.isIntersecting;
+					}
+				});
+				this._renderTray();
+			},
+			{ threshold: [0, 0.9, 1] }
+		);
+		this._sectionObserver.observe(section);
+		if (this.ctaBtn) this._sectionObserver.observe(this.ctaBtn);
+		if (this._phone && this._phone.addEventListener) {
+			this._onPhoneChange = () => this._renderTray();
+			this._phone.addEventListener('change', this._onPhoneChange);
+		}
 	}
 
 	/**
@@ -752,8 +781,11 @@ export class BundleBuilder {
 	_renderTray(qty = this._qty(), total = this._plan(this._count()).total) {
 		if (!this.trayEl) return;
 
+		const onPhone = !!(this._phone && this._phone.matches && this._packagesInView);
 		const show =
-			!!this.selected && this.touched && this.picks.length > 0 && !this._slotsInView;
+			!!this.selected &&
+			this.picks.length > 0 &&
+			(onPhone ? !this._ctaInView : this.touched && !this._slotsInView);
 		this.trayEl.hidden = !show;
 		document.body.classList.toggle('has-bundle-tray', show);
 		if (!show) return;
@@ -1338,6 +1370,8 @@ export class BundleBuilder {
 	destroy() {
 		this.root.removeEventListener('click', this._onClick);
 		if (this._trayObserver) this._trayObserver.disconnect();
+		if (this._sectionObserver) this._sectionObserver.disconnect();
+		if (this._phone && this._onPhoneChange) this._phone.removeEventListener('change', this._onPhoneChange);
 		if (this.trayEl) {
 			this.trayEl.removeEventListener('click', this._onTrayClick);
 			this.trayEl.remove();

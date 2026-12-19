@@ -245,7 +245,7 @@ final class Dugonja {
 	 *
 	 * The group also carries a `cover`: the group photograph the card opens
 	 * on before a friend is picked, with the name, the price, the product
-	 * page and a "Novo" badge.
+	 * page and a "Novo" badge, and `sold_out` once every friend is.
 	 *
 	 * @return array{key:string,legend:string,variants:array<int,array<string,mixed>>,cover:array<string,mixed>}|null
 	 */
@@ -311,6 +311,9 @@ final class Dugonja {
 				'image_id'  => (int) $parent->get_image_id(),
 				'badge'     => __( 'Novo', 'cosypaw' ),
 				'button'    => __( 'Izaberi drugara', 'cosypaw' ),
+				// Nothing left behind the photograph: the card says so before
+				// a friend is picked.
+				'sold_out'  => ! $on_sale,
 			),
 		);
 	}

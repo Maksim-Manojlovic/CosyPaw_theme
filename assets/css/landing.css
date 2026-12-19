@@ -2482,7 +2482,10 @@ a.testimonial__meta:focus-visible {
 	}
 }
 
+/* Positioned here, not on the sold-out variant: that one is display: contents
+   while it shows, so it has no box to hold the "Rasprodato" badge. */
 .swatch-card {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;

@@ -319,6 +319,17 @@ final class Dugonja {
 	}
 
 	/**
+	 * Whether a friend can be bought now, for copy that announces the
+	 * Dugonja: the pillows' leads leave it out once every friend is sold out.
+	 *
+	 * @param array<string,mixed>|null $group group() output.
+	 * @return bool
+	 */
+	public static function on_sale( ?array $group ): bool {
+		return null !== $group && empty( $group['cover']['sold_out'] );
+	}
+
+	/**
 	 * The product page's "Drugar" field: the heads, which drive the dropdown.
 	 * The dropdown stays in the markup (WooCommerce reads it) and is what the
 	 * page shows until the script has run.

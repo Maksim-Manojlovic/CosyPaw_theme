@@ -821,6 +821,9 @@ msgstr "Cuddle Puff pillows"
 msgid "Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
 msgstr "Dugonja is here: a long 100 cm plush pillow for hugging and sleeping, shaped like a lion, a cat or a piglet. We also have smaller Cuddle Puff pillows in five shapes, for a chair, a sofa or a child’s room, from %s each."
 
+msgid "Punašni plišani jastuci u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
+msgstr "Plump plush pillows in five shapes, for a chair, a sofa or a child’s room, from %s each."
+
 msgid "Sve o Cuddle Puff jastucima"
 msgstr "All about the Cuddle Puff pillows"
 
@@ -865,6 +868,9 @@ msgstr "Soft Cuddle Puff pillows with little eyes"
 
 msgid "Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Tu je i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
 msgstr "Plump plush pillows in five shapes: the round and square ones with embroidered eyes, a beak and a leaf, the flower with coloured petals, the smiling Smajli and the premium Šarenko with an embroidered face. There is also the new long Dugonja pillow, 100 cm, in four characters. For a chair, a sofa, a bed or a child’s room, from %s."
+
+msgid "Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
+msgstr "Plump plush pillows in five shapes: the round and square ones with embroidered eyes, a beak and a leaf, the flower with coloured petals, the smiling Smajli and the premium Šarenko with an embroidered face. For a chair, a sofa, a bed or a child’s room, from %s."
 
 msgid "Jastuci za dom"
 msgstr "Pillows for the home"

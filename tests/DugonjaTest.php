@@ -249,6 +249,24 @@ final class DugonjaTest extends TestCase {
 	}
 
 	/**
+	 * The copy over the cards announces the Dugonja only while one can be
+	 * bought: not when all are sold out, and not when there is no card.
+	 *
+	 * @return void
+	 */
+	public function test_the_copy_names_it_only_while_on_sale(): void {
+		$this->assertFalse( Dugonja::on_sale( null ) );
+
+		$this->parent( array( 41, 42 ) );
+		$this->variation( 41, 'Lavko', true, false );
+		$this->variation( 42, 'Žuća' );
+		$this->assertTrue( Dugonja::on_sale( Dugonja::group() ) );
+
+		$this->variation( 42, 'Žuća', true, false );
+		$this->assertFalse( Dugonja::on_sale( Dugonja::group() ) );
+	}
+
+	/**
 	 * No card before the product exists, while it is a draft, or with nothing
 	 * to sell.
 	 *

@@ -227,6 +227,25 @@ final class DugonjaTest extends TestCase {
 		$this->assertSame( 'https://cosypaw.test/proizvod/dugonja/', $cover['permalink'] );
 		$this->assertSame( 'Novo', $cover['badge'] );
 		$this->assertSame( 'Izaberi drugara', $cover['button'] );
+		// One friend left to sell.
+		$this->assertFalse( $cover['sold_out'] );
+	}
+
+	/**
+	 * Stock set to 0 on the product takes every friend with it, and then the
+	 * card it opens on is sold out too, not only the friends behind it.
+	 *
+	 * @return void
+	 */
+	public function test_the_cover_is_sold_out_when_every_friend_is(): void {
+		$this->parent( array( 41, 42 ) );
+		$this->variation( 41, 'Lavko', true, false );
+		$this->variation( 42, 'Žuća', true, false );
+
+		$cover = Dugonja::group()['cover'];
+
+		$this->assertTrue( $cover['sold_out'] );
+		$this->assertSame( 4490, $cover['price'] );
 	}
 
 	/**

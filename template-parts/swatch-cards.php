@@ -15,7 +15,11 @@
  * (the Dugonja's group photograph) opens on it with no swatch picked; its
  * button leads to the product page, and picking a swatch shows that variant
  * in its place. The cover comes after the variants in the markup, so the
- * variants keep the positions the `:has()` rules count.
+ * variants keep the positions the `:has()` rules count. A cover that is
+ * `sold_out` is marked like a sold-out variant, with no button to pick on.
+ *
+ * A card with nothing left to sell comes after every card that can be bought,
+ * the way the towels' grid is ordered (\Theme\Storefront::context()).
  *
  * @package CosyPaw
  *
@@ -37,6 +41,13 @@ $cosypaw_prefix = sanitize_key( (string) ( $args['id'] ?? 'boja' ) );
 if ( ! $cosypaw_groups ) {
 	return;
 }
+
+// Sold-out cards last; each half keeps the order it was given in.
+$cosypaw_sells  = static fn( array $group ): bool => (bool) array_filter( (array) $group['variants'], static fn( array $v ): bool => empty( $v['sold_out'] ) );
+$cosypaw_groups = array_merge(
+	array_filter( $cosypaw_groups, $cosypaw_sells ),
+	array_filter( $cosypaw_groups, static fn( array $group ): bool => ! $cosypaw_sells( $group ) )
+);
 
 // Two cards share a row by default; one is centred and three get a row of
 // their own, so no count leaves a card stranded beside an empty column.
@@ -141,7 +152,8 @@ $cosypaw_layout = array(
 			<?php endforeach; ?>
 
 			<?php if ( $cosypaw_cover ) : ?>
-				<div class="swatch-card__cover">
+				<?php $cosypaw_cover_gone = ! empty( $cosypaw_cover['sold_out'] ); ?>
+				<div class="swatch-card__cover<?php echo $cosypaw_cover_gone ? ' is-sold-out' : ''; ?>">
 					<a class="cloth-card__media swatch-card__media" href="<?php echo esc_url( (string) $cosypaw_cover['permalink'] ); ?>" aria-hidden="true" tabindex="-1">
 						<?php
 						if ( ! empty( $cosypaw_cover['image_id'] ) ) {
@@ -161,14 +173,21 @@ $cosypaw_layout = array(
 					</a>
 					<?php
 					// Under the photograph, not on it: the promo photograph carries
-					// its own headline in the top corner.
-					if ( ! empty( $cosypaw_cover['badge'] ) ) :
+					// its own headline in the top corner. "Rasprodato" does go on
+					// it, as on every other card: there is no offer left to read.
+					if ( $cosypaw_cover_gone ) :
+						\Theme\Stock::badge();
+					elseif ( ! empty( $cosypaw_cover['badge'] ) ) :
 						?>
 						<span class="swatch-card__badge"><?php echo esc_html( (string) $cosypaw_cover['badge'] ); ?></span>
 					<?php endif; ?>
 					<a class="cloth-card__name swatch-card__name" href="<?php echo esc_url( (string) $cosypaw_cover['permalink'] ); ?>"><?php echo esc_html( (string) $cosypaw_cover['name'] ); ?></a>
 					<span class="cloth-card__price swatch-card__price"><?php echo esc_html( \Theme\Catalog::format_price( (int) $cosypaw_cover['price'] ) ); ?></span>
-					<a href="<?php echo esc_url( (string) $cosypaw_cover['permalink'] ); ?>" class="btn btn--primary cloth-card__buy swatch-card__buy"><?php echo esc_html( (string) $cosypaw_cover['button'] ); ?></a>
+					<?php if ( $cosypaw_cover_gone ) : ?>
+						<span class="btn btn--primary cloth-card__buy swatch-card__buy is-sold-out" aria-disabled="true"><?php esc_html_e( 'Rasprodato', 'cosypaw' ); ?></span>
+					<?php else : ?>
+						<a href="<?php echo esc_url( (string) $cosypaw_cover['permalink'] ); ?>" class="btn btn--primary cloth-card__buy swatch-card__buy"><?php echo esc_html( (string) $cosypaw_cover['button'] ); ?></a>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 		</div>

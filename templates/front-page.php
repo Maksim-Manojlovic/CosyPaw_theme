@@ -479,6 +479,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 	$cosypaw_pillows = class_exists( '\Theme\Pillows' ) ? \Theme\Pillows::products() : array();
 	$cosypaw_groups  = $cosypaw_pillows ? \Theme\Pillows::groups( $cosypaw_pillows ) : array();
 	$cosypaw_dugonja = class_exists( '\Theme\Dugonja' ) ? \Theme\Dugonja::group() : null;
+	$cosypaw_dugonja_on_sale = null !== $cosypaw_dugonja && \Theme\Dugonja::on_sale( $cosypaw_dugonja );
 	if ( null !== $cosypaw_dugonja ) {
 		array_unshift( $cosypaw_groups, $cosypaw_dugonja );
 	}
@@ -493,8 +494,12 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 					<?php
 					echo esc_html(
 						sprintf(
-							/* translators: %s: formatted price of one pillow. */
-							__( 'Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu.', 'cosypaw' ),
+							// Announced only while a friend can still be bought.
+							$cosypaw_dugonja_on_sale
+								/* translators: %s: formatted price of one pillow. */
+								? __( 'Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu.', 'cosypaw' )
+								/* translators: %s: formatted price of one pillow. */
+								: __( 'Punašni plišani jastuci u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu.', 'cosypaw' ),
 							\Theme\Catalog::format_price( \Theme\Pillows::from_price( $cosypaw_pillows ) )
 						)
 					);

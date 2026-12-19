@@ -821,6 +821,9 @@ msgstr "Подушки Cuddle Puff"
 msgid "Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
 msgstr "Новинка — длинная плюшевая подушка «Длинныш» 100 см для обнимашек и сна, в виде льва, кота или поросёнка. Есть и подушки Cuddle Puff поменьше, пяти форм, для стула, дивана или детской, от %s за штуку."
 
+msgid "Punašni plišani jastuci u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
+msgstr "Пухлые плюшевые подушки пяти форм, для стула, дивана или детской, от %s за штуку."
+
 msgid "Sve o Cuddle Puff jastucima"
 msgstr "Всё о подушках Cuddle Puff"
 
@@ -865,6 +868,9 @@ msgstr "Мягкие подушки Cuddle Puff с глазками"
 
 msgid "Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Tu je i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
 msgstr "Пухлые плюшевые подушки пяти форм: круглая и квадратная с вышитыми глазками, клювиком и листиком, цветочек с цветными лепестками, улыбчивый Смайли и премиум Шаренко с вышитым лицом. Есть и новая длинная подушка «Длинныш» 100 см, в четырёх образах. Для стула, дивана, кровати или детской, от %s."
+
+msgid "Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
+msgstr "Пухлые плюшевые подушки пяти форм: круглая и квадратная с вышитыми глазками, клювиком и листиком, цветочек с цветными лепестками, улыбчивый Смайли и премиум Шаренко с вышитым лицом. Для стула, дивана, кровати или детской, от %s."
 
 msgid "Jastuci za dom"
 msgstr "Подушки для дома"

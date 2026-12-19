@@ -31,6 +31,7 @@ $cosypaw_long    = \Theme\Pages::url( 'dugi' );
 // opening on its group photograph; the pillows' shapes follow.
 $cosypaw_groups  = $cosypaw_pillows ? \Theme\Pillows::groups( $cosypaw_pillows ) : array();
 $cosypaw_dugonja = class_exists( '\Theme\Dugonja' ) ? \Theme\Dugonja::group() : null;
+$cosypaw_dugonja_on_sale = null !== $cosypaw_dugonja && \Theme\Dugonja::on_sale( $cosypaw_dugonja );
 if ( null !== $cosypaw_dugonja ) {
 	array_unshift( $cosypaw_groups, $cosypaw_dugonja );
 }
@@ -52,8 +53,12 @@ if ( null !== $cosypaw_dugonja ) {
 				<?php
 				echo esc_html(
 					sprintf(
-						/* translators: %s: formatted price of one pillow. */
-						__( 'Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Tu je i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' ),
+						// Announced only while a friend can still be bought.
+						$cosypaw_dugonja_on_sale
+							/* translators: %s: formatted price of one pillow. */
+							? __( 'Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Tu je i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' )
+							/* translators: %s: formatted price of one pillow. */
+							: __( 'Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' ),
 						\Theme\Catalog::format_price( \Theme\Pillows::from_price( $cosypaw_pillows ) )
 					)
 				);

@@ -52,6 +52,8 @@ final class Stock {
 		add_action( 'woocommerce_check_cart_items', array( $this, 'check_cart' ) );
 		add_filter( 'woocommerce_get_availability_text', array( $this, 'availability_text' ), 10, 2 );
 		add_action( 'woocommerce_before_shop_loop_item_title', array( $this, 'loop_badge' ), 9 );
+		add_action( 'woocommerce_before_variations_form', array( $this, 'variations_notice' ) );
+		add_filter( 'woocommerce_available_variation', array( $this, 'variation_data' ), 10, 2 );
 	}
 
 	/**
@@ -66,6 +68,40 @@ final class Stock {
 	 */
 	public static function sold_out( $product ): bool {
 		return is_object( $product ) && is_callable( array( $product, 'is_in_stock' ) ) && ! $product->is_in_stock();
+	}
+
+	/**
+	 * Whether a variable product has nothing left to sell: its own status
+	 * says so, or every variation that could be bought is sold out. The
+	 * second covers a parent that keeps a count of its own while each
+	 * variation has been marked by hand.
+	 *
+	 * @param mixed $product The product (\WC_Product at runtime), or null.
+	 * @return bool False for any product without variations.
+	 */
+	public static function all_sold_out( $product ): bool {
+		if ( ! is_object( $product ) || ! is_callable( array( $product, 'is_type' ) ) || ! $product->is_type( 'variable' ) ) {
+			return false;
+		}
+
+		if ( self::sold_out( $product ) ) {
+			return true;
+		}
+
+		$any = false;
+		foreach ( (array) $product->get_children() as $id ) {
+			$variation = wc_get_product( (int) $id );
+			if ( ! $variation instanceof \WC_Product || ! $variation->is_purchasable() ) {
+				continue;
+			}
+
+			if ( ! self::sold_out( $variation ) ) {
+				return false;
+			}
+			$any = true;
+		}
+
+		return $any;
 	}
 
 	/**
@@ -173,6 +209,41 @@ final class Stock {
 	 */
 	public function availability_text( $text, $product ) {
 		return self::sold_out( $product ) ? __( 'Rasprodato', 'cosypaw' ) : $text;
+	}
+
+	/**
+	 * "Rasprodato" at the top of a variable product's form once nothing in it
+	 * is left, where a simple product has it, and no button under it.
+	 *
+	 * WooCommerce states availability per variation, so the page said nothing
+	 * until one was picked. The variations can still be picked and looked at.
+	 *
+	 * @return void
+	 */
+	public function variations_notice(): void {
+		global $product;
+
+		if ( ! self::all_sold_out( $product ) ) {
+			return;
+		}
+
+		remove_action( 'woocommerce_single_variation', 'woocommerce_single_variation_add_to_cart_button', 20 );
+		printf( '<p class="stock out-of-stock">%s</p>', esc_html__( 'Rasprodato', 'cosypaw' ) );
+	}
+
+	/**
+	 * A picked variation does not repeat what variations_notice() has said.
+	 *
+	 * @param array<string,mixed>|mixed $data    Variation data for the form's script.
+	 * @param mixed                     $product The parent (\WC_Product at runtime).
+	 * @return array<string,mixed>|mixed
+	 */
+	public function variation_data( $data, $product ) {
+		if ( is_array( $data ) && self::all_sold_out( $product ) ) {
+			$data['availability_html'] = '';
+		}
+
+		return $data;
 	}
 
 	/**

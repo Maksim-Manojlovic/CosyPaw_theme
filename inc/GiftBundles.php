@@ -46,7 +46,7 @@ final class GiftBundles extends ProductLine {
 	/**
 	 * Bump when a bundle is added to ITEMS.
 	 */
-	public const VERSION = 4;
+	public const VERSION = 5;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -95,9 +95,34 @@ final class GiftBundles extends ProductLine {
 	 * @var array<string,array<string,string|string[]>>
 	 */
 	protected const REWORDED = array(
-		'avokado-ljubav' => array(
+		'avokado-ljubav'    => array(
 			'alt' => 'Dečiji peškir u obliku avokada i dve magične krpice od mikrofibera sa vezenim avokadom, limeta i žalfija',
 		),
+		// 2026-12-22: the Tost and the Lala are no longer sold; the Biskvit
+		// and the Žuta lala took their places.
+		'dorucak-u-kuhinji' => array(
+			'short'           => 'Doručak koji se ne jede: peškiri u obliku tosta, keksa i krofne za ruke u kuhinji i obe magične krpice za radne površine. Šaljiv i praktičan poklon.',
+			'seo_title'       => 'Poklon Paket za Kuhinju | Peškiri Tost, Keks i Krofna',
+			'seo_description' => 'Peškiri u obliku tosta, keksa i krofne i dve magične krpice — šaljiv i praktičan poklon za kuhinju, kolegu ili domaćicu. Plaćanje pouzećem!',
+		),
+		'mali-znak-paznje'  => array(
+			'short'           => 'Mali poklon koji se koristi svaki dan: peškir u obliku lale, roze peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili koleginicu.',
+			'seo_description' => 'Peškir u obliku lale, peškir sa medom i dve magične krpice — mali, praktičan poklon za vaspitačicu, učiteljicu, 8. mart ili kraj godine. Pouzećem!',
+		),
+	);
+
+	/**
+	 * See ProductLine::REPHOTOGRAPHED. 2026-12-22: four bundles held a towel
+	 * the shop no longer sells (Panda, Maca, Tost, Lala) and were withdrawn;
+	 * each now holds a towel on sale, and its collage shows it.
+	 *
+	 * @var array<string,string>
+	 */
+	protected const REPHOTOGRAPHED = array(
+		'dobrodoslica-za-bebu' => 'poklon-paket-dobrodoslica-za-bebu.webp',
+		'za-vrtic'             => 'poklon-paket-za-vrtic.webp',
+		'dorucak-u-kuhinji'    => 'poklon-paket-dorucak-u-kuhinji.webp',
+		'mali-znak-paznje'     => 'poklon-paket-mali-znak-paznje.webp',
 	);
 
 	/**
@@ -126,13 +151,13 @@ final class GiftBundles extends ProductLine {
 			'slug'            => 'poklon-paket-dobrodoslica-za-bebu',
 			'occasion'        => 'deca',
 			'price'           => 2790,
-			'image'           => 'poklon-paket-dobrodoslica-za-bebu.webp',
-			'alt'             => 'Poklon paket za bebu: roze Cuddle Puff jastuk u obliku kružića i dečiji peškiri u obliku zeke, mede i pande',
-			'includes'        => '3 dečija peškira (Zeka, Meda, Panda) i roze Cuddle Puff jastuk Kružić',
+			'image'           => 'poklon-paket-dobrodoslica-za-bebu-v2.webp',
+			'alt'             => 'Poklon paket za bebu: roze Cuddle Puff jastuk u obliku kružića i dečiji peškiri u obliku zeke u torbi, mede i zeke sa cvetom',
+			'includes'        => '3 dečija peškira (Zeka u torbi, Meda, Zeka sa cvetom) i roze Cuddle Puff jastuk Kružić',
 			'short'           => 'Poklon za rođenje, krštenje ili baby shower: tri mekana dečija peškira u obliku životinja sa alkom za kačenje i roze Cuddle Puff jastuk za dečiju sobu.',
 			'seo_title'       => 'Poklon Paket za Bebu | Peškiri i Jastuk za Rođenje i Krštenje',
 			'seo_description' => 'Poklon za bebu: tri dečija peškira u obliku životinja i mekani Cuddle Puff jastuk. Idealno za rođenje, krštenje i baby shower. Besplatna dostava!',
-			'contains'        => array( array( self::TOWEL, 'zeka' ), array( self::TOWEL, 'meda' ), array( self::TOWEL, 'panda' ), array( self::PILLOW, 'kruzic-roze' ) ),
+			'contains'        => array( array( self::TOWEL, 'zeka' ), array( self::TOWEL, 'meda' ), array( self::TOWEL, 'zeka-sa-cvetom' ), array( self::PILLOW, 'kruzic-roze' ) ),
 		),
 		'kutak-za-decju-sobu'  => array(
 			'name'            => 'Poklon paket Kutak za dečiju sobu',
@@ -152,13 +177,13 @@ final class GiftBundles extends ProductLine {
 			'slug'            => 'poklon-paket-za-vrtic',
 			'occasion'        => 'deca',
 			'price'           => 2090,
-			'image'           => 'poklon-paket-za-vrtic.webp',
-			'alt'             => 'Četiri dečija peškira sa alkom za kačenje, u obliku kuce, mace, pingvina i koale',
-			'includes'        => '4 dečija peškira sa alkom (Kucence, Maca, Pingvin, Koala)',
+			'image'           => 'poklon-paket-za-vrtic-v2.webp',
+			'alt'             => 'Četiri dečija peškira sa alkom za kačenje, u obliku kuce, zeke u haljinici, pingvina i koale',
+			'includes'        => '4 dečija peškira sa alkom (Kucence, Zeka u haljinici, Pingvin, Koala)',
 			'short'           => 'Četiri dečija peškira sa alkom za kačenje: dva za kuku u vrtiću, dva za kuću. Dete svoj peškir prepozna na prvi pogled, a alka ga drži na mestu.',
 			'seo_title'       => 'Peškir za Vrtić | Paket od 4 Dečija Peškira sa Alkom',
 			'seo_description' => 'Četiri dečija peškira sa alkom za kačenje — dva za vrtić, dva za kuću. Dete svoj peškir lako prepozna. Plaćanje pouzećem, besplatna dostava!',
-			'contains'        => array( array( self::TOWEL, 'kucence' ), array( self::TOWEL, 'maca' ), array( self::TOWEL, 'pingvin' ), array( self::TOWEL, 'koala' ) ),
+			'contains'        => array( array( self::TOWEL, 'kucence' ), array( self::TOWEL, 'zeka-u-haljinici' ), array( self::TOWEL, 'pingvin' ), array( self::TOWEL, 'koala' ) ),
 		),
 		'avokado-ljubav'       => array(
 			'name'            => 'Poklon paket Avokado ljubav',
@@ -178,13 +203,13 @@ final class GiftBundles extends ProductLine {
 			'slug'            => 'poklon-paket-dorucak-u-kuhinji',
 			'occasion'        => 'paznja',
 			'price'           => 1690,
-			'image'           => 'poklon-paket-dorucak-u-kuhinji.webp',
-			'alt'             => 'Peškiri u obliku tosta, čokoladnog keksa i krofne i dve magične krpice sa vezenim avokadom',
-			'includes'        => '3 peškira (Tost, Čokoladni keks, Krofna) i obe magične krpice Avokado',
-			'short'           => 'Doručak koji se ne jede: peškiri u obliku tosta, keksa i krofne za ruke u kuhinji i obe magične krpice za radne površine. Šaljiv i praktičan poklon.',
-			'seo_title'       => 'Poklon Paket za Kuhinju | Peškiri Tost, Keks i Krofna',
-			'seo_description' => 'Peškiri u obliku tosta, keksa i krofne i dve magične krpice — šaljiv i praktičan poklon za kuhinju, kolegu ili domaćicu. Plaćanje pouzećem!',
-			'contains'        => array( array( self::TOWEL, 'tost' ), array( self::TOWEL, 'keks' ), array( self::TOWEL, 'krofna' ), array( self::CLOTHS, Cloths::SET ) ),
+			'image'           => 'poklon-paket-dorucak-u-kuhinji-v2.webp',
+			'alt'             => 'Peškiri u obliku biskvita, čokoladnog keksa i krofne i dve magične krpice sa vezenim avokadom',
+			'includes'        => '3 peškira (Biskvit, Čokoladni keks, Krofna) i obe magične krpice Avokado',
+			'short'           => 'Doručak koji se ne jede: peškiri u obliku biskvita, keksa i krofne za ruke u kuhinji i obe magične krpice za radne površine. Šaljiv i praktičan poklon.',
+			'seo_title'       => 'Poklon Paket za Kuhinju | Peškiri Biskvit, Keks i Krofna',
+			'seo_description' => 'Peškiri u obliku biskvita, keksa i krofne i dve magične krpice. Šaljiv i praktičan poklon za kuhinju, kolegu ili domaćicu. Plaćanje pouzećem!',
+			'contains'        => array( array( self::TOWEL, 'biskvit' ), array( self::TOWEL, 'keks' ), array( self::TOWEL, 'krofna' ), array( self::CLOTHS, Cloths::SET ) ),
 		),
 		'kupatilo-za-porodicu' => array(
 			'name'            => 'Poklon paket Kupatilo za celu porodicu',
@@ -230,13 +255,13 @@ final class GiftBundles extends ProductLine {
 			'slug'            => 'poklon-paket-mali-znak-paznje',
 			'occasion'        => 'paznja',
 			'price'           => 1390,
-			'image'           => 'poklon-paket-mali-znak-paznje.webp',
-			'alt'             => 'Peškir u obliku lale, roze peškir sa vezenim medom i dve magične krpice sa avokadom',
-			'includes'        => 'peškir Lala, peškir Meda, roze, i obe magične krpice Avokado',
-			'short'           => 'Mali poklon koji se koristi svaki dan: peškir u obliku lale, roze peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili koleginicu.',
+			'image'           => 'poklon-paket-mali-znak-paznje-v2.webp',
+			'alt'             => 'Peškirić sa žutom lalom, roze peškir sa vezenim medom i dve magične krpice sa avokadom',
+			'includes'        => 'peškir Žuta lala, peškir Meda, roze, i obe magične krpice Avokado',
+			'short'           => 'Mali poklon koji se koristi svaki dan: peškirić sa žutom lalom, roze peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili koleginicu.',
 			'seo_title'       => 'Poklon za Vaspitačicu i Učiteljicu | Mali Znak Pažnje',
-			'seo_description' => 'Peškir u obliku lale, peškir sa medom i dve magične krpice — mali, praktičan poklon za vaspitačicu, učiteljicu, 8. mart ili kraj godine. Pouzećem!',
-			'contains'        => array( array( self::TOWEL, 'lala' ), array( self::LONG, 'meda-roze' ), array( self::CLOTHS, Cloths::SET ) ),
+			'seo_description' => 'Peškirić sa žutom lalom, peškir sa medom i dve magične krpice. Mali, praktičan poklon za vaspitačicu, učiteljicu, 8. mart ili kraj godine. Pouzećem!',
+			'contains'        => array( array( self::TOWEL, 'zuta-lala' ), array( self::LONG, 'meda-roze' ), array( self::CLOTHS, Cloths::SET ) ),
 		),
 		'praznicna-kutija'     => array(
 			'name'            => 'Poklon paket Praznična kutija mekoće',

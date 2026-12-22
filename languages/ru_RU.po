@@ -1013,6 +1013,24 @@ msgstr "2 подушки Cuddle Puff «Квадрат» (розовая и се�
 msgid "peškir Lala, peškir Meda, roze, i obe magične krpice Avokado"
 msgstr "полотенце «Тюльпан», полотенце «Мишка», розовое, и обе волшебные салфетки «Авокадо»"
 
+msgid "3 dečija peškira (Zeka u torbi, Meda, Zeka sa cvetom) i roze Cuddle Puff jastuk Kružić"
+msgstr "3 детских полотенца (Зайка в сумочке, Мишка, Зайка с цветком) и розовая подушка Cuddle Puff «Кружок»"
+
+msgid "4 dečija peškira sa alkom (Kucence, Zeka u haljinici, Pingvin, Koala)"
+msgstr "4 детских полотенца с петелькой (Щенок, Зайка в платье, Пингвин, Коала)"
+
+msgid "3 peškira (Biskvit, Čokoladni keks, Krofna) i obe magične krpice Avokado"
+msgstr "3 полотенца (Бисквит, Шоколадное печенье, Пончик) и обе волшебные салфетки «Авокадо»"
+
+msgid "peškir Žuta lala, peškir Meda, roze, i obe magične krpice Avokado"
+msgstr "полотенце «Жёлтый тюльпан», полотенце «Мишка», розовое, и обе волшебные салфетки «Авокадо»"
+
+msgid "Doručak koji se ne jede: peškiri u obliku biskvita, keksa i krofne za ruke u kuhinji i obe magične krpice za radne površine. Šaljiv i praktičan poklon."
+msgstr "Завтрак, который не съесть: полотенца в форме бисквита, печенья и пончика для рук на кухне и обе волшебные салфетки для столешниц. Забавный и практичный подарок."
+
+msgid "Mali poklon koji se koristi svaki dan: peškirić sa žutom lalom, roze peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili koleginicu."
+msgstr "Маленький подарок, которым пользуются каждый день: полотенце с жёлтым тюльпаном, розовое полотенце с вышитым мишкой и две волшебные салфетки. Для воспитательницы, учительницы или коллеги."
+
 msgid "3 dečija peškira (Pingvin, Meda, Čokoladni keks), Cuddle Puff jastuk Kružić, braon, peškir Meda, bež, i obe magične krpice Avokado"
 msgstr "3 детских полотенца (Пингвин, Мишка, Шоколадное печенье), подушка Cuddle Puff «Кружок», коричневая, полотенце «Мишка», бежевое, и обе волшебные салфетки «Авокадо»"
 

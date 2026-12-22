@@ -1013,6 +1013,24 @@ msgstr "2 Cuddle Puff square pillows (pink and grey) and 2 Teddy towels (pink an
 msgid "peškir Lala, peškir Meda, roze, i obe magične krpice Avokado"
 msgstr "the Tulip towel, the Teddy towel in pink, and both Avocado magic cloths"
 
+msgid "3 dečija peškira (Zeka u torbi, Meda, Zeka sa cvetom) i roze Cuddle Puff jastuk Kružić"
+msgstr "3 children’s towels (Bunny in a Bag, Teddy, Bunny with a Flower) and a pink Cuddle Puff round pillow"
+
+msgid "4 dečija peškira sa alkom (Kucence, Zeka u haljinici, Pingvin, Koala)"
+msgstr "4 children’s towels with a hanging loop (Puppy, Bunny in a Dress, Penguin, Koala)"
+
+msgid "3 peškira (Biskvit, Čokoladni keks, Krofna) i obe magične krpice Avokado"
+msgstr "3 towels (Biscuit, Chocolate Cookie, Doughnut) and both Avocado magic cloths"
+
+msgid "peškir Žuta lala, peškir Meda, roze, i obe magične krpice Avokado"
+msgstr "the Yellow Tulip towel, the Teddy towel in pink, and both Avocado magic cloths"
+
+msgid "Doručak koji se ne jede: peškiri u obliku biskvita, keksa i krofne za ruke u kuhinji i obe magične krpice za radne površine. Šaljiv i praktičan poklon."
+msgstr "A breakfast you can’t eat: towels shaped like a biscuit, a cookie and a doughnut for drying hands in the kitchen, and both magic cloths for the worktops. A fun, practical gift."
+
+msgid "Mali poklon koji se koristi svaki dan: peškirić sa žutom lalom, roze peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili koleginicu."
+msgstr "A small gift that gets used every day: a towel with a yellow tulip, a pink towel with an embroidered teddy and two magic cloths. For a kindergarten teacher, a teacher or a colleague."
+
 msgid "3 dečija peškira (Pingvin, Meda, Čokoladni keks), Cuddle Puff jastuk Kružić, braon, peškir Meda, bež, i obe magične krpice Avokado"
 msgstr "3 children’s towels (Penguin, Teddy, Chocolate Cookie), Cuddle Puff round pillow in brown, the Teddy towel in beige, and both Avocado magic cloths"
 

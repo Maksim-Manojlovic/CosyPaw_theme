@@ -74,6 +74,7 @@ namespace Theme\Tests {
 	use Theme\GiftBundlePicker;
 	use Theme\GiftBundles;
 	use Theme\LongTowels;
+	use Theme\NewTowels;
 	use Theme\Pillows;
 	use Theme\ProductLinks;
 	use Theme\WooCommerce;
@@ -94,6 +95,7 @@ namespace Theme\Tests {
 	require_once dirname( __DIR__ ) . '/inc/Cloths.php';
 	require_once dirname( __DIR__ ) . '/inc/Pillows.php';
 	require_once dirname( __DIR__ ) . '/inc/LongTowels.php';
+	require_once dirname( __DIR__ ) . '/inc/NewTowels.php';
 	require_once dirname( __DIR__ ) . '/inc/GiftBundles.php';
 	require_once dirname( __DIR__ ) . '/inc/GiftBundlePicker.php';
 	require_once dirname( __DIR__ ) . '/inc/ProductLinks.php';
@@ -171,6 +173,22 @@ namespace Theme\Tests {
 			// a seeded shop.
 			Functions\when( 'apply_filters' )->alias(
 				static function ( string $tag, $value ) {
+					// The towels added after the seeder, as append_shop_motifs()
+					// lists them once register_towel() has mapped them.
+					if ( 'cosypaw_catalog_products' === $tag ) {
+						$known = array_column( $value, 'id' );
+						foreach ( NewTowels::ITEMS as $key => $item ) {
+							if ( ! in_array( $key, $known, true ) ) {
+								$value[] = array(
+									'id'       => $key,
+									'name'     => $item['name'],
+									'price'    => Catalog::UNIT_PRICE,
+									'image_th' => '',
+									'source'   => 'shop',
+								);
+							}
+						}
+					}
 					if ( 'cosypaw_catalog_packages' === $tag ) {
 						foreach ( $value as $i => $package ) {
 							$value[ $i ]['product_id'] = 900 + $i;
@@ -414,37 +432,73 @@ namespace Theme\Tests {
 		}
 
 		/**
-		 * The shop has retired the Panda, Maca, Tost and Lala towels (and
-		 * sells its long towels and pillows at today's prices, not the launch
-		 * ones). Four bundles go with them — and every occasion still has
-		 * three on offer, each cheaper than its parts.
+		 * The shop has retired the Panda, Maca, Tost and Lala towels. No
+		 * bundle holds one any more, so every bundle stays on offer without
+		 * them, cheaper than its parts (long towels at today's 399).
 		 *
 		 * @return void
 		 */
-		public function test_every_occasion_keeps_three_without_the_retired_towels(): void {
+		public function test_no_bundle_waits_on_a_retired_towel(): void {
 			$this->seed_shop();
 
-			foreach ( array( 'panda', 'maca', 'tost', 'lala' ) as $retired ) {
-				unset( $this->prices[ $this->options[ WooCommerce::PRODUCT_MAP_OPTION ][ $retired ] ] );
+			$retired = array( 'panda', 'maca', 'tost', 'lala' );
+			foreach ( GiftBundles::ITEMS as $key => $item ) {
+				foreach ( $item['contains'] as $part ) {
+					$this->assertNotContains( $part[1], $retired, $key );
+				}
+			}
+
+			foreach ( $retired as $motif ) {
+				unset( $this->prices[ $this->options[ WooCommerce::PRODUCT_MAP_OPTION ][ $motif ] ] );
 			}
 			foreach ( $this->options[ LongTowels::MAP_OPTION ] as $id ) {
 				$this->prices[ $id ] = '399';
 			}
 
 			$offers = GiftBundles::offers();
-			$keys   = array_column( $offers, 'key' );
-
-			foreach ( array( 'dobrodoslica-za-bebu', 'za-vrtic', 'dorucak-u-kuhinji', 'mali-znak-paznje' ) as $withdrawn ) {
-				$this->assertNotContains( $withdrawn, $keys );
-			}
-
-			$groups = GiftBundles::by_occasion( $offers );
-			foreach ( array_keys( GiftBundles::OCCASIONS ) as $occasion ) {
-				$this->assertCount( 3, $groups[ $occasion ]['offers'], $occasion );
-			}
+			$this->assertSame( array_keys( GiftBundles::ITEMS ), array_column( $offers, 'key' ) );
 			foreach ( $offers as $offer ) {
 				$this->assertGreaterThan( 0, $offer['saving'], $offer['key'] );
+				$this->assertFalse( $offer['choose'], $offer['key'] );
 			}
+		}
+
+		/**
+		 * A bundle whose photograph is still the theme's first import of the
+		 * old collage gets the new one; the media library's "-1" and
+		 * "-scaled" count as the same import, a photo the shop chose does not.
+		 *
+		 * @return void
+		 */
+		public function test_a_replaced_collage_is_recognised_by_its_file_name(): void {
+			$from = new \ReflectionMethod( GiftBundles::class, 'imported_from' );
+
+			$this->assertTrue( $from->invoke( null, '/up/2026/09/poklon-paket-za-vrtic.webp', 'poklon-paket-za-vrtic.webp' ) );
+			$this->assertTrue( $from->invoke( null, '/up/2026/09/poklon-paket-za-vrtic-1.webp', 'poklon-paket-za-vrtic.webp' ) );
+			$this->assertTrue( $from->invoke( null, '/up/2026/09/poklon-paket-za-vrtic-scaled.webp', 'poklon-paket-za-vrtic.webp' ) );
+			$this->assertFalse( $from->invoke( null, '/up/2026/12/poklon-paket-za-vrtic-v2.webp', 'poklon-paket-za-vrtic.webp' ) );
+			$this->assertFalse( $from->invoke( null, '/up/2026/12/IMG_8040.webp', 'poklon-paket-za-vrtic.webp' ) );
+
+			foreach ( array( 'dobrodoslica-za-bebu', 'za-vrtic', 'dorucak-u-kuhinji', 'mali-znak-paznje' ) as $key ) {
+				$this->assertStringEndsWith( '-v2.webp', GiftBundles::ITEMS[ $key ]['image'], $key );
+			}
+		}
+
+		/**
+		 * reword() leaves a photograph the shop has replaced by hand alone.
+		 *
+		 * @return void
+		 */
+		public function test_reword_keeps_a_photo_the_shop_chose(): void {
+			$this->options[ GiftBundles::MAP_OPTION ] = array( 'za-vrtic' => 173 );
+			Functions\when( 'get_post' )->alias( static fn( int $id ) => (object) array( 'ID' => $id, 'post_title' => '', 'post_excerpt' => '', 'post_content' => '' ) );
+			Functions\when( 'get_post_thumbnail_id' )->justReturn( 500 );
+			Functions\when( 'get_attached_file' )->justReturn( '/up/2026/12/nasa-fotka.webp' );
+			Functions\when( 'get_post_meta' )->justReturn( '' );
+			Functions\expect( 'set_post_thumbnail' )->never();
+
+			( new GiftBundles() )->reword();
+			$this->addToAssertionCount( 1 );
 		}
 
 		/**

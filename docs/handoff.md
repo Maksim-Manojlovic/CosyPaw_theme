@@ -1,4 +1,4 @@
-# Handoff — CosyPaw theme: seven new towels, gift bundles repaired (2026-12-22); checkout order, builder page, Meta pixel (2026-12-09); links & structure (2026-12-01); Šarenko pillow, cart upsell, clips, bundle picker, Cvetić
+# Handoff — CosyPaw theme: Latica pillows, seven new towels, gift bundles repaired (2026-12-22); checkout order, builder page, Meta pixel (2026-12-09); links & structure (2026-12-01); Šarenko pillow, cart upsell, clips, bundle picker, Cvetić
 
 ## Session of 2026-12-22 — read this first
 
@@ -43,9 +43,16 @@ Six of 17 bundles were not offered anywhere. Four held a retired towel; two are 
 - **Verified live** after the owner opened wp-admin: all four have the `-v2` collage with its alt text, the new short description and Yoast title/description, and `/poklon-paketi/` lists 14 bundles (10 before). Dobrodošlica za bebu and Za vrtić still printed the old **og:image**: only the thumbnail changed on them, and Yoast rebuilds its indexable on a save. `reword()` now saves the post after a swap (`fix/rephotograph-refresh`); for these two the owner pressed "Ažuriraj" once in wp-admin. Verified: all four pages now print the `-v2` file as og:image and in the page markup.
 - **Owner decision, not done:** *Drugari u torbi* (216) and *Novogodišnji paketić* (224) are priced 2.280 RSD in wp-admin, which is exactly what their four towels cost through the 2+1 package (1.490 + 790), so `offers()` withdraws them (no saving). The theme launched them at 2.090. Lowering the price in wp-admin brings them back; nothing in code changes a price.
 
+### Latica line and new Cvetić colours (`434ba36`, merge `e24eee7`) — deployed; products wait for a wp-admin visit
+- `Pillows::VERSION` 6. New shape `Pillows::PETAL` ("Latica"): ribbed plush, five heart-shaped petals, cream centre, in sivi, zeleni (maslinasto), roze, lila, breskva. The fluffy Cvetić gains beli, narandžasti, ljubičasti. All at `Pillows::PRICE` (1.599). Photos in `assets/pillows/`, heads in `assets/pillows/glave/`, two family collages (`cuddle-puff-jastuci-cvetici-cupavi-svih-boja.webp`, `cuddle-puff-jastuci-latice-svih-boja.webp`) as the second gallery image.
+- The ribbed roze (product 203) was sold as "Cvetić, roze". It keeps its key `cvetic-roze` and its product; `REWORDED['cvetic-roze']` moves name, slug (`cuddle-puff-jastuk-latica-roze`), short, description, alt and Yoast while they still hold the old text. `ProductLine::reword()` now supports a `slug` field: `post_name` changes only while it is still the old slug, and WordPress keeps the old one and redirects it (`wp_old_slug_redirect`).
+- `/cuddle-puff-jastuci/` is in parts: `Pillows::SECTIONS` ("Jastuci cvetovi": Cvetić, Latica, Smajli, Šarenko; "Jastuci sa okicama": Kružić, Kockasti) via `Pillows::sections()`, then "Dugi jastuk Dugonja". `#jastuci` wraps all parts, so old links still land. The front page shows `Pillows::front_page()` (Latica, Cvetić, Smajli, Kružić), the Dugonja first while on sale, cut to four, plus the link "Svi Cuddle Puff jastuci".
+- Verified live right after the deploy: the three headings on the pillow page, "u šest oblika" and the link on the front page. Not yet verified: the seven new products, the roze move and its redirect (they need the owner's wp-admin visit).
+- Tests `OK (391 tests, 2528 assertions)`.
+
 ### Next
 1. Owner: stock quantities for the seven towels; prices for the two four-towel bundles (above).
-2. Verify the bundle repair on the live site after the next wp-admin visit.
+2. After the owner's wp-admin visit: check the seven new pillows (Store API, 1599, Yoast), `/product/cuddle-puff-jastuk-latica-roze/` and a 301 from `/product/cuddle-puff-jastuk-cvetic-roze/`, the Latica and Cvetić cards' swatches on both pages.
 3. Still open from 2026-12-09 (below): owner questions on postage and the cart strip, the live end-to-end bundle-picker order (only with the owner's go-ahead), real iPhone checks, optional `en_US` gaps.
 
 ## Sessions of 2026-12-07 to 2026-12-09

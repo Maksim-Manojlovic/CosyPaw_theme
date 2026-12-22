@@ -2,9 +2,9 @@
 /**
  * Cuddle Puff jastuci — "Cuddle Puff jastuci sa okicama".
  *
- * The pillows' own page, in parts (\Theme\Pillows::SECTIONS): the flowers
- * (Cvetić, Latica, Smajli, Šarenko), the pillows with eyes (Kružić,
- * Kockasti), then the long Dugonja with its four friends' heads. One card per
+ * The pillows' own page, in parts (\Theme\Pillows::SECTIONS): the pillows
+ * with eyes (Kružić, Kockasti, Smajli), the flowers (Cvetić, Latica,
+ * Šarenko), then the long Dugonja with its four friends' heads. One card per
  * shape with its colours as swatches, up top where they can be bought, then
  * copy for what
  * people search for (jastuk za stolicu, ukrasni jastuk, plišani jastuk, jastuk
@@ -29,7 +29,7 @@ get_header();
 $cosypaw_pillows = class_exists( '\Theme\Pillows' ) ? \Theme\Pillows::products() : array();
 $cosypaw_long    = \Theme\Pages::url( 'dugi' );
 
-// The shapes in their parts; the Dugonja (one variable product, opening on
+// The shapes in their parts (the faces first, three to a row); the Dugonja (one variable product, opening on
 // its group photograph) has a part of its own, after them.
 $cosypaw_groups   = $cosypaw_pillows ? \Theme\Pillows::groups( $cosypaw_pillows ) : array();
 $cosypaw_sections = \Theme\Pillows::sections( $cosypaw_groups );
@@ -60,9 +60,9 @@ if ( null !== $cosypaw_dugonja ) {
 						// Announced only while a friend can still be bought.
 						$cosypaw_dugonja_on_sale
 							/* translators: %s: formatted price of one pillow. */
-							? __( 'Punašni plišani jastuci u šest oblika. Cvetovi: čupavi Cvetić, rebrasta Latica, nasmejani Smajli i premium Šarenko. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem. Tu je i dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' )
+							? __( 'Punašni plišani jastuci u šest oblika. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem, i nasmejani Smajli. Cvetovi: čupavi Cvetić, rebrasta Latica i premium Šarenko. Tu je i dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' )
 							/* translators: %s: formatted price of one pillow. */
-							: __( 'Punašni plišani jastuci u šest oblika. Cvetovi: čupavi Cvetić, rebrasta Latica, nasmejani Smajli i premium Šarenko. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' ),
+							: __( 'Punašni plišani jastuci u šest oblika. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem, i nasmejani Smajli. Cvetovi: čupavi Cvetić, rebrasta Latica i premium Šarenko. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' ),
 						\Theme\Catalog::format_price( \Theme\Pillows::from_price( $cosypaw_pillows ) )
 					)
 				);

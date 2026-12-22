@@ -470,19 +470,20 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 	 * has just decided on towels, and the three lines sold outside the packages
 	 * follow in the order pillows, long towels, cloths.
 	 *
-	 * One card per shape, the colours as swatches on it — twelve cards of the
-	 * same pillow in different colours would bury the three shapes. Printed
-	 * only while on sale (\Theme\Pillows). The Dugonja, the newest and the
-	 * dearest, leads on its group photograph, its friends picked by their
-	 * heads (\Theme\Dugonja).
+	 * One card per shape, the colours as swatches on it, and only four of
+	 * the shapes (\Theme\Pillows::FRONT_PAGE): the rest are a click away on
+	 * the pillow page. Printed only while on sale (\Theme\Pillows). The
+	 * Dugonja, the dearest, leads on its group photograph while a friend can
+	 * be bought (\Theme\Dugonja), and then the shapes make up the four.
 	 */
 	$cosypaw_pillows = class_exists( '\Theme\Pillows' ) ? \Theme\Pillows::products() : array();
-	$cosypaw_groups  = $cosypaw_pillows ? \Theme\Pillows::groups( $cosypaw_pillows ) : array();
+	$cosypaw_groups  = $cosypaw_pillows ? \Theme\Pillows::front_page( \Theme\Pillows::groups( $cosypaw_pillows ) ) : array();
 	$cosypaw_dugonja = class_exists( '\Theme\Dugonja' ) ? \Theme\Dugonja::group() : null;
 	$cosypaw_dugonja_on_sale = null !== $cosypaw_dugonja && \Theme\Dugonja::on_sale( $cosypaw_dugonja );
-	if ( null !== $cosypaw_dugonja ) {
+	if ( $cosypaw_dugonja_on_sale ) {
 		array_unshift( $cosypaw_groups, $cosypaw_dugonja );
 	}
+	$cosypaw_groups = array_slice( $cosypaw_groups, 0, 4 );
 	if ( $cosypaw_groups ) :
 		$cosypaw_pillows_page = \Theme\Pages::url( 'jastuci' );
 		?>
@@ -497,9 +498,9 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 							// Announced only while a friend can still be bought.
 							$cosypaw_dugonja_on_sale
 								/* translators: %s: formatted price of one pillow. */
-								? __( 'Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu.', 'cosypaw' )
+								? __( 'Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u šest oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu.', 'cosypaw' )
 								/* translators: %s: formatted price of one pillow. */
-								: __( 'Punašni plišani jastuci u pet oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu.', 'cosypaw' ),
+								: __( 'Punašni plišani jastuci u šest oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu.', 'cosypaw' ),
 							\Theme\Catalog::format_price( \Theme\Pillows::from_price( $cosypaw_pillows ) )
 						)
 					);
@@ -520,7 +521,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 
 			<?php if ( '' !== $cosypaw_pillows_page ) : ?>
 				<a class="motif-handoff" href="<?php echo esc_url( $cosypaw_pillows_page ); ?>">
-					<span><?php esc_html_e( 'Sve o Cuddle Puff jastucima', 'cosypaw' ); ?></span>
+					<span><?php esc_html_e( 'Svi Cuddle Puff jastuci', 'cosypaw' ); ?></span>
 					<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 				</a>
 			<?php endif; ?>

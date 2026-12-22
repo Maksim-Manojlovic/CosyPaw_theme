@@ -66,10 +66,11 @@ abstract class ProductLine {
 	/**
 	 * Copy the theme has since reworded: ITEMS key => field => what the
 	 * theme wrote before (a string, or a list of earlier versions). Fields:
-	 * name, short, description, seo_title, seo_description, and alt (the
+	 * name, slug, short, description, seo_title, seo_description, and alt (the
 	 * product photograph's). A reworded name also renames the photograph
 	 * where it still carries the old one: WooCommerce prints that title on
-	 * the gallery image. See reword().
+	 * the gallery image. A reworded slug moves the page; WordPress keeps the
+	 * old slug and redirects it (wp_check_for_changed_slugs()). See reword().
 	 *
 	 * @var array<string,array<string,string|string[]>>
 	 */
@@ -198,6 +199,7 @@ abstract class ProductLine {
 
 			$new  = array(
 				'name'            => (string) $item['name'],
+				'slug'            => (string) $item['slug'],
 				'alt'             => (string) $item['alt'],
 				'short'           => (string) $item['short'],
 				'description'     => (string) ( $item['description'] ?? static::DESCRIPTION ),
@@ -209,6 +211,9 @@ abstract class ProductLine {
 
 			if ( isset( $fields['name'] ) && $was( 'name', (string) ( $post->post_title ?? '' ) ) ) {
 				$save['post_title'] = $new['name'];
+			}
+			if ( isset( $fields['slug'] ) && $was( 'slug', (string) ( $post->post_name ?? '' ) ) ) {
+				$save['post_name'] = $new['slug'];
 			}
 
 			if ( isset( $fields['short'] ) && $was( 'short', (string) ( $post->post_excerpt ?? '' ) ) ) {

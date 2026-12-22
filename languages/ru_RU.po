@@ -1313,6 +1313,15 @@ msgstr "Ананас"
 msgid "Trešnja"
 msgstr "Вишня"
 
+msgid "Zeka sa cvetom"
+msgstr "Зайка с цветком"
+
+msgid "Žuta lala"
+msgstr "Жёлтый тюльпан"
+
+msgid "Pastelni cvet"
+msgstr "Пастельный цветок"
+
 msgid "Sir"
 msgstr "Сыр"
 

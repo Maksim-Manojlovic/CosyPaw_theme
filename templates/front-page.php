@@ -470,11 +470,11 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 	 * has just decided on towels, and the three lines sold outside the packages
 	 * follow in the order pillows, long towels, cloths.
 	 *
-	 * One card per shape, the colours as swatches on it, and only four of
-	 * the shapes (\Theme\Pillows::FRONT_PAGE): the rest are a click away on
-	 * the pillow page. Printed only while on sale (\Theme\Pillows). The
-	 * Dugonja, the dearest, leads on its group photograph while a friend can
-	 * be bought (\Theme\Dugonja), and then the shapes make up the four.
+	 * One card per shape, the colours as swatches on it, six cards in rows
+	 * of three, the faces first (\Theme\Pillows::FRONT_PAGE). Printed only
+	 * while on sale (\Theme\Pillows). The Dugonja, the dearest, leads on its
+	 * group photograph while a friend can be bought (\Theme\Dugonja), and
+	 * then the shapes make up the six.
 	 */
 	$cosypaw_pillows = class_exists( '\Theme\Pillows' ) ? \Theme\Pillows::products() : array();
 	$cosypaw_groups  = $cosypaw_pillows ? \Theme\Pillows::front_page( \Theme\Pillows::groups( $cosypaw_pillows ) ) : array();
@@ -483,7 +483,7 @@ $hero_bf = class_exists( \Theme\BlackFriday::class ) && class_exists( 'WooCommer
 	if ( $cosypaw_dugonja_on_sale ) {
 		array_unshift( $cosypaw_groups, $cosypaw_dugonja );
 	}
-	$cosypaw_groups = array_slice( $cosypaw_groups, 0, 4 );
+	$cosypaw_groups = array_slice( $cosypaw_groups, 0, 6 );
 	if ( $cosypaw_groups ) :
 		$cosypaw_pillows_page = \Theme\Pages::url( 'jastuci' );
 		?>

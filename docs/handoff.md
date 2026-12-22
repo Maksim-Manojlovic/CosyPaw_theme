@@ -48,11 +48,13 @@ Six of 17 bundles were not offered anywhere. Four held a retired towel; two are 
 - The ribbed roze (product 203) was sold as "Cvetić, roze". It keeps its key `cvetic-roze` and its product; `REWORDED['cvetic-roze']` moves name, slug (`cuddle-puff-jastuk-latica-roze`), short, description, alt and Yoast while they still hold the old text. `ProductLine::reword()` now supports a `slug` field: `post_name` changes only while it is still the old slug, and WordPress keeps the old one and redirects it (`wp_old_slug_redirect`).
 - `/cuddle-puff-jastuci/` is in parts: `Pillows::SECTIONS` ("Jastuci cvetovi": Cvetić, Latica, Smajli, Šarenko; "Jastuci sa okicama": Kružić, Kockasti) via `Pillows::sections()`, then "Dugi jastuk Dugonja". `#jastuci` wraps all parts, so old links still land. The front page shows `Pillows::front_page()` (Latica, Cvetić, Smajli, Kružić), the Dugonja first while on sale, cut to four, plus the link "Svi Cuddle Puff jastuci".
 - Verified live right after the deploy: the three headings on the pillow page, "u šest oblika" and the link on the front page. Not yet verified: the seven new products, the roze move and its redirect (they need the owner's wp-admin visit).
-- Tests `OK (391 tests, 2528 assertions)`.
+- Verified after the owner's wp-admin visit: the seven products live at 1599 with their photos and Yoast titles; 203 is "Cuddle Puff jastuk Latica, roze" at `/product/cuddle-puff-jastuk-latica-roze/`, and the old address answers 301 to it.
+- Owner then asked for rows of three with the faces first (`a2f1b36`): `SECTIONS` is now "Jastuci sa okicama" (Kružić, Kockasti, Smajli), then "Jastuci cvetovi" (Cvetić, Latica, Šarenko), three each, so each part is one `swatch-cards--three` row. Screenshot-checked live at 1280px. The front page was left as it was (four cards).
+- Tests `OK (391 tests, 2531 assertions)`.
 
 ### Next
 1. Owner: stock quantities for the seven towels; prices for the two four-towel bundles (above).
-2. After the owner's wp-admin visit: check the seven new pillows (Store API, 1599, Yoast), `/product/cuddle-puff-jastuk-latica-roze/` and a 301 from `/product/cuddle-puff-jastuk-cvetic-roze/`, the Latica and Cvetić cards' swatches on both pages.
+2. Dugonja shows "Rasprodato" on the pillow page: owner to restock it if it should sell (the front page leaves it out while it is sold out).
 3. Still open from 2026-12-09 (below): owner questions on postage and the cart strip, the live end-to-end bundle-picker order (only with the owner's go-ahead), real iPhone checks, optional `en_US` gaps.
 
 ## Sessions of 2026-12-07 to 2026-12-09

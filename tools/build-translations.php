@@ -500,6 +500,7 @@ $sr_source = array(
 	'Zeka sa cvetom'                                                                          => array( 'Bunny with a Flower', 'Зайка с цветком' ),
 	'Žuta lala'                                                                               => array( 'Yellow Tulip', 'Жёлтый тюльпан' ),
 	'Pastelni cvet'                                                                           => array( 'Pastel Flower', 'Пастельный цветок' ),
+	'Zeka u haljinici'                                                                        => array( 'Bunny in a Dress', 'Зайка в платье' ),
 	'Sir'                                                                                     => array( 'Cheese', 'Сыр' ),
 	'Krofna'                                                                                  => array( 'Donut', 'Пончик' ),
 	'Biskvit'                                                                                 => array( 'Biscuit', 'Бисквит' ),

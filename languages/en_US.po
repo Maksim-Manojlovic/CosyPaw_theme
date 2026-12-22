@@ -1322,6 +1322,9 @@ msgstr "Yellow Tulip"
 msgid "Pastelni cvet"
 msgstr "Pastel Flower"
 
+msgid "Zeka u haljinici"
+msgstr "Bunny in a Dress"
+
 msgid "Sir"
 msgstr "Cheese"
 

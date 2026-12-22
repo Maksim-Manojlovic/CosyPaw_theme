@@ -167,7 +167,7 @@ namespace Theme\Tests {
 		public function test_it_creates_every_pillow_in_its_own_category(): void {
 			$this->assertSame( count( Pillows::ITEMS ), ( new Pillows() )->ensure() );
 
-			$this->assertCount( 18, \WC_Product_Simple::$saved );
+			$this->assertCount( 25, \WC_Product_Simple::$saved );
 			foreach ( \WC_Product_Simple::$saved as $id => $props ) {
 				$this->assertSame( array( 61 ), $props['category_ids'] );
 				$this->assertSame( (string) ( str_contains( (string) $props['slug'], '-premium-' ) ? Pillows::PREMIUM_PRICE : Pillows::PRICE ), $props['regular_price'] );
@@ -197,15 +197,15 @@ namespace Theme\Tests {
 					continue;
 				}
 
-				$flower   = str_contains( (string) $props['slug'], '-cvetic-' );
+				$flower   = str_contains( (string) $props['slug'], '-cvetic-' ) || str_contains( (string) $props['slug'], '-latica-' );
 				$flowers += (int) $flower;
 
 				$this->assertSame( ! $flower, str_contains( (string) $props['description'], 'okicama' ), (string) $props['slug'] );
-				$this->assertSame( $flower, str_contains( (string) $props['description'], 'laticama' ), (string) $props['slug'] );
+				$this->assertSame( $flower, str_contains( (string) $props['description'], 'latic' ), (string) $props['slug'] );
 				$this->assertSame( ! $flower, str_contains( (string) $props['short_description'], 'okicama' ), (string) $props['slug'] );
 			}
 
-			$this->assertSame( 4, $flowers );
+			$this->assertSame( 11, $flowers );
 		}
 
 		/**
@@ -236,6 +236,94 @@ namespace Theme\Tests {
 			foreach ( $made as $props ) {
 				$this->assertSame( (string) Pillows::PRICE, $props['regular_price'] );
 			}
+		}
+
+		/**
+		 * The ribbed flowers are their own shape, the Latica, in five colours;
+		 * the roze one was sold as a Cvetić and keeps its key, while reword()
+		 * moves its name, slug and copy over. The fluffy Cvetić has six.
+		 *
+		 * @return void
+		 */
+		public function test_the_latica_is_its_own_shape_and_takes_the_ribbed_roze(): void {
+			$latica = array_filter( Pillows::ITEMS, static fn( array $i ): bool => Pillows::PETAL === $i['group'] );
+			$cvetic = array_filter( Pillows::ITEMS, static fn( array $i ): bool => Pillows::FLOWER === $i['group'] );
+
+			$this->assertSame( array( 'cvetic-roze', 'latica-sivi', 'latica-zeleni', 'latica-lila', 'latica-breskva' ), array_keys( $latica ) );
+			$this->assertCount( 6, $cvetic );
+			$this->assertArrayNotHasKey( 'cvetic-roze', $cvetic );
+			foreach ( array( $latica, $cvetic ) as $shape ) {
+				$this->assertCount( count( $shape ), array_unique( array_column( $shape, 'color' ) ) );
+				$this->assertCount( count( $shape ), array_unique( array_column( $shape, 'swatch' ) ) );
+			}
+			foreach ( $latica as $key => $item ) {
+				$this->assertStringContainsString( 'Latica', $item['name'], $key );
+				$this->assertStringStartsWith( 'cuddle-puff-jastuk-latica-', $item['slug'], $key );
+				$this->assertStringContainsString( 'rebrast', $item['short'], $key );
+			}
+
+			$moved = ( new \ReflectionClassConstant( Pillows::class, 'REWORDED' ) )->getValue()['cvetic-roze'];
+			$this->assertSame( 'cuddle-puff-jastuk-cvetic-roze', $moved['slug'] );
+			$this->assertSame( 'Cuddle Puff jastuk Cvetić, roze', $moved['name'] );
+		}
+
+		/**
+		 * reword() moves a page whose slug is still the old one, and leaves a
+		 * slug the shop has changed alone.
+		 *
+		 * @return void
+		 */
+		public function test_reword_moves_the_roze_to_its_latica_slug(): void {
+			$this->options[ Pillows::MAP_OPTION ] = array( 'cvetic-roze' => 203 );
+			$saved = array();
+			Functions\when( 'get_post' )->alias(
+				static fn( int $id ) => 203 === $id ? (object) array(
+					'ID'           => 203,
+					'post_title'   => 'Cuddle Puff jastuk Cvetić, roze',
+					'post_name'    => 'cuddle-puff-jastuk-cvetic-roze',
+					'post_excerpt' => '',
+					'post_content' => '',
+				) : null
+			);
+			Functions\when( 'get_post_meta' )->justReturn( '' );
+			Functions\when( 'wp_update_post' )->alias(
+				function ( array $post ) use ( &$saved ): int {
+					$saved[] = $post;
+					return (int) $post['ID'];
+				}
+			);
+
+			( new Pillows() )->reword();
+
+			$this->assertSame( 'cuddle-puff-jastuk-latica-roze', $saved[0]['post_name'] );
+			$this->assertSame( 'Cuddle Puff jastuk Latica, roze', $saved[0]['post_title'] );
+		}
+
+		/**
+		 * The pillow page's parts: flowers, then the faces with eyes. Every
+		 * shape is in exactly one, and the front page shows four of them.
+		 *
+		 * @return void
+		 */
+		public function test_every_shape_has_its_place_on_the_page(): void {
+			$shapes = array_values( array_unique( array_column( Pillows::ITEMS, 'group' ) ) );
+			$placed = array_merge( ...array_values( Pillows::SECTIONS ) );
+
+			sort( $shapes );
+			sort( $placed );
+			$this->assertSame( $shapes, $placed );
+			$this->assertCount( 4, Pillows::FRONT_PAGE );
+			$this->assertSame( array(), array_diff( Pillows::FRONT_PAGE, $shapes ) );
+
+			$groups = array_map( static fn( string $key ): array => array( 'key' => $key, 'variants' => array() ), array( Pillows::SQUARE, Pillows::PETAL, Pillows::ROUND, Pillows::FLOWER ) );
+			$this->assertSame(
+				array(
+					'Jastuci cvetovi'    => array( Pillows::FLOWER, Pillows::PETAL ),
+					'Jastuci sa okicama' => array( Pillows::ROUND, Pillows::SQUARE ),
+				),
+				array_map( static fn( array $in ): array => array_column( $in, 'key' ), Pillows::sections( $groups ) )
+			);
+			$this->assertSame( array( Pillows::PETAL, Pillows::FLOWER, Pillows::ROUND ), array_column( Pillows::front_page( $groups ), 'key' ) );
 		}
 
 		/**
@@ -291,7 +379,7 @@ namespace Theme\Tests {
 		 */
 		public function test_each_line_runs_once_per_version_on_its_own(): void {
 			( new Pillows() )->maybe_ensure();
-			$this->assertCount( 18, \WC_Product_Simple::$saved );
+			$this->assertCount( 25, \WC_Product_Simple::$saved );
 			$this->assertArrayNotHasKey( LongTowels::MAP_OPTION, $this->options );
 
 			\WC_Product_Simple::$saved = array();

@@ -590,6 +590,99 @@ msgstr "A soft plush pillow shaped like a flower, in gentle yellow, with rounded
 msgid "Mekani jastuk u obliku cvetića od rebrastog pliša, u toploj roze boji, sa zaobljenim laticama i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
 msgstr "A soft pillow shaped like a flower, in ribbed plush of a warm pink, with rounded petals and a cream centre. For a chair, an armchair, the sofa or a child’s room."
 
+msgid "Cuddle Puff jastuk Cvetić, beli"
+msgstr "Cuddle Puff flower pillow, white"
+
+msgid "Cuddle Puff jastuk Cvetić, narandžasti"
+msgstr "Cuddle Puff flower pillow, orange"
+
+msgid "Cuddle Puff jastuk Cvetić, ljubičasti"
+msgstr "Cuddle Puff flower pillow, purple"
+
+msgid "Cuddle Puff jastuk Latica, roze"
+msgstr "Cuddle Puff petal pillow, pink"
+
+msgid "Cuddle Puff jastuk Latica, sivi"
+msgstr "Cuddle Puff petal pillow, grey"
+
+msgid "Cuddle Puff jastuk Latica, zeleni"
+msgstr "Cuddle Puff petal pillow, green"
+
+msgid "Cuddle Puff jastuk Latica, lila"
+msgstr "Cuddle Puff petal pillow, lilac"
+
+msgid "Cuddle Puff jastuk Latica, breskva"
+msgstr "Cuddle Puff petal pillow, peach"
+
+msgid "Mekani čupavi jastuk u obliku cvetića, u beloj boji, sa izduženim laticama i narandžastom sredinom, kao bela rada. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "A soft, fluffy pillow shaped like a flower, in white, with long petals and an orange centre, like a daisy. For a chair, an armchair, the sofa or a child’s room."
+
+msgid "Mekani čupavi jastuk u obliku cvetića, u jarkoj narandžastoj boji, sa izduženim laticama i belom sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "A soft, fluffy pillow shaped like a flower, in bright orange, with long petals and a white centre. For a chair, an armchair, the sofa or a child’s room."
+
+msgid "Mekani čupavi jastuk u obliku cvetića, u ljubičastoj boji, sa izduženim laticama i roze sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "A soft, fluffy pillow shaped like a flower, in purple, with long petals and a pink centre. For a chair, an armchair, the sofa or a child’s room."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u toploj roze boji, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "A soft Latica pillow in ribbed plush of a warm pink, with five heart-shaped petals and a cream centre. For a chair, an armchair, the sofa or a child’s room."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u nežnoj sivoj boji, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "A soft Latica pillow in ribbed plush of a gentle grey, with five heart-shaped petals and a cream centre. For a chair, an armchair, the sofa or a child’s room."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u maslinasto zelenoj boji, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "A soft Latica pillow in ribbed plush of a olive green, with five heart-shaped petals and a cream centre. For a chair, an armchair, the sofa or a child’s room."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u nežnoj lila boji, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "A soft Latica pillow in ribbed plush of a gentle lilac, with five heart-shaped petals and a cream centre. For a chair, an armchair, the sofa or a child’s room."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u boji breskve, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "A soft Latica pillow in ribbed plush of a peach, with five heart-shaped petals and a cream centre. For a chair, an armchair, the sofa or a child’s room."
+
+msgid "Cuddle Puff jastuk Latica je punašan, mekan jastuk od rebrastog pliša, u obliku cveta sa pet latica u obliku srca oko krem sredine. Možeš ga staviti na stolicu ili fotelju, na sofu ili krevet kao ukrasni jastuk ili u dečiju sobu kao plišanog druga."
+msgstr "The Cuddle Puff Latica is a plump, soft pillow in ribbed plush, shaped like a flower with five heart-shaped petals around a cream centre. Put it on a chair or an armchair, on the sofa or the bed as a cushion, or in a child’s room as a plush friend."
+
+msgid "Narandžasta"
+msgstr "Orange"
+
+msgid "Ljubičasta"
+msgstr "Purple"
+
+msgid "Breskva"
+msgstr "Peach"
+
+msgid "Jastuci cvetovi"
+msgstr "Flower pillows"
+
+msgid "Jastuci sa okicama"
+msgstr "Pillows with eyes"
+
+msgid "Dugi jastuk Dugonja"
+msgstr "The long Dugonja pillow"
+
+msgid "Svi Cuddle Puff jastuci"
+msgstr "All Cuddle Puff pillows"
+
+msgid "Latica, cvet sa pet latica u obliku srca."
+msgstr "Latica, a flower with five heart-shaped petals."
+
+msgid "Rebrasti pliš, krem sredina."
+msgstr "Ribbed plush, cream centre."
+
+msgid "Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u šest oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
+msgstr "Dugonja is here: a long 100 cm plush pillow for hugging and sleeping, shaped like a lion, a cat or a piglet. We also have smaller Cuddle Puff pillows in six shapes, for a chair, a sofa or a child’s room, from %s each."
+
+msgid "Punašni plišani jastuci u šest oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
+msgstr "Plump plush pillows in six shapes, for a chair, a sofa or a child’s room, from %s each."
+
+msgid "Punašni plišani jastuci u šest oblika. Cvetovi: čupavi Cvetić, rebrasta Latica, nasmejani Smajli i premium Šarenko. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem. Tu je i dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
+msgstr "Plump plush pillows in six shapes. Flowers: the fluffy Cvetić, the ribbed Latica, the smiling Smajli and the premium Šarenko. With eyes: Kružić and Kockasti, with an embroidered beak and leaf. There is also the long Dugonja pillow, 100 cm, in four characters. For a chair, a sofa, a bed or a child’s room, from %s."
+
+msgid "Punašni plišani jastuci u šest oblika. Cvetovi: čupavi Cvetić, rebrasta Latica, nasmejani Smajli i premium Šarenko. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
+msgstr "Plump plush pillows in six shapes. Flowers: the fluffy Cvetić, the ribbed Latica, the smiling Smajli and the premium Šarenko. With eyes: Kružić and Kockasti, with an embroidered beak and leaf. For a chair, a sofa, a bed or a child’s room, from %s."
+
+msgid "Ima šest oblika. Kružić ima talasaste ivice, a Kockasti je četvrtast sa istim obrubom. Oba imaju vezene okice, žuti kljunić, zeleni listić i omčicu za kačenje. Cvetić je od čupavog pliša, sa punašnim laticama oko sredine u drugoj boji. Latica je od rebrastog pliša, sa pet latica u obliku srca oko krem sredine. Smajli je cvet sa vezenim nasmejanim licem na sredini. Premium Šarenko ima pet šarenih latica, vezeno lice i srce na stomaku. Svi osim Šarenka imaju po nekoliko boja."
+msgstr "There are six shapes. The round one has wavy edges, and the square one has the same trim. Both have embroidered eyes, a yellow beak, a green leaf and a hanging loop. Cvetić is fluffy plush, with plump petals around a centre in another colour. Latica is ribbed plush, with five heart-shaped petals around a cream centre. Smajli is a flower with an embroidered smiling face in the middle. Premium Šarenko has five colourful petals, an embroidered face and a heart on its tummy. All but Šarenko come in several colours."
+
 msgid "Mekani plišani jastuk u obliku cvetića, u nežnoj mint zelenoj boji, sa izduženim laticama i žutom sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
 msgstr "A soft plush pillow shaped like a flower, in gentle mint green, with long petals and a yellow centre. For a chair, an armchair, the sofa or a child’s room."
 

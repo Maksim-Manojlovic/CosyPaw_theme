@@ -2,9 +2,11 @@
 /**
  * Cuddle Puff jastuci — "Cuddle Puff jastuci sa okicama".
  *
- * The pillows' own page: first the long Dugonja with its four friends' heads,
- * then one card per shape (Kružić, Kockasti, Cvetić…) with its colours as
- * swatches, up top where they can be bought, then copy for what
+ * The pillows' own page, in parts (\Theme\Pillows::SECTIONS): the flowers
+ * (Cvetić, Latica, Smajli, Šarenko), the pillows with eyes (Kružić,
+ * Kockasti), then the long Dugonja with its four friends' heads. One card per
+ * shape with its colours as swatches, up top where they can be bought, then
+ * copy for what
  * people search for (jastuk za stolicu, ukrasni jastuk, plišani jastuk, jastuk
  * za dečiju sobu…). It says only what the photographs show — no size or fibre
  * content until the shop has them to state.
@@ -27,13 +29,15 @@ get_header();
 $cosypaw_pillows = class_exists( '\Theme\Pillows' ) ? \Theme\Pillows::products() : array();
 $cosypaw_long    = \Theme\Pages::url( 'dugi' );
 
-// The Dugonja (one variable product, the dearest pillow and the newest) leads,
-// opening on its group photograph; the pillows' shapes follow.
-$cosypaw_groups  = $cosypaw_pillows ? \Theme\Pillows::groups( $cosypaw_pillows ) : array();
-$cosypaw_dugonja = class_exists( '\Theme\Dugonja' ) ? \Theme\Dugonja::group() : null;
+// The shapes in their parts; the Dugonja (one variable product, opening on
+// its group photograph) has a part of its own, after them.
+$cosypaw_groups   = $cosypaw_pillows ? \Theme\Pillows::groups( $cosypaw_pillows ) : array();
+$cosypaw_sections = \Theme\Pillows::sections( $cosypaw_groups );
+$cosypaw_dugonja  = class_exists( '\Theme\Dugonja' ) ? \Theme\Dugonja::group() : null;
 $cosypaw_dugonja_on_sale = null !== $cosypaw_dugonja && \Theme\Dugonja::on_sale( $cosypaw_dugonja );
 if ( null !== $cosypaw_dugonja ) {
-	array_unshift( $cosypaw_groups, $cosypaw_dugonja );
+	$cosypaw_sections[ __( 'Dugi jastuk Dugonja', 'cosypaw' ) ] = array( $cosypaw_dugonja );
+	$cosypaw_groups[] = $cosypaw_dugonja;
 }
 ?>
 
@@ -56,9 +60,9 @@ if ( null !== $cosypaw_dugonja ) {
 						// Announced only while a friend can still be bought.
 						$cosypaw_dugonja_on_sale
 							/* translators: %s: formatted price of one pillow. */
-							? __( 'Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Tu je i novi dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' )
+							? __( 'Punašni plišani jastuci u šest oblika. Cvetovi: čupavi Cvetić, rebrasta Latica, nasmejani Smajli i premium Šarenko. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem. Tu je i dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' )
 							/* translators: %s: formatted price of one pillow. */
-							: __( 'Punašni plišani jastuci u pet oblika: kružić i kockasti sa vezenim okicama, kljunićem i listićem, cvetić sa laticama u boji, nasmejani Smajli i premium Šarenko sa vezenim licem. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' ),
+							: __( 'Punašni plišani jastuci u šest oblika. Cvetovi: čupavi Cvetić, rebrasta Latica, nasmejani Smajli i premium Šarenko. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem. Za stolicu, sofu, krevet ili dečiju sobu, od %s.', 'cosypaw' ),
 						\Theme\Catalog::format_price( \Theme\Pillows::from_price( $cosypaw_pillows ) )
 					)
 				);
@@ -67,19 +71,28 @@ if ( null !== $cosypaw_dugonja ) {
 		</div>
 	</section>
 
-	<?php if ( $cosypaw_groups ) : ?>
-		<section class="section collection__group cloths-section" id="jastuci">
-			<?php
-			get_template_part(
-				'template-parts/swatch-cards',
-				null,
-				array(
-					'groups' => $cosypaw_groups,
-					'id'     => 'jastuk',
-				)
-			);
-			?>
-		</section>
+	<?php if ( $cosypaw_sections ) : ?>
+		<?php // #jastuci is where "Poruči" below and older links land: the first part. ?>
+		<div id="jastuci">
+			<?php $cosypaw_part = 0; ?>
+			<?php foreach ( $cosypaw_sections as $cosypaw_title => $cosypaw_in ) : ?>
+				<section class="section collection__group cloths-section" id="<?php echo esc_attr( 'jastuci-' . ( ++$cosypaw_part ) ); ?>">
+					<div class="section__head">
+						<h2 class="section__title"><?php echo esc_html( (string) $cosypaw_title ); ?></h2>
+					</div>
+					<?php
+					get_template_part(
+						'template-parts/swatch-cards',
+						null,
+						array(
+							'groups' => $cosypaw_in,
+							'id'     => 'jastuk-' . $cosypaw_part,
+						)
+					);
+					?>
+				</section>
+			<?php endforeach; ?>
+		</div>
 	<?php endif; ?>
 
 	<?php
@@ -104,7 +117,7 @@ if ( null !== $cosypaw_dugonja ) {
 		<div class="seo-copy__body">
 			<p><?php esc_html_e( 'Cuddle Puff je od rebrastog pliša, mekan i punašan, pa je udoban kao jastuk za stolicu ili fotelju. Koristi ga u kuhinji, za radnim stolom ili u dnevnoj sobi.', 'cosypaw' ); ?></p>
 
-			<p><?php esc_html_e( 'Ima pet oblika. Kružić ima talasaste ivice, a Kockasti je četvrtast sa istim obrubom. Oba imaju vezene okice, žuti kljunić, zeleni listić i omčicu za kačenje. Cvetić ima punašne latice oko sredine u drugoj boji. Smajli je isti cvet, samo mu je na sredini vezeno nasmejano lice. Premium Šarenko ima pet šarenih latica, vezeno lice i srce na stomaku. Kružić, Kockasti, Cvetić i Smajli imaju po nekoliko nežnih boja.', 'cosypaw' ); ?></p>
+			<p><?php esc_html_e( 'Ima šest oblika. Kružić ima talasaste ivice, a Kockasti je četvrtast sa istim obrubom. Oba imaju vezene okice, žuti kljunić, zeleni listić i omčicu za kačenje. Cvetić je od čupavog pliša, sa punašnim laticama oko sredine u drugoj boji. Latica je od rebrastog pliša, sa pet latica u obliku srca oko krem sredine. Smajli je cvet sa vezenim nasmejanim licem na sredini. Premium Šarenko ima pet šarenih latica, vezeno lice i srce na stomaku. Svi osim Šarenka imaju po nekoliko boja.', 'cosypaw' ); ?></p>
 
 			<p><?php esc_html_e( 'Dugonja je dugi plišani jastuk od 100 cm za grljenje, spavanje na boku i odmor, od mekanog antialergijskog pliša koji zadržava oblik. Biraš svog drugara po glavici: lav Lavko, žuti mačak Žuća, sivi mačak Sivko ili roze prasence Slatkiš.', 'cosypaw' ); ?></p>
 

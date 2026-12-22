@@ -590,6 +590,99 @@ msgstr "Мягкая плюшевая подушка в форме цветка,
 msgid "Mekani jastuk u obliku cvetića od rebrastog pliša, u toploj roze boji, sa zaobljenim laticama i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
 msgstr "Мягкая подушка в форме цветка из рельефного плюша тёплого розового цвета, с округлыми лепестками и кремовой серединкой. Для стула, кресла, дивана или детской."
 
+msgid "Cuddle Puff jastuk Cvetić, beli"
+msgstr "Подушка Cuddle Puff «Цветочек», белая"
+
+msgid "Cuddle Puff jastuk Cvetić, narandžasti"
+msgstr "Подушка Cuddle Puff «Цветочек», оранжевая"
+
+msgid "Cuddle Puff jastuk Cvetić, ljubičasti"
+msgstr "Подушка Cuddle Puff «Цветочек», фиолетовая"
+
+msgid "Cuddle Puff jastuk Latica, roze"
+msgstr "Подушка Cuddle Puff «Лепесток», розовая"
+
+msgid "Cuddle Puff jastuk Latica, sivi"
+msgstr "Подушка Cuddle Puff «Лепесток», серая"
+
+msgid "Cuddle Puff jastuk Latica, zeleni"
+msgstr "Подушка Cuddle Puff «Лепесток», зелёная"
+
+msgid "Cuddle Puff jastuk Latica, lila"
+msgstr "Подушка Cuddle Puff «Лепесток», сиреневая"
+
+msgid "Cuddle Puff jastuk Latica, breskva"
+msgstr "Подушка Cuddle Puff «Лепесток», персиковая"
+
+msgid "Mekani čupavi jastuk u obliku cvetića, u beloj boji, sa izduženim laticama i narandžastom sredinom, kao bela rada. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "Мягкая пушистая подушка в форме цветка, белая, с длинными лепестками и оранжевой серединкой, как ромашка. Для стула, кресла, дивана или детской."
+
+msgid "Mekani čupavi jastuk u obliku cvetića, u jarkoj narandžastoj boji, sa izduženim laticama i belom sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "Мягкая пушистая подушка в форме цветка, ярко-оранжевая, с длинными лепестками и белой серединкой. Для стула, кресла, дивана или детской."
+
+msgid "Mekani čupavi jastuk u obliku cvetića, u ljubičastoj boji, sa izduženim laticama i roze sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "Мягкая пушистая подушка в форме цветка, фиолетовая, с длинными лепестками и розовой серединкой. Для стула, кресла, дивана или детской."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u toploj roze boji, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "Мягкая подушка «Лепесток» из рельефного плюша тёплого розового цвета, с пятью лепестками-сердечками и кремовой серединкой. Для стула, кресла, дивана или детской."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u nežnoj sivoj boji, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "Мягкая подушка «Лепесток» из рельефного плюша нежного серого цвета, с пятью лепестками-сердечками и кремовой серединкой. Для стула, кресла, дивана или детской."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u maslinasto zelenoj boji, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "Мягкая подушка «Лепесток» из рельефного плюша оливково-зелёного цвета, с пятью лепестками-сердечками и кремовой серединкой. Для стула, кресла, дивана или детской."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u nežnoj lila boji, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "Мягкая подушка «Лепесток» из рельефного плюша нежного сиреневого цвета, с пятью лепестками-сердечками и кремовой серединкой. Для стула, кресла, дивана или детской."
+
+msgid "Mekani jastuk Latica od rebrastog pliša, u boji breskve, sa pet latica u obliku srca i krem sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
+msgstr "Мягкая подушка «Лепесток» из рельефного плюша персикового цвета, с пятью лепестками-сердечками и кремовой серединкой. Для стула, кресла, дивана или детской."
+
+msgid "Cuddle Puff jastuk Latica je punašan, mekan jastuk od rebrastog pliša, u obliku cveta sa pet latica u obliku srca oko krem sredine. Možeš ga staviti na stolicu ili fotelju, na sofu ili krevet kao ukrasni jastuk ili u dečiju sobu kao plišanog druga."
+msgstr "Cuddle Puff «Лепесток» — пухлая мягкая подушка из рельефного плюша в форме цветка с пятью лепестками-сердечками вокруг кремовой серединки. Положите её на стул или кресло, на диван или кровать как декоративную подушку или в детскую как плюшевого друга."
+
+msgid "Narandžasta"
+msgstr "Оранжевый"
+
+msgid "Ljubičasta"
+msgstr "Фиолетовый"
+
+msgid "Breskva"
+msgstr "Персиковый"
+
+msgid "Jastuci cvetovi"
+msgstr "Подушки-цветы"
+
+msgid "Jastuci sa okicama"
+msgstr "Подушки с глазками"
+
+msgid "Dugi jastuk Dugonja"
+msgstr "Длинная подушка «Длинныш»"
+
+msgid "Svi Cuddle Puff jastuci"
+msgstr "Все подушки Cuddle Puff"
+
+msgid "Latica, cvet sa pet latica u obliku srca."
+msgstr "«Лепесток» — цветок с пятью лепестками-сердечками."
+
+msgid "Rebrasti pliš, krem sredina."
+msgstr "Рельефный плюш, кремовая серединка."
+
+msgid "Stigao je Dugonja, dugi plišani jastuk od 100 cm za grljenje i spavanje, u obliku lava, mačka ili prasenceta. Imamo i manje Cuddle Puff jastuke u šest oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
+msgstr "Новинка — длинная плюшевая подушка «Длинныш» 100 см для обнимашек и сна, в виде льва, кота или поросёнка. Есть и подушки Cuddle Puff поменьше, шести форм, для стула, дивана или детской, от %s за штуку."
+
+msgid "Punašni plišani jastuci u šest oblika, za stolicu, sofu ili dečiju sobu, od %s po komadu."
+msgstr "Пухлые плюшевые подушки шести форм, для стула, дивана или детской, от %s за штуку."
+
+msgid "Punašni plišani jastuci u šest oblika. Cvetovi: čupavi Cvetić, rebrasta Latica, nasmejani Smajli i premium Šarenko. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem. Tu je i dugi jastuk Dugonja od 100 cm, u četiri lika. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
+msgstr "Пухлые плюшевые подушки шести форм. Цветы: пушистый «Цветочек», рельефный «Лепесток», улыбчивый Смайли и премиум Шаренко. С глазками: круглая и квадратная, с вышитым клювиком и листиком. Есть и длинная подушка «Длинныш» 100 см, в четырёх образах. Для стула, дивана, кровати или детской, от %s."
+
+msgid "Punašni plišani jastuci u šest oblika. Cvetovi: čupavi Cvetić, rebrasta Latica, nasmejani Smajli i premium Šarenko. Sa okicama: Kružić i Kockasti, sa vezenim kljunićem i listićem. Za stolicu, sofu, krevet ili dečiju sobu, od %s."
+msgstr "Пухлые плюшевые подушки шести форм. Цветы: пушистый «Цветочек», рельефный «Лепесток», улыбчивый Смайли и премиум Шаренко. С глазками: круглая и квадратная, с вышитым клювиком и листиком. Для стула, дивана, кровати или детской, от %s."
+
+msgid "Ima šest oblika. Kružić ima talasaste ivice, a Kockasti je četvrtast sa istim obrubom. Oba imaju vezene okice, žuti kljunić, zeleni listić i omčicu za kačenje. Cvetić je od čupavog pliša, sa punašnim laticama oko sredine u drugoj boji. Latica je od rebrastog pliša, sa pet latica u obliku srca oko krem sredine. Smajli je cvet sa vezenim nasmejanim licem na sredini. Premium Šarenko ima pet šarenih latica, vezeno lice i srce na stomaku. Svi osim Šarenka imaju po nekoliko boja."
+msgstr "Есть шесть форм. У круглой подушки волнистые края, а квадратная — с такой же каймой. У обеих вышитые глазки, жёлтый клювик, зелёный листик и петелька. «Цветочек» из пушистого плюша, с пухлыми лепестками вокруг серединки другого цвета. «Лепесток» из рельефного плюша, с пятью лепестками-сердечками вокруг кремовой серединки. Смайли — цветок с вышитым улыбающимся лицом в центре. У премиум Шаренко пять разноцветных лепестков, вышитое лицо и сердечко на животике. Все, кроме Шаренко, бывают в нескольких цветах."
+
 msgid "Mekani plišani jastuk u obliku cvetića, u nežnoj mint zelenoj boji, sa izduženim laticama i žutom sredinom. Za stolicu, fotelju, sofu ili dečiju sobu."
 msgstr "Мягкая плюшевая подушка в форме цветка, нежного мятно-зелёного цвета, с вытянутыми лепестками и жёлтой серединкой. Для стула, кресла, дивана или детской."
 

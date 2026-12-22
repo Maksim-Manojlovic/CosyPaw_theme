@@ -171,6 +171,9 @@ abstract class ProductLine {
 			$new = $this->import_image( (string) $item['image'], $id, (string) $item['name'], (string) $item['alt'] );
 			if ( $new > 0 ) {
 				set_post_thumbnail( $id, $new );
+				// A save, so what is built from the post is built again: Yoast
+				// keeps the og:image in its indexable and only redoes it then.
+				wp_update_post( array( 'ID' => $id ) );
 				++$updated;
 			}
 		}

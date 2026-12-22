@@ -496,6 +496,10 @@ $sr_source = array(
 	'Avokado'                                                                                 => array( 'Avocado', 'Авокадо' ),
 	'Ananas'                                                                                  => array( 'Pineapple', 'Ананас' ),
 	'Trešnja'                                                                                 => array( 'Cherry', 'Вишня' ),
+	// Towels added after the seeder (inc/NewTowels.php).
+	'Zeka sa cvetom'                                                                          => array( 'Bunny with a Flower', 'Зайка с цветком' ),
+	'Žuta lala'                                                                               => array( 'Yellow Tulip', 'Жёлтый тюльпан' ),
+	'Pastelni cvet'                                                                           => array( 'Pastel Flower', 'Пастельный цветок' ),
 	'Sir'                                                                                     => array( 'Cheese', 'Сыр' ),
 	'Krofna'                                                                                  => array( 'Donut', 'Пончик' ),
 	'Biskvit'                                                                                 => array( 'Biscuit', 'Бисквит' ),

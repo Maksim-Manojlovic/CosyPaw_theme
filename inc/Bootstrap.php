@@ -168,6 +168,13 @@ final class Bootstrap {
 	private ?Dugonja $dugonja = null;
 
 	/**
+	 * Towels shipped after the seeder, created once each (WooCommerce only).
+	 *
+	 * @var NewTowels|null
+	 */
+	private ?NewTowels $new_towels = null;
+
+	/**
 	 * Vocabulary changes carried into seeded database text (WooCommerce only).
 	 *
 	 * @var Wording|null
@@ -324,6 +331,10 @@ final class Bootstrap {
 			// The Dugonja: one variable product in the pillows' category, a
 			// friend per variation, picked by its head.
 			$this->dugonja = new Dugonja();
+
+			// Towels added after the seeder: filed under the towel category,
+			// so register_towel() makes each one a motif.
+			$this->new_towels = new NewTowels();
 
 			// "Peškirići" became "peškiri": the same swap, once, in the alt
 			// text and descriptions the seeders wrote to the database.

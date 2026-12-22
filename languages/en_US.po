@@ -1313,6 +1313,15 @@ msgstr "Pineapple"
 msgid "Trešnja"
 msgstr "Cherry"
 
+msgid "Zeka sa cvetom"
+msgstr "Bunny with a Flower"
+
+msgid "Žuta lala"
+msgstr "Yellow Tulip"
+
+msgid "Pastelni cvet"
+msgstr "Pastel Flower"
+
 msgid "Sir"
 msgstr "Cheese"
 

@@ -86,6 +86,18 @@ abstract class ProductLine {
 	protected const OLD_DESCRIPTIONS = array();
 
 	/**
+	 * Photographs the theme has since replaced: ITEMS key => the file name the
+	 * product's photograph was first imported from. reword() gives such a
+	 * product the item's current `image` while its photograph is still that
+	 * import (the media library may have added "-1" or "-scaled"); one the
+	 * shop has replaced by hand stays. The new file needs a name of its own,
+	 * or the next run could not tell the two apart.
+	 *
+	 * @var array<string,string>
+	 */
+	protected const REPHOTOGRAPHED = array();
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -142,6 +154,26 @@ abstract class ProductLine {
 	public function reword(): int {
 		$map     = (array) get_option( static::MAP_OPTION, array() );
 		$updated = 0;
+
+		// First, so a reworded alt below is compared with the photograph that stays.
+		foreach ( static::REPHOTOGRAPHED as $key => $old ) {
+			$id   = (int) ( $map[ $key ] ?? 0 );
+			$item = static::ITEMS[ $key ] ?? null;
+			if ( $id < 1 || null === $item || ! is_object( get_post( $id ) ) ) {
+				continue;
+			}
+
+			$image = (int) get_post_thumbnail_id( $id );
+			if ( $image < 1 || ! self::imported_from( (string) get_attached_file( $image ), (string) $old ) ) {
+				continue;
+			}
+
+			$new = $this->import_image( (string) $item['image'], $id, (string) $item['name'], (string) $item['alt'] );
+			if ( $new > 0 ) {
+				set_post_thumbnail( $id, $new );
+				++$updated;
+			}
+		}
 
 		// Every item, not just those in REWORDED: OLD_DESCRIPTIONS covers them all.
 		$reworded = static::REWORDED + array_fill_keys( array_keys( static::ITEMS ), array() );
@@ -218,6 +250,21 @@ abstract class ProductLine {
 		}
 
 		return $updated;
+	}
+
+	/**
+	 * Whether a media library file is the import of a theme photograph: its
+	 * name, give or take the "-1" and "-scaled" WordPress adds.
+	 *
+	 * @param string $path     Attached file path.
+	 * @param string $original File name it was imported from.
+	 * @return bool
+	 */
+	protected static function imported_from( string $path, string $original ): bool {
+		$stem = pathinfo( $original, PATHINFO_FILENAME );
+		$name = pathinfo( $path, PATHINFO_FILENAME );
+
+		return '' !== $stem && 1 === preg_match( '/^' . preg_quote( $stem, '/' ) . '(-\d+)?(-scaled)?$/', $name );
 	}
 
 	/**

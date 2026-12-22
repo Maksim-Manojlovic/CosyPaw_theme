@@ -7,12 +7,14 @@ laid out on the brand cream in the 3:4 frame every product card uses. Run
 again whenever a bundle's contents change in inc/GiftBundles.php — the
 CONTENTS map below has to say the same thing.
 
-    python tools/build-bundle-collages.py
+    python tools/build-bundle-collages.py            # every bundle
+    python tools/build-bundle-collages.py NAME ...   # only these files
 
 Needs Pillow with AVIF support (Pillow 11.2+); the towel photographs are AVIF.
 """
 
 import os
+import sys
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,6 +32,11 @@ def towel(motif):
     return os.path.join(ROOT, 'assets', 'motifs', motif + '.avif')
 
 
+def new_towel(key):
+    """A towel from inc/NewTowels.php: its photograph ships in assets/towels/."""
+    return os.path.join(ROOT, 'assets', 'towels', 'peskiric-' + key + '.webp')
+
+
 def long_towel(key):
     return os.path.join(ROOT, 'assets', 'long-towels', 'dugi-peskir-' + key + '.webp')
 
@@ -45,15 +52,15 @@ CLOTHS = [
 
 # File name (without extension) => photographs, in reading order.
 CONTENTS = {
-    'poklon-paket-dobrodoslica-za-bebu': [pillow('kruzic-roze'), towel('zeka'), towel('meda'), towel('panda')],
+    'poklon-paket-dobrodoslica-za-bebu-v2': [pillow('kruzic-roze'), towel('zeka'), towel('meda'), new_towel('zeka-sa-cvetom')],
     'poklon-paket-kutak-za-decju-sobu': [pillow('kruzic-zuti'), pillow('kockasti-sivi'), towel('sova')],
-    'poklon-paket-za-vrtic': [towel('kucence'), towel('maca'), towel('pingvin'), towel('koala')],
+    'poklon-paket-za-vrtic-v2': [towel('kucence'), new_towel('zeka-u-haljinici'), towel('pingvin'), towel('koala')],
     'poklon-paket-avokado-ljubav': [towel('avokado')] + CLOTHS,
-    'poklon-paket-dorucak-u-kuhinji': [towel('tost'), towel('keks'), towel('krofna')] + CLOTHS,
+    'poklon-paket-dorucak-u-kuhinji-v2': [towel('biskvit'), towel('keks'), towel('krofna')] + CLOTHS,
     'poklon-paket-kupatilo-za-celu-porodicu': [long_towel('meda-krem'), long_towel('meda-plavi'), towel('zirafa'), towel('kapibara')],
     'poklon-paket-novi-dom': [pillow('kockasti-braon'), long_towel('meda-krem'), long_towel('meda-bez')] + CLOTHS,
     'poklon-paket-za-dvoje': [pillow('kockasti-roze'), pillow('kockasti-sivi'), long_towel('meda-roze'), long_towel('meda-plavi')],
-    'poklon-paket-mali-znak-paznje': [towel('lala'), long_towel('meda-roze')] + CLOTHS,
+    'poklon-paket-mali-znak-paznje-v2': [new_towel('zuta-lala'), long_towel('meda-roze')] + CLOTHS,
     'poklon-paket-praznicna-kutija-mekoce': [pillow('kruzic-braon'), long_towel('meda-bez'), towel('pingvin'), towel('meda'), towel('keks')] + CLOTHS,
     'poklon-paket-drugari-u-torbi': [towel('zirafa'), towel('koala'), towel('kapibara'), towel('zeka')],
     'poklon-paket-prvi-rodjendan': [pillow('cvetic-zuti'), towel('pingvin'), towel('sova'), towel('meda')],
@@ -99,7 +106,10 @@ def collage(files):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    only = set(sys.argv[1:])
     for name, files in CONTENTS.items():
+        if only and name not in only:
+            continue
         path = os.path.join(OUT, name + '.webp')
         collage(files).save(path, 'WEBP', quality=78, method=6)
         print(name, os.path.getsize(path) // 1024, 'KB')

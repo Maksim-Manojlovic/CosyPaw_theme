@@ -42,7 +42,7 @@ final class NewTowels {
 	/**
 	 * Bump when an item is added to ITEMS.
 	 */
-	public const VERSION = 1;
+	public const VERSION = 2;
 
 	/**
 	 * Option recording the version this install is at.
@@ -109,6 +109,39 @@ final class NewTowels {
 			'seo_title'       => 'Peškirić Trešnja | Sweet Cherry peškir za ruke sa trakom',
 			'seo_description' => 'Ovalni peškirić sa dve trešnje, roze mašnom i natpisom Sweet Cherry u braon okviru. Mekan i pufnast, sa trakom za kačenje pored lavaboa.',
 			'motif'           => 'tresnja',
+		),
+		// Version 2.
+		'biskvit'          => array(
+			'name'            => 'Biskvit',
+			'slug'            => 'biskvit',
+			'subcategory'     => 'zalogajcici',
+			'image'           => 'peskiric-biskvit.webp',
+			'alt'             => 'Četvrtasti pufnasti peškirić u obliku biskvita sa talasastim ivicama, rupicama i nasmejanim licem, u krem okviru, sa trakom za kačenje',
+			'short'           => 'Biskvit sa talasastim ivicama, rupicama i malim osmehom, na krem podlozi. Četvrtast i pufnast peškirić sa trakom za kačenje, za kupatilo ili kuhinju.',
+			'seo_title'       => 'Peškirić Biskvit | Peškir za ruke u obliku keksa sa trakom',
+			'seo_description' => 'Četvrtasti peškirić u obliku biskvita sa nasmejanim licem i krem ivicom. Mekan i pufnast, sa trakom za kačenje u kupatilu ili kuhinji.',
+			'motif'           => 'biskvit',
+		),
+		'sir'              => array(
+			'name'            => 'Sir',
+			'slug'            => 'sir',
+			'subcategory'     => 'zalogajcici',
+			'image'           => 'peskiric-sir.webp',
+			'alt'             => 'Pufnasti peškirić u obliku žutog trougla sira sa rupama, krupnim očima, osmehom i belim nožicama, sa trakom za kačenje',
+			'short'           => 'Veselo parče sira sa rupama, krupnim očima i belim nožicama koje vire ispod. Pufnast peškirić sa belom ivicom i trakom za kačenje. Deca ga odmah primete.',
+			'seo_title'       => 'Peškirić Sir | Dečiji peškir za ruke sa nožicama i trakom',
+			'seo_description' => 'Peškirić u obliku žutog parčeta sira sa rupama, krupnim očima i belim nožicama. Mekan i pufnast, sa trakom za kačenje pored lavaboa.',
+			'motif'           => 'sir',
+		),
+		'zeka-u-haljinici' => array(
+			'name'            => 'Zeka u haljinici',
+			'slug'            => 'zeka-u-haljinici',
+			'subcategory'     => 'zivotinjice',
+			'image'           => 'peskiric-zeka-u-haljinici.webp',
+			'alt'             => 'Pufnasti peškirić u obliku bele zeke u roze haljinici, sa crnim konturama i belom trakom za kačenje',
+			'short'           => 'Bela zeka u roze haljinici, raširenih ruku, isečena po svom obliku. Mekan i pufnast peškirić sa belom trakom za kačenje. Par sa Zekom sa cvetom.',
+			'seo_title'       => 'Peškirić Zeka u haljinici | Dečiji peškir za ruke sa trakom',
+			'seo_description' => 'Peškirić u obliku bele zeke u roze haljinici. Mekan i pufnast, sa trakom za kačenje pored lavaboa. Lep poklon za decu, u paru sa Zekom sa cvetom.',
 		),
 	);
 

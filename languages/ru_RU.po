@@ -1322,6 +1322,9 @@ msgstr "Жёлтый тюльпан"
 msgid "Pastelni cvet"
 msgstr "Пастельный цветок"
 
+msgid "Zeka u haljinici"
+msgstr "Зайка в платье"
+
 msgid "Sir"
 msgstr "Сыр"
 

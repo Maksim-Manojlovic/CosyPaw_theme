@@ -151,7 +151,7 @@ namespace Theme\Tests {
 			$this->assertSame( count( NewTowels::ITEMS ), ( new NewTowels() )->ensure() );
 
 			$saved = array_values( \WC_Product_Simple::$saved );
-			$this->assertCount( 4, $saved );
+			$this->assertCount( count( NewTowels::ITEMS ), $saved );
 
 			$subs = array_values( array_map( fn( array $item ): int => $this->terms[ $item['subcategory'] ], NewTowels::ITEMS ) );
 			foreach ( $saved as $i => $props ) {
@@ -211,7 +211,7 @@ namespace Theme\Tests {
 				91 => 'draft',
 			);
 
-			$this->assertSame( 3, ( new NewTowels() )->ensure() );
+			$this->assertSame( count( NewTowels::ITEMS ) - 1, ( new NewTowels() )->ensure() );
 			$this->assertSame( 90, $this->options[ NewTowels::MAP_OPTION ]['zuta-lala'] );
 			$this->assertNotSame( 91, $this->options[ NewTowels::MAP_OPTION ]['tresnja'] );
 		}
@@ -235,7 +235,9 @@ namespace Theme\Tests {
 			$map = $this->options[ WooCommerce::PRODUCT_MAP_OPTION ];
 
 			$this->assertSame( 503, $this->options[ NewTowels::MAP_OPTION ]['tresnja'] );
-			$this->assertSame( array( 'zirafa' => 16, 'tresnja' => 503 ), $map );
+			$this->assertSame( 16, $map['zirafa'] );
+			$this->assertSame( 503, $map['tresnja'] );
+			$this->assertArrayNotHasKey( 'tresnja-503', $map );
 		}
 
 		/**
@@ -253,6 +255,35 @@ namespace Theme\Tests {
 		}
 
 		/**
+		 * A shop at version 1 already has the first four: the next run adds
+		 * the rest, and the biscuit and the cheese take back their seed motifs.
+		 *
+		 * @return void
+		 */
+		public function test_version_two_adds_only_the_new_towels(): void {
+			$this->options[ NewTowels::OPTION ]     = 1;
+			$this->options[ NewTowels::MAP_OPTION ] = array(
+				'zeka-sa-cvetom' => 443,
+				'zuta-lala'      => 445,
+				'pastelni-cvet'  => 447,
+				'tresnja'        => 449,
+			);
+			$this->status = array_fill_keys( array( 443, 445, 447, 449 ), 'publish' );
+			$this->options[ WooCommerce::PRODUCT_MAP_OPTION ] = array( 'tresnja' => 449 );
+
+			( new NewTowels() )->maybe_ensure();
+
+			$names = array_column( \WC_Product_Simple::$saved, 'name' );
+			$this->assertSame( array( 'Biskvit', 'Sir', 'Zeka u haljinici' ), $names );
+
+			$map = $this->options[ WooCommerce::PRODUCT_MAP_OPTION ];
+			$this->assertSame( 449, $map['tresnja'] );
+			$this->assertSame( $this->options[ NewTowels::MAP_OPTION ]['biskvit'], $map['biskvit'] );
+			$this->assertSame( $this->options[ NewTowels::MAP_OPTION ]['sir'], $map['sir'] );
+			$this->assertSame( 2, $this->options[ NewTowels::OPTION ] );
+		}
+
+		/**
 		 * Once per version, and not for someone who cannot publish products.
 		 *
 		 * @return void
@@ -262,7 +293,7 @@ namespace Theme\Tests {
 			$towels->maybe_ensure();
 			$towels->maybe_ensure();
 
-			$this->assertCount( 4, \WC_Product_Simple::$saved );
+			$this->assertCount( count( NewTowels::ITEMS ), \WC_Product_Simple::$saved );
 			$this->assertSame( NewTowels::VERSION, $this->options[ NewTowels::OPTION ] );
 		}
 

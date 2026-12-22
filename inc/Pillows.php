@@ -114,11 +114,13 @@ final class Pillows extends ProductLine {
 
 	/**
 	 * The pillow page's parts, in order: title => group keys, in card order.
-	 * A group on no list is left off the page (the Dugonja has its own part).
+	 * Three shapes a part, so each is one row of three cards; the faces lead
+	 * (Smajli has embroidered eyes too). A group on no list is left off the
+	 * page (the Dugonja has its own part).
 	 */
 	public const SECTIONS = array(
-		'Jastuci cvetovi'     => array( self::FLOWER, self::PETAL, self::SMILEY, self::RAINBOW ),
-		'Jastuci sa okicama'  => array( self::ROUND, self::SQUARE ),
+		'Jastuci sa okicama' => array( self::ROUND, self::SQUARE, self::SMILEY ),
+		'Jastuci cvetovi'    => array( self::FLOWER, self::PETAL, self::RAINBOW ),
 	);
 
 	/**

@@ -300,8 +300,9 @@ namespace Theme\Tests {
 		}
 
 		/**
-		 * The pillow page's parts: flowers, then the faces with eyes. Every
-		 * shape is in exactly one, and the front page shows four of them.
+		 * The pillow page's parts: the faces with eyes, then the flowers, three
+		 * shapes each (one row of three cards). Every shape is in exactly one,
+		 * and the front page shows four of them.
 		 *
 		 * @return void
 		 */
@@ -312,14 +313,18 @@ namespace Theme\Tests {
 			sort( $shapes );
 			sort( $placed );
 			$this->assertSame( $shapes, $placed );
+			foreach ( Pillows::SECTIONS as $keys ) {
+				$this->assertCount( 3, $keys );
+			}
+			$this->assertSame( array( Pillows::ROUND, Pillows::SQUARE, Pillows::SMILEY ), array_values( Pillows::SECTIONS )[0] );
 			$this->assertCount( 4, Pillows::FRONT_PAGE );
 			$this->assertSame( array(), array_diff( Pillows::FRONT_PAGE, $shapes ) );
 
 			$groups = array_map( static fn( string $key ): array => array( 'key' => $key, 'variants' => array() ), array( Pillows::SQUARE, Pillows::PETAL, Pillows::ROUND, Pillows::FLOWER ) );
 			$this->assertSame(
 				array(
-					'Jastuci cvetovi'    => array( Pillows::FLOWER, Pillows::PETAL ),
 					'Jastuci sa okicama' => array( Pillows::ROUND, Pillows::SQUARE ),
+					'Jastuci cvetovi'    => array( Pillows::FLOWER, Pillows::PETAL ),
 				),
 				array_map( static fn( array $in ): array => array_column( $in, 'key' ), Pillows::sections( $groups ) )
 			);

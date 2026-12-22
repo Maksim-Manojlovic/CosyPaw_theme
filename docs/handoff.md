@@ -1,6 +1,54 @@
-# Handoff — CosyPaw theme: checkout order, builder page, Meta pixel (2026-12-09); links & structure (2026-12-01); Šarenko pillow, cart upsell, clips, bundle picker, Cvetić
+# Handoff — CosyPaw theme: seven new towels, gift bundles repaired (2026-12-22); checkout order, builder page, Meta pixel (2026-12-09); links & structure (2026-12-01); Šarenko pillow, cart upsell, clips, bundle picker, Cvetić
 
-## Sessions of 2026-12-07 to 2026-12-09 — read this first
+## Session of 2026-12-22 — read this first
+
+Everything below is merged into `main`, pushed and deployed. Tests: `OK (388 tests)` with `C:/xamppp/php83/php.exe vendor/bin/phpunit`.
+
+### Seven new towels (`493926a`, `Biskvit, Sir and Zeka u haljinici` merge) — live, verified
+
+The owner sent photographs of new hanging towels and asked for them to go live "the way we did before", i.e. through the theme and a push, not by hand in wp-admin.
+
+- **`Theme\NewTowels`** (`inc/NewTowels.php`, wired in `Bootstrap`). Same pattern as `ProductLine` (once per `VERSION`, on `admin_init`, for a user with `publish_products`), but every product is filed under **Peškiri** (`WooCommerce::TOWEL_CATEGORY`) plus a subcategory, so the save runs `WooCommerce::register_towel()` and the towel becomes a motif: gallery, builder, 2+1, mini cart. Price `Catalog::UNIT_PRICE` (790). Photographs ship in `assets/towels/peskiric-<key>.webp` and are sideloaded with alt text; Yoast title/description written once.
+- **Items** (`VERSION` 2; product ids on the live shop):
+
+  | Key | Name | Subcategory | Id | Note |
+  |---|---|---|---|---|
+  | `zeka-sa-cvetom` | Zeka sa cvetom | Životinjice | 443 | photo cropped to 3:4, white frame removed |
+  | `zuta-lala` | Žuta lala | Cvetići i listići | 445 | |
+  | `pastelni-cvet` | Pastelni cvet | Cvetići i listići | 447 | not "Cvetić": that is a pillow |
+  | `tresnja` | Trešnja | Zalogajčići | 449 | takes seed motif `tresnja` |
+  | `biskvit` | Biskvit | Zalogajčići | 451 | takes seed motif `biskvit` |
+  | `sir` | Sir | Zalogajčići | 453 | takes seed motif `sir` |
+  | `zeka-u-haljinici` | Zeka u haljinici | Životinjice | 455 | |
+
+- **Seed motif takeover** (`motif` key on an item, `NewTowels::take_motif()`): Trešnja, Biskvit and Sir are the very towels the theme's `Catalog` seed motifs show. The new product takes the seed key in `cosypaw_product_map` when the product behind it is gone or unpublished, and the `<slug>-<id>` key `register_towel()` gave it is removed, so the card uses the theme's AVIF crops (older photo of the same towel) and the towel is listed once. The product page shows the new photo.
+- **Adoption:** a product already *published* under the same slug is adopted and left alone; a draft is not (the towel still goes live).
+- **Naming:** both bunnies look like a licensed character (Miffy). On the owner's request the name is kept out of every name, slug, alt and description; `NewTowelsTest` fails if it creeps back. The owner was told the design itself stays recognisable (as with the Hello Kitty and Sunđer Bob towels already sold).
+- **Translations:** EN/RU names for Zeka sa cvetom, Žuta lala, Pastelni cvet, Zeka u haljinici (Trešnja, Biskvit, Sir already had theirs).
+- **Verified live** after the owner opened wp-admin: all seven published, purchasable, in stock, clean slugs (no `-2`), Yoast title/description on each page, indexable; one card each on the front page; each in the builder picker (`data-product-id`); Cvetići i listići now has three products and is indexed. **Stock is not managed** on any of the seven: the owner was asked to enter quantities.
+- **Adding the next towel:** append to `NewTowels::ITEMS`, bump `VERSION`, put the photo in `assets/towels/peskiric-<key>.webp` (3:4, ~864×1152), push; the owner opens wp-admin once.
+
+### Gift bundles (`fix/gift-bundles-retired-towels`)
+
+Six of 17 bundles were not offered anywhere. Four held a retired towel; two are a pricing matter for the owner.
+
+- **Swapped** (each slot to a towel on sale at 790, `GiftBundles::VERSION` 5):
+  - Dobrodošlica za bebu: Panda → **Zeka sa cvetom** (the seed `panda` is retired; the live Panda, id 107, is a different towel mapped as `panda-107`).
+  - Za vrtić: Maca → **Zeka u haljinici**.
+  - Doručak u kuhinji: Tost → **Biskvit** (short description, Yoast title and description reworded).
+  - Mali znak pažnje: Lala → **Žuta lala** (short description and Yoast description reworded).
+- **New collages** `assets/bundles/*-v2.webp` (`tools/build-bundle-collages.py` now takes file names as arguments and has `new_towel()` for `assets/towels/`); the four old collages are deleted.
+- **`ProductLine::REPHOTOGRAPHED`** (new): key => file the photograph was first imported from. `reword()` imports the item's current `image` and sets it as the thumbnail only while the attachment's file is still that import (`imported_from()`: same stem, optional `-N`/`-scaled`). A photo the shop chose stays. Runs before the text rewording. The new file needs its own name (`-v2`), or a later run could not tell them apart. Old attachments stay in the media library.
+- `includes` (the contents line) is code, so it changes everywhere at once; text in the database changes only where it still holds exactly the old copy (`REWORDED`).
+- **NEEDS VERIFICATION** after the owner next opens wp-admin (that is when `reword()` runs): the four bundles show the new collage, their pages list the new contents, and `/poklon-paketi/` lists 14 bundles (10 before).
+- **Owner decision, not done:** *Drugari u torbi* (216) and *Novogodišnji paketić* (224) are priced 2.280 RSD in wp-admin, which is exactly what their four towels cost through the 2+1 package (1.490 + 790), so `offers()` withdraws them (no saving). The theme launched them at 2.090. Lowering the price in wp-admin brings them back; nothing in code changes a price.
+
+### Next
+1. Owner: stock quantities for the seven towels; prices for the two four-towel bundles (above).
+2. Verify the bundle repair on the live site after the next wp-admin visit.
+3. Still open from 2026-12-09 (below): owner questions on postage and the cart strip, the live end-to-end bundle-picker order (only with the owner's go-ahead), real iPhone checks, optional `en_US` gaps.
+
+## Sessions of 2026-12-07 to 2026-12-09
 
 Everything below is merged into `main` and pushed; `main` was at `c085696`+ when this was written. Tests: `OK (337 tests, 1979 assertions)` with `C:/xamppp/php83/php.exe vendor/bin/phpunit`. Each item was checked in headless Chrome (puppeteer-core) against the live pages, with the local `dist/` served in place of the live assets where the change was not deployed yet.
 

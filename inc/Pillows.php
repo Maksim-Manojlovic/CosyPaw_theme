@@ -124,9 +124,10 @@ final class Pillows extends ProductLine {
 	);
 
 	/**
-	 * The shapes the front page shows, in order, the Dugonja aside.
+	 * The shapes the front page shows, in order, the Dugonja aside: two rows
+	 * of three, the faces first, as on the pillow page.
 	 */
-	public const FRONT_PAGE = array( self::PETAL, self::FLOWER, self::SMILEY, self::ROUND );
+	public const FRONT_PAGE = array( self::ROUND, self::SQUARE, self::SMILEY, self::FLOWER, self::PETAL, self::RAINBOW );
 
 	/**
 	 * Long description of the square pillows: DESCRIPTION plus their size.

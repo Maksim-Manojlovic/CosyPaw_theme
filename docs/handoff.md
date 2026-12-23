@@ -1,12 +1,12 @@
 # Handoff — CosyPaw theme: Latica pillows, seven new towels, gift bundles repaired (2026-12-22); checkout order, builder page, Meta pixel (2026-12-09); links & structure (2026-12-01); Šarenko pillow, cart upsell, clips, bundle picker, Cvetić
 
-## Session of 2026-12-23 — merchant listings schema (`60f6cb1`, merge `edb8ebf`) — merged, NOT pushed/deployed yet
+## Session of 2026-12-23 — merchant listings schema (`60f6cb1`, merge `edb8ebf`) — pushed, deployed, verified live
 
 Search Console ("Poboljšajte izgled stavki", 30 product pages) warned: no global identifier, no `hasMerchantReturnPolicy`, no `validFrom`, no `shippingDetails` / `shippingRate` / `deliveryTime`. Cause: WooCommerce's own Product node (live `/product/bundeva/` printed `shippingDetails` with only `addressCountry: RS`).
 
 - **`Theme\ProductSchema`** (`inc/ProductSchema.php`, wired in `Bootstrap` when WooCommerce is active) filters `woocommerce_structured_data_product`: `brand` CosyPaw + `mpn` = SKU (no GTIN, handmade); `validFrom` on offer and priceSpecification (sale start, else date modified); `shippingDetails` replaced with RS, rate `CheckoutSetup::COURIER_COST[1]` (700 RSD; 0 when the offer clears `free_shipping_min()`), handling 0–1 + transit 2–3 days; `hasMerchantReturnPolicy` 14 days, by mail, `ReturnFeesCustomerResponsibility` (filter `cosypaw_return_policy_schema`).
 - **Owner to confirm:** 14 days / buyer pays the return (statutory minimum assumed), 700 RSD as the quoted rate.
-- **After deploy:** Rich Results Test on one product page, then "Potvrdi ispravku" on each warning in Search Console.
+- Verified live on `/product/bundeva/`: brand, mpn, validFrom, shipping rate + delivery time, return policy all printed. **Still to do:** Rich Results Test on one product page, then "Potvrdi ispravku" on each warning in Search Console.
 - Tests `OK (397 tests, 2547 assertions)`.
 
 ## Session of 2026-12-22

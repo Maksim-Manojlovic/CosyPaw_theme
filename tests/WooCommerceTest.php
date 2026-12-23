@@ -72,6 +72,7 @@ require_once dirname( __DIR__ ) . '/inc/ReviewRequest.php';
 require_once dirname( __DIR__ ) . '/inc/Reviews.php';
 require_once dirname( __DIR__ ) . '/inc/MetaPixel.php';
 require_once dirname( __DIR__ ) . '/inc/CheckoutAssurance.php';
+require_once dirname( __DIR__ ) . '/inc/ProductSchema.php';
 require_once dirname( __DIR__ ) . '/inc/Bootstrap.php';
 
 final class WooCommerceTest extends TestCase {

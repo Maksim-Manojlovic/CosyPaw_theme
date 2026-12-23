@@ -283,6 +283,13 @@ final class Bootstrap {
 	private ?CheckoutAssurance $checkout_assurance = null;
 
 	/**
+	 * Brand, shipping and returns on the Product structured data (WooCommerce only).
+	 *
+	 * @var ProductSchema|null
+	 */
+	private ?ProductSchema $product_schema = null;
+
+	/**
 	 * Constructor — builds and injects every sub-module.
 	 *
 	 * @param string $text_domain Theme text domain.
@@ -400,6 +407,9 @@ final class Bootstrap {
 
 			// How paying and delivery work, in the checkout's title row.
 			$this->checkout_assurance = new CheckoutAssurance();
+
+			// What Search Console's merchant listings report found missing.
+			$this->product_schema = new ProductSchema();
 		} else {
 			$this->register_missing_woocommerce_notice();
 		}

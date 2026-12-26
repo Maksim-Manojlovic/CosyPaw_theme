@@ -2345,8 +2345,8 @@ msgstr "Круглый пончик с бирюзовой глазурью, во
 msgid "Četvrtast biskvit sa talasastim ivicama, redovima rupica i malim osmehom u sredini. Oko njega je krem rub. Pošto nema životinje ni jakih boja, ne odudara ni u kuhinji u kojoj je sve ostalo u jednoj boji. Uz njega dobro stoji <a href=\"/product/sirko/\">Sirko</a>, pa imaš slatko i slano."
 msgstr "Квадратный бисквит с волнистыми краями, рядами дырочек и маленькой улыбкой посередине. Вокруг кремовая кайма. На нём нет ни зверька, ни ярких красок, поэтому он не выбивается даже из кухни, где всё одного цвета. Рядом хорошо смотрится <a href=\"/product/sirko/\">сырок Сирко</a>: будет и сладкое, и солёное."
 
-msgid "Četvrtast keks boje kakaa sa mlekom, sa rupicama po celoj površini i sitnim nasmejanim licem. Obrubljen je belom, pa se vidi i na tamnijim pločicama. Okači ga pored sudopere ili uz sto za kojim deca užinaju. Od slatkih motiva tu je i <a href=\"/product/peskiric-krofnica/\">Krofnica</a> sa tirkiznom glazurom."
-msgstr "Квадратное печенье цвета какао с молоком, с дырочками по всей поверхности и крошечным улыбающимся личиком. Кайма белая, поэтому оно заметно и на тёмной плитке. Повесь его у мойки или рядом со столом, за которым дети перекусывают. Из сладких мотивов есть ещё <a href=\"/product/peskiric-krofnica/\">Пончик</a> с бирюзовой глазурью."
+msgid "Okrugli keks sa krupnim komadićima čokolade, koji žmuri od smeha. Boje je svetlog testa, sa tamnobraon linijom i pufnastim rubom, a traka za kačenje je krem. Okači ga pored sudopere ili uz sto za kojim deca užinaju. Četvrtasti keks sa rupicama je <a href=\"/product/biskvit/\">Biskvit</a>, a od slatkih motiva tu je i <a href=\"/product/peskiric-krofnica/\">Krofnica</a> sa tirkiznom glazurom."
+msgstr "Круглое печенье с крупными кусочками шоколада, которое зажмурилось от смеха. Оно цвета светлого теста, с тёмно-коричневой линией и пушистой каймой, а петелька кремовая. Повесь его у мойки или рядом со столом, за которым дети перекусывают. Квадратное печенье с дырочками — это <a href=\"/product/biskvit/\">Бисквит</a>, а из сладких мотивов есть ещё <a href=\"/product/peskiric-krofnica/\">Пончик</a> с бирюзовой глазурью."
 
 msgid "Trouglasto parče sira sa rupama, krupnim očima koje gledaju u stranu i crvenim osmehom. Ispod vire dve bele nožice, pa izgleda kao da je krenuo u šetnju. Ivica je bela, a traka krem. Ako skupljaš hranu sa licem, sledeći je <a href=\"/product/biskvit/\">Biskvit</a>."
 msgstr "Треугольный кусочек сыра с дырками, большими глазами, глядящими в сторону, и красной улыбкой. Снизу торчат две белые ножки, будто он отправился на прогулку. Край белый, петелька кремовая. Если собираешь еду с личиками, следующий — <a href=\"/product/biskvit/\">Бисквит</a>."
@@ -2483,8 +2483,8 @@ msgstr "Длинныш — подушка длиной 100 см, поэтому 
 msgid "Siva koala viri iz narandžaste torbe i čeka pored lavaboa. Mekan peškir od plišane mikrofibre, sa trakom za kačenje."
 msgstr "Серая коала выглядывает из оранжевой сумки и ждёт у раковины. Мягкое полотенце из плюшевой микрофибры с петелькой."
 
-msgid "Četvrtast keks sa talasastim ivicama i malim osmehom. Plišana mikrofibra brzo upija, a traka služi za kačenje."
-msgstr "Квадратное печенье с волнистыми краями и маленькой улыбкой. Плюшевая микрофибра быстро впитывает, а за петельку его удобно повесить."
+msgid "Okrugli keks sa komadićima čokolade koji ti namiguje. Plišana mikrofibra brzo upija, a traka služi za kačenje."
+msgstr "Круглое печенье с кусочками шоколада, которое тебе подмигивает. Плюшевая микрофибра быстро впитывает, а за петельку его удобно повесить."
 
 msgid "Bela zeka se smeje iz koralne torbe. Plišana mikrofibra, lagana i jako upijajuća, sa roze trakom za kačenje."
 msgstr "Белый зайка смеётся из коралловой сумки. Плюшевая микрофибра, лёгкая и очень впитывающая, с розовой петелькой."

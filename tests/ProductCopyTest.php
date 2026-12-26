@@ -113,6 +113,20 @@ final class ProductCopyTest extends TestCase {
 		$this->assertSame( 'Svoj kratak opis.', $this->posts['peskiric-zeka']->post_excerpt );
 	}
 
+	public function test_a_withdrawn_text_is_replaced_by_the_current_one(): void {
+		$old = ProductCopy::WITHDRAWN['peskiric-keksic'];
+		$this->post( 'peskiric-keksic', ProductCopy::html( $old['description'] ), $old['short'] );
+
+		$this->assertSame( 1, ( new ProductCopy() )->run( 100 ) );
+		$this->assertSame( ProductCopy::html( ProductCopy::DESCRIPTIONS['peskiric-keksic'] ), $this->posts['peskiric-keksic']->post_content );
+		$this->assertSame( ProductCopy::SHORTS['peskiric-keksic']['now'], $this->posts['peskiric-keksic']->post_excerpt );
+		$this->assertSame( 0, ( new ProductCopy() )->run( 100 ) );
+
+		$this->posts = array();
+		$this->post( 'peskiric-keksic', 'Svoj opis.', 'Svoj kratak opis.' );
+		$this->assertSame( 0, ( new ProductCopy() )->run( 100 ) );
+	}
+
 	public function test_it_works_in_batches_and_records_the_version_at_the_end(): void {
 		foreach ( array_slice( array_keys( ProductCopy::DESCRIPTIONS ), 0, ProductCopy::BATCH + 2 ) as $slug ) {
 			$this->post( $slug );

@@ -38,7 +38,7 @@ final class ProductCopy {
 	/**
 	 * Bump when a text is added or changed.
 	 */
-	public const VERSION = 1;
+	public const VERSION = 2;
 
 	/**
 	 * Option recording which version this install has been brought up to.
@@ -73,7 +73,7 @@ final class ProductCopy {
 		'tresnja' => 'Na krem ovalu su dve crvene trešnje vezane roze mašnom, a iznad njih piše „SWEET CHERRY“. Oko crteža ide dupli braon okvir, kao na staroj etiketi za džem. Više je ukras nego igračka, pa je dobar poklon drugarici za kuhinju ili kupatilo. Od nežnijih motiva pogledaj i {pastelni-cvet|Pastelni cvet}.',
 		'peskiric-krofnica' => 'Okrugla krofna sa tirkiznom glazurom, talasastom ivicom i šarenim mrvicama. Testo je krem, kao i traka za kačenje. Izgleda dovoljno slatko da neko pita može li da se jede. Za kuhinju sa slatkišima na zidu dodaj joj {biskvit|Biskvit} ili {peskiric-keksic|Keksić}.',
 		'biskvit' => 'Četvrtast biskvit sa talasastim ivicama, redovima rupica i malim osmehom u sredini. Oko njega je krem rub. Pošto nema životinje ni jakih boja, ne odudara ni u kuhinji u kojoj je sve ostalo u jednoj boji. Uz njega dobro stoji {sirko|Sirko}, pa imaš slatko i slano.',
-		'peskiric-keksic' => 'Četvrtast keks boje kakaa sa mlekom, sa rupicama po celoj površini i sitnim nasmejanim licem. Obrubljen je belom, pa se vidi i na tamnijim pločicama. Okači ga pored sudopere ili uz sto za kojim deca užinaju. Od slatkih motiva tu je i {peskiric-krofnica|Krofnica} sa tirkiznom glazurom.',
+		'peskiric-keksic' => 'Okrugli keks sa krupnim komadićima čokolade, koji žmuri od smeha. Boje je svetlog testa, sa tamnobraon linijom i pufnastim rubom, a traka za kačenje je krem. Okači ga pored sudopere ili uz sto za kojim deca užinaju. Četvrtasti keks sa rupicama je {biskvit|Biskvit}, a od slatkih motiva tu je i {peskiric-krofnica|Krofnica} sa tirkiznom glazurom.',
 		'sirko' => 'Trouglasto parče sira sa rupama, krupnim očima koje gledaju u stranu i crvenim osmehom. Ispod vire dve bele nožice, pa izgleda kao da je krenuo u šetnju. Ivica je bela, a traka krem. Ako skupljaš hranu sa licem, sledeći je {biskvit|Biskvit}.',
 		'bundeva' => 'Narandžasta bundeva sa vezenim osmehom kome fali poneki zub, rumenim obrazima i zelenom peteljkom. Okačena je o narandžastu petlju. Vadi se pred Noć veštica, ali je dovoljno vesela da ostane na zidu celu jesen. Uz nju lepo ide {pomorandza|Pomorandža}, u istim bojama.',
 		'pastelni-cvet' => 'Roze cvet sa svetloplavom stabljikom stoji na žutoj podlozi, a oko svega je široka lila ivica. Oblik je nepravilan, sa blagim talasima, pa ne liči na običan okrugao peškir. Četiri pastelne boje na jednom mestu olakšavaju slaganje sa ostalim peškirima. Uz njega okači {zuta-lala|Žutu lalu}.',
@@ -132,7 +132,7 @@ final class ProductCopy {
 		),
 		'peskiric-keksic' => array(
 			'was' => 'Namigne kad ga uzmeš. Okrugli keks sa komadićima čokolade suši ručice u trenu i ostaje svež do večeri — plišana mikrofibra sa alkom za kačenje.',
-			'now' => 'Četvrtast keks sa talasastim ivicama i malim osmehom. Plišana mikrofibra brzo upija, a traka služi za kačenje.',
+			'now' => 'Okrugli keks sa komadićima čokolade koji ti namiguje. Plišana mikrofibra brzo upija, a traka služi za kačenje.',
 		),
 		'peskiric-zeka' => array(
 			'was' => 'Najmekši stanar kupatila. Zeka dugih ušiju visi na kuki i prva je koju deca uzmu — plišana mikrofibra, lagana i jako upijajuća.',
@@ -149,6 +149,22 @@ final class ProductCopy {
 		'pomorandza' => array(
 			'was' => 'Veseli i mekani peškir za ruke u obliku sočne kriške pomorandže. Izrađen od pufnastog i izuzetno upijajućeg materijala, donosi osvježavajući dodir u vaše kupatilo ili kuhinju.',
 			'now' => 'Peškir za ruke u obliku kriške pomorandže, pufnast i jako upijajući. Za kupatilo ili kuhinju.',
+		),
+	);
+
+	/**
+	 * Product slug => texts this class wrote before and has since corrected,
+	 * so a product still holding one gets the current text.
+	 *
+	 * 2026-12-26: the Keksić page carried a photograph of the Biskvit, and
+	 * version 1 described that. The Keksić is the round one with chocolate.
+	 *
+	 * @var array<string,array{description:string,short:string}>
+	 */
+	public const WITHDRAWN = array(
+		'peskiric-keksic' => array(
+			'description' => 'Četvrtast keks boje kakaa sa mlekom, sa rupicama po celoj površini i sitnim nasmejanim licem. Obrubljen je belom, pa se vidi i na tamnijim pločicama. Okači ga pored sudopere ili uz sto za kojim deca užinaju. Od slatkih motiva tu je i {peskiric-krofnica|Krofnica} sa tirkiznom glazurom.',
+			'short'       => 'Četvrtast keks sa talasastim ivicama i malim osmehom. Plišana mikrofibra brzo upija, a traka služi za kačenje.',
 		),
 	);
 
@@ -203,13 +219,17 @@ final class ProductCopy {
 				continue;
 			}
 
-			$save = array();
-			if ( self::is_ours( (string) ( $post->post_content ?? '' ) ) ) {
+			$save      = array();
+			$content   = (string) ( $post->post_content ?? '' );
+			$withdrawn = self::WITHDRAWN[ $slug ] ?? null;
+			if ( self::is_ours( $content )
+				|| ( null !== $withdrawn && self::letters( $content ) === self::letters( self::html( $withdrawn['description'] ) ) ) ) {
 				$save['post_content'] = self::html( $text );
 			}
 
 			$short = self::SHORTS[ $slug ] ?? null;
-			if ( null !== $short && self::letters( (string) ( $post->post_excerpt ?? '' ) ) === self::letters( $short['was'] ) ) {
+			$were  = array_filter( array( $short['was'] ?? '', $withdrawn['short'] ?? '' ) );
+			if ( null !== $short && in_array( self::letters( (string) ( $post->post_excerpt ?? '' ) ), array_map( array( self::class, 'letters' ), $were ), true ) ) {
 				$save['post_excerpt'] = $short['now'];
 			}
 

@@ -2345,8 +2345,8 @@ msgstr "A round donut with turquoise icing, a wavy edge and colourful sprinkles.
 msgid "Četvrtast biskvit sa talasastim ivicama, redovima rupica i malim osmehom u sredini. Oko njega je krem rub. Pošto nema životinje ni jakih boja, ne odudara ni u kuhinji u kojoj je sve ostalo u jednoj boji. Uz njega dobro stoji <a href=\"/product/sirko/\">Sirko</a>, pa imaš slatko i slano."
 msgstr "A square biscuit with wavy edges, rows of little holes and a small smile in the middle. It has a cream border. With no animal and no strong colours, it does not look out of place even in a kitchen where everything else is one colour. <a href=\"/product/sirko/\">Sirko the cheese</a> goes well with it, so you have something sweet and something savoury."
 
-msgid "Četvrtast keks boje kakaa sa mlekom, sa rupicama po celoj površini i sitnim nasmejanim licem. Obrubljen je belom, pa se vidi i na tamnijim pločicama. Okači ga pored sudopere ili uz sto za kojim deca užinaju. Od slatkih motiva tu je i <a href=\"/product/peskiric-krofnica/\">Krofnica</a> sa tirkiznom glazurom."
-msgstr "A square cookie the colour of milky cocoa, with little holes all over and a tiny smiling face. It has a white border, so it shows up on darker tiles too. Hang it by the sink or next to the table where the children have their snack. Another sweet design is the <a href=\"/product/peskiric-krofnica/\">Donut</a> with turquoise icing."
+msgid "Okrugli keks sa krupnim komadićima čokolade, koji žmuri od smeha. Boje je svetlog testa, sa tamnobraon linijom i pufnastim rubom, a traka za kačenje je krem. Okači ga pored sudopere ili uz sto za kojim deca užinaju. Četvrtasti keks sa rupicama je <a href=\"/product/biskvit/\">Biskvit</a>, a od slatkih motiva tu je i <a href=\"/product/peskiric-krofnica/\">Krofnica</a> sa tirkiznom glazurom."
+msgstr "A round cookie with big chocolate chips, its eyes squeezed shut with laughter. It is the colour of light dough, with a dark brown line and a fluffy border, and the hanging loop is cream. Hang it by the sink or next to the table where the children have their snack. The square one with little holes is the <a href=\"/product/biskvit/\">Biscuit</a>, and another sweet design is the <a href=\"/product/peskiric-krofnica/\">Donut</a> with turquoise icing."
 
 msgid "Trouglasto parče sira sa rupama, krupnim očima koje gledaju u stranu i crvenim osmehom. Ispod vire dve bele nožice, pa izgleda kao da je krenuo u šetnju. Ivica je bela, a traka krem. Ako skupljaš hranu sa licem, sledeći je <a href=\"/product/biskvit/\">Biskvit</a>."
 msgstr "A triangular piece of cheese with holes, big eyes looking to the side and a red smile. Two white legs stick out below, as if it had set off for a walk. The edge is white and the loop cream. If you are collecting food with faces, the next one is the <a href=\"/product/biskvit/\">Biscuit</a>."
@@ -2483,8 +2483,8 @@ msgstr "Dugonja is 100 cm long, so you can hug it from top to bottom while you s
 msgid "Siva koala viri iz narandžaste torbe i čeka pored lavaboa. Mekan peškir od plišane mikrofibre, sa trakom za kačenje."
 msgstr "A grey koala peeks out of an orange bag and waits by the washbasin. A soft plush microfibre towel with a hanging loop."
 
-msgid "Četvrtast keks sa talasastim ivicama i malim osmehom. Plišana mikrofibra brzo upija, a traka služi za kačenje."
-msgstr "A square cookie with wavy edges and a small smile. The plush microfibre absorbs quickly, and there is a loop for hanging."
+msgid "Okrugli keks sa komadićima čokolade koji ti namiguje. Plišana mikrofibra brzo upija, a traka služi za kačenje."
+msgstr "A round cookie with chocolate chips that winks at you. The plush microfibre absorbs quickly, and there is a loop for hanging."
 
 msgid "Bela zeka se smeje iz koralne torbe. Plišana mikrofibra, lagana i jako upijajuća, sa roze trakom za kačenje."
 msgstr "A white bunny laughs from a coral bag. Plush microfibre, light and very absorbent, with a pink hanging loop."

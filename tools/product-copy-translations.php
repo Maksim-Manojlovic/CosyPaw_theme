@@ -80,8 +80,8 @@ return array(
 			'Квадратный бисквит с волнистыми краями, рядами дырочек и маленькой улыбкой посередине. Вокруг кремовая кайма. На нём нет ни зверька, ни ярких красок, поэтому он не выбивается даже из кухни, где всё одного цвета. Рядом хорошо смотрится {sirko|сырок Сирко}: будет и сладкое, и солёное.',
 		),
 		'peskiric-keksic' => array(
-			'A square cookie the colour of milky cocoa, with little holes all over and a tiny smiling face. It has a white border, so it shows up on darker tiles too. Hang it by the sink or next to the table where the children have their snack. Another sweet design is the {peskiric-krofnica|Donut} with turquoise icing.',
-			'Квадратное печенье цвета какао с молоком, с дырочками по всей поверхности и крошечным улыбающимся личиком. Кайма белая, поэтому оно заметно и на тёмной плитке. Повесь его у мойки или рядом со столом, за которым дети перекусывают. Из сладких мотивов есть ещё {peskiric-krofnica|Пончик} с бирюзовой глазурью.',
+			'A round cookie with big chocolate chips, its eyes squeezed shut with laughter. It is the colour of light dough, with a dark brown line and a fluffy border, and the hanging loop is cream. Hang it by the sink or next to the table where the children have their snack. The square one with little holes is the {biskvit|Biscuit}, and another sweet design is the {peskiric-krofnica|Donut} with turquoise icing.',
+			'Круглое печенье с крупными кусочками шоколада, которое зажмурилось от смеха. Оно цвета светлого теста, с тёмно-коричневой линией и пушистой каймой, а петелька кремовая. Повесь его у мойки или рядом со столом, за которым дети перекусывают. Квадратное печенье с дырочками — это {biskvit|Бисквит}, а из сладких мотивов есть ещё {peskiric-krofnica|Пончик} с бирюзовой глазурью.',
 		),
 		'sirko' => array(
 			'A triangular piece of cheese with holes, big eyes looking to the side and a red smile. Two white legs stick out below, as if it had set off for a walk. The edge is white and the loop cream. If you are collecting food with faces, the next one is the {biskvit|Biscuit}.',
@@ -267,8 +267,8 @@ return array(
 			'Серая коала выглядывает из оранжевой сумки и ждёт у раковины. Мягкое полотенце из плюшевой микрофибры с петелькой.',
 		),
 		'peskiric-keksic' => array(
-			'A square cookie with wavy edges and a small smile. The plush microfibre absorbs quickly, and there is a loop for hanging.',
-			'Квадратное печенье с волнистыми краями и маленькой улыбкой. Плюшевая микрофибра быстро впитывает, а за петельку его удобно повесить.',
+			'A round cookie with chocolate chips that winks at you. The plush microfibre absorbs quickly, and there is a loop for hanging.',
+			'Круглое печенье с кусочками шоколада, которое тебе подмигивает. Плюшевая микрофибра быстро впитывает, а за петельку его удобно повесить.',
 		),
 		'peskiric-zeka' => array(
 			'A white bunny laughs from a coral bag. Plush microfibre, light and very absorbent, with a pink hanging loop.',

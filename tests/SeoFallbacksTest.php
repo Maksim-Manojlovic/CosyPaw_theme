@@ -292,6 +292,19 @@ namespace Theme\Tests {
 		}
 
 		/**
+		 * The shop also reaches the sitemap as the product archive; other
+		 * archives stay.
+		 *
+		 * @return void
+		 */
+		public function test_the_shop_archive_leaves_the_sitemap(): void {
+			$fallbacks = new SeoFallbacks();
+
+			$this->assertFalse( $fallbacks->drop_shop_archive( 'https://example.test/shop/', 'product' ) );
+			$this->assertSame( 'https://example.test/blog/', $fallbacks->drop_shop_archive( 'https://example.test/blog/', 'post' ) );
+		}
+
+		/**
 		 * Yoast's second, empty "User-agent: *" group is dropped; its comments
 		 * and the Sitemap line stay, and a single group is left alone.
 		 *

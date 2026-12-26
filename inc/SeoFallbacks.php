@@ -135,6 +135,7 @@ final class SeoFallbacks {
 		add_filter( 'wpseo_robots', array( $this, 'robots' ), 20 );
 		add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', array( $this, 'exclude_from_sitemap' ), 20 );
 		add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', array( $this, 'exclude_terms_from_sitemap' ), 20 );
+		add_filter( 'wpseo_sitemap_post_type_archive_link', array( $this, 'drop_shop_archive' ), 20, 2 );
 
 		// After Yoast (99999), which appends a second "User-agent: *" group.
 		add_filter( 'robots_txt', array( $this, 'robots_txt' ), PHP_INT_MAX );
@@ -273,6 +274,18 @@ final class SeoFallbacks {
 		}
 
 		return array_values( array_unique( $ids ) );
+	}
+
+	/**
+	 * Yoast lists the shop a second time, as the product archive, where the
+	 * excluded post ids do not reach it.
+	 *
+	 * @param mixed $link      Archive address, or false for none.
+	 * @param mixed $post_type Post type the archive is for.
+	 * @return mixed
+	 */
+	public function drop_shop_archive( $link, $post_type = '' ) {
+		return 'product' === $post_type ? false : $link;
 	}
 
 	/**

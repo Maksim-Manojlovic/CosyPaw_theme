@@ -119,6 +119,13 @@ final class Bootstrap {
 	private SeoFallbacks $seo_fallbacks;
 
 	/**
+	 * Login names kept out of public view.
+	 *
+	 * @var UserPrivacy
+	 */
+	private UserPrivacy $user_privacy;
+
+	/**
 	 * Landing pages (the SEO plan's fixed-address pages).
 	 *
 	 * @var Pages
@@ -304,6 +311,7 @@ final class Bootstrap {
 		$this->pages  = new Pages();
 
 		$this->seo_fallbacks = new SeoFallbacks();
+		$this->user_privacy  = new UserPrivacy();
 
 		// After Pages: the menu it seeds points at those pages.
 		$this->nav_menu = new NavMenu();

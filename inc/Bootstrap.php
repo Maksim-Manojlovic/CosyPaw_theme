@@ -119,6 +119,13 @@ final class Bootstrap {
 	private SeoFallbacks $seo_fallbacks;
 
 	/**
+	 * A description of its own for every towel and pillow (WooCommerce only).
+	 *
+	 * @var ProductCopy|null
+	 */
+	private ?ProductCopy $product_copy = null;
+
+	/**
 	 * Login names kept out of public view.
 	 *
 	 * @var UserPrivacy
@@ -358,6 +365,10 @@ final class Bootstrap {
 			// The sizes the shop has stated, added once to the descriptions the
 			// seeders wrote to the database.
 			$this->sizes = new Sizes();
+
+			// Then a description of its own for every towel and pillow, in
+			// place of the shared ones.
+			$this->product_copy = new ProductCopy();
 
 			// The penguin in six colours, and the box with all six.
 			$this->penguin_colours = new PenguinColours();

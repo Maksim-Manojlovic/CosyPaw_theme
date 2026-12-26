@@ -911,6 +911,19 @@ $en_source = array(
 	'Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our [privacy_policy].' => array( 'Tvoji lični podaci koriste se za obradu porudžbine, za bolje iskustvo na ovom sajtu i za druge svrhe opisane u dokumentu [privacy_policy].', 'Ваши персональные данные используются для обработки заказа, для улучшения работы с сайтом и в других целях, описанных в документе [privacy_policy].' ),
 );
 
+// The product descriptions: Serbian from the class, the rest from their own file.
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', dirname( __DIR__ ) . '/' );
+}
+require_once dirname( __DIR__ ) . '/inc/ProductCopy.php';
+$copy = require __DIR__ . '/product-copy-translations.php';
+foreach ( \Theme\ProductCopy::DESCRIPTIONS as $slug => $text ) {
+	$sr_source[ \Theme\ProductCopy::html( $text ) ] = array_map( array( \Theme\ProductCopy::class, 'html' ), $copy['description'][ $slug ] );
+}
+foreach ( \Theme\ProductCopy::SHORTS as $slug => $short ) {
+	$sr_source[ $short['now'] ] = $copy['short'][ $slug ];
+}
+
 // Assemble per-locale maps.
 $en_US = array();
 $ru_RU = array();

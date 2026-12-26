@@ -46,7 +46,7 @@ final class GiftBundles extends ProductLine {
 	/**
 	 * Bump when a bundle is added to ITEMS.
 	 */
-	public const VERSION = 5;
+	public const VERSION = 6;
 
 	/**
 	 * Option recording which registry version this install has been brought up to.
@@ -96,7 +96,9 @@ final class GiftBundles extends ProductLine {
 	 */
 	protected const REWORDED = array(
 		'avokado-ljubav'    => array(
-			'alt' => 'Dečiji peškir u obliku avokada i dve magične krpice od mikrofibera sa vezenim avokadom, limeta i žalfija',
+			'alt'             => 'Dečiji peškir u obliku avokada i dve magične krpice od mikrofibera sa vezenim avokadom, limeta i žalfija',
+			'short'           => 'Za ljubitelje avokada: peškir u obliku prepolovljenog avokada i obe magične krpice sa vezenim avokadom. Mali poklon koji se koristi svaki dan.',
+			'seo_description' => 'Peškir u obliku avokada i dve magične krpice sa vezenim avokadom — mali, praktičan poklon za ljubitelje avokada. Plaćanje pouzećem!',
 		),
 		// 2026-12-22: the Tost and the Lala are no longer sold; the Biskvit
 		// and the Žuta lala took their places.
@@ -108,6 +110,19 @@ final class GiftBundles extends ProductLine {
 		'mali-znak-paznje'  => array(
 			'short'           => 'Mali poklon koji se koristi svaki dan: peškir u obliku lale, roze peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili koleginicu.',
 			'seo_description' => 'Peškir u obliku lale, peškir sa medom i dve magične krpice — mali, praktičan poklon za vaspitačicu, učiteljicu, 8. mart ili kraj godine. Pouzećem!',
+		),
+		// 2026-12-26: the Sova and the List are out of stock; the Žirafa, the
+		// Zeka u torbi and the Pastelni cvet took their places.
+		'kutak-za-decju-sobu' => array(
+			'short'           => 'Dva Cuddle Puff jastuka sa okicama — žuti kružić i sivi kockasti — i dečiji peškir Sova sa alkom za kačenje. Za uređenje dečije sobe ili rođendanski poklon.',
+			'seo_description' => 'Dva mekana Cuddle Puff jastuka i dečiji peškir u obliku sove — poklon za rođendan ili novu dečiju sobu. Plaćanje pouzećem, besplatna dostava!',
+		),
+		'prvi-rodjendan'      => array(
+			'short' => 'Za prvu svećicu: žuti Cuddle Puff jastuk u obliku cveta za dečiju sobu i tri dečija peškira sa alkom — pingvin, sovica i meda. Poklon za prvi rođendan, krštenje ili rođenje.',
+		),
+		'hvala-od-srca'       => array(
+			'short'           => 'Mali poklon da kažeš hvala: peškir u obliku javorovog lista, krem peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili kraj školske godine.',
+			'seo_description' => 'Peškir u obliku lista, peškir sa medom i dve magične krpice — mali poklon za učiteljicu, vaspitačicu, kraj školske godine ili 8. mart. Pouzećem!',
 		),
 	);
 
@@ -123,6 +138,10 @@ final class GiftBundles extends ProductLine {
 		'za-vrtic'             => 'poklon-paket-za-vrtic.webp',
 		'dorucak-u-kuhinji'    => 'poklon-paket-dorucak-u-kuhinji.webp',
 		'mali-znak-paznje'     => 'poklon-paket-mali-znak-paznje.webp',
+		// 2026-12-26: the Sova and the List are out of stock.
+		'kutak-za-decju-sobu'  => 'poklon-paket-kutak-za-decju-sobu.webp',
+		'prvi-rodjendan'       => 'poklon-paket-prvi-rodjendan.webp',
+		'hvala-od-srca'        => 'poklon-paket-hvala-od-srca.webp',
 	);
 
 	/**
@@ -164,13 +183,13 @@ final class GiftBundles extends ProductLine {
 			'slug'            => 'poklon-paket-kutak-za-decju-sobu',
 			'occasion'        => 'deca',
 			'price'           => 3290,
-			'image'           => 'poklon-paket-kutak-za-decju-sobu.webp',
-			'alt'             => 'Poklon paket za dečiju sobu: žuti Cuddle Puff jastuk Kružić, sivi kockasti jastuk i dečiji peškir u obliku sove',
-			'includes'        => 'Cuddle Puff jastuk Kružić, žuti, Cuddle Puff jastuk Kockasti, sivi, i dečiji peškir Sova',
-			'short'           => 'Dva Cuddle Puff jastuka sa okicama — žuti kružić i sivi kockasti — i dečiji peškir Sova sa alkom za kačenje. Za uređenje dečije sobe ili rođendanski poklon.',
+			'image'           => 'poklon-paket-kutak-za-decju-sobu-v2.webp',
+			'alt'             => 'Poklon paket za dečiju sobu: žuti Cuddle Puff jastuk Kružić, sivi kockasti jastuk i dečiji peškir u obliku žirafe u mint torbi',
+			'includes'        => 'Cuddle Puff jastuk Kružić, žuti, Cuddle Puff jastuk Kockasti, sivi, i dečiji peškir Žirafa',
+			'short'           => 'Dva Cuddle Puff jastuka sa okicama, žuti Kružić i sivi Kockasti, i dečiji peškir Žirafa sa alkom za kačenje. Za uređenje dečije sobe ili rođendanski poklon.',
 			'seo_title'       => 'Poklon Paket za Dečiju Sobu | Jastuci i Peškir za Decu',
-			'seo_description' => 'Dva mekana Cuddle Puff jastuka i dečiji peškir u obliku sove — poklon za rođendan ili novu dečiju sobu. Plaćanje pouzećem, besplatna dostava!',
-			'contains'        => array( array( self::PILLOW, 'kruzic-zuti' ), array( self::PILLOW, 'kockasti-sivi' ), array( self::TOWEL, 'sova' ) ),
+			'seo_description' => 'Dva mekana Cuddle Puff jastuka i dečiji peškir u obliku žirafe. Poklon za rođendan ili novu dečiju sobu. Plaćanje pouzećem, besplatna dostava!',
+			'contains'        => array( array( self::PILLOW, 'kruzic-zuti' ), array( self::PILLOW, 'kockasti-sivi' ), array( self::TOWEL, 'zirafa' ) ),
 		),
 		'za-vrtic'             => array(
 			'name'            => 'Poklon paket Za vrtić',
@@ -193,9 +212,9 @@ final class GiftBundles extends ProductLine {
 			'image'           => 'poklon-paket-avokado-ljubav.webp',
 			'alt'             => 'Dečiji peškir u obliku avokada i dve magične krpe od mikrofibera, Kruška i Avokado',
 			'includes'        => 'dečiji peškir Avokado i obe magične krpe, Kruška i Avokado',
-			'short'           => 'Za ljubitelje avokada: peškir u obliku prepolovljenog avokada i obe magične krpice sa vezenim avokadom. Mali poklon koji se koristi svaki dan.',
+			'short'           => 'Za ljubitelje avokada: peškir u obliku prepolovljenog avokada i dve zelene magične krpice, Kruška i Avokado. Mali poklon koji se koristi svaki dan.',
 			'seo_title'       => 'Poklon Paket Avokado | Peškir i Magične Krpice',
-			'seo_description' => 'Peškir u obliku avokada i dve magične krpice sa vezenim avokadom — mali, praktičan poklon za ljubitelje avokada. Plaćanje pouzećem!',
+			'seo_description' => 'Peškir u obliku avokada i dve zelene magične krpice, Kruška i Avokado. Mali, praktičan poklon za ljubitelje avokada. Plaćanje pouzećem!',
 			'contains'        => array( array( self::TOWEL, 'avokado' ), array( self::CLOTHS, Cloths::SET ) ),
 		),
 		'dorucak-u-kuhinji'    => array(
@@ -303,13 +322,13 @@ final class GiftBundles extends ProductLine {
 			'slug'            => 'poklon-paket-prvi-rodjendan',
 			'occasion'        => 'deca',
 			'price'           => 2790,
-			'image'           => 'poklon-paket-prvi-rodjendan.webp',
-			'alt'             => 'Žuti Cuddle Puff jastuk u obliku cveta i dečiji peškiri u obliku pingvina, sove i mede',
-			'includes'        => 'Cuddle Puff jastuk Cvetić, žuti, i 3 dečija peškira (Pingvin, Sovica, Meda)',
-			'short'           => 'Za prvu svećicu: žuti Cuddle Puff jastuk u obliku cveta za dečiju sobu i tri dečija peškira sa alkom — pingvin, sovica i meda. Poklon za prvi rođendan, krštenje ili rođenje.',
+			'image'           => 'poklon-paket-prvi-rodjendan-v2.webp',
+			'alt'             => 'Žuti Cuddle Puff jastuk u obliku cveta i dečiji peškiri u obliku pingvina, zeke u torbi i mede',
+			'includes'        => 'Cuddle Puff jastuk Cvetić, žuti, i 3 dečija peškira (Pingvin, Zeka u torbi, Meda)',
+			'short'           => 'Za prvu svećicu: žuti Cuddle Puff jastuk u obliku cveta za dečiju sobu i tri dečija peškira sa alkom: pingvin, zeka i meda. Poklon za prvi rođendan ili krštenje.',
 			'seo_title'       => 'Poklon za Prvi Rođendan | Jastuk Cvetić i 3 Dečija Peškira',
 			'seo_description' => 'Poklon za prvi rođendan ili krštenje: Cuddle Puff jastuk u obliku cveta i tri dečija peškira u obliku životinja. Plaćanje pouzećem, besplatna dostava!',
-			'contains'        => array( array( self::PILLOW, 'cvetic-zuti' ), array( self::TOWEL, 'pingvin' ), array( self::TOWEL, 'sova' ), array( self::TOWEL, 'meda' ) ),
+			'contains'        => array( array( self::PILLOW, 'cvetic-zuti' ), array( self::TOWEL, 'pingvin' ), array( self::TOWEL, 'zeka' ), array( self::TOWEL, 'meda' ) ),
 		),
 		'slatki-zalogaji'      => array(
 			'name'            => 'Poklon paket Slatki zalogaji',
@@ -329,13 +348,13 @@ final class GiftBundles extends ProductLine {
 			'slug'            => 'poklon-paket-hvala-od-srca',
 			'occasion'        => 'paznja',
 			'price'           => 1290,
-			'image'           => 'poklon-paket-hvala-od-srca.webp',
-			'alt'             => 'Peškir u obliku javorovog lista, krem peškir sa vezenim medom i dve magične krpice sa avokadom',
-			'includes'        => 'peškir List, peškir Meda, krem, i obe magične krpice Avokado',
-			'short'           => 'Mali poklon da kažeš hvala: peškir u obliku javorovog lista, krem peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili kraj školske godine.',
+			'image'           => 'poklon-paket-hvala-od-srca-v2.webp',
+			'alt'             => 'Peškirić sa pastelnim cvetom, krem peškir sa vezenim medom i dve magične krpice, Kruška i Avokado',
+			'includes'        => 'peškir Pastelni cvet, peškir Meda, krem, i obe magične krpice Avokado',
+			'short'           => 'Mali poklon da kažeš hvala: peškirić sa pastelnim cvetom, krem peškir sa vezenim medom i dve magične krpice. Za vaspitačicu, učiteljicu ili kraj školske godine.',
 			'seo_title'       => 'Poklon za Učiteljicu i Vaspitačicu | Paket Hvala od Srca',
-			'seo_description' => 'Peškir u obliku lista, peškir sa medom i dve magične krpice — mali poklon za učiteljicu, vaspitačicu, kraj školske godine ili 8. mart. Pouzećem!',
-			'contains'        => array( array( self::TOWEL, 'list' ), array( self::LONG, 'meda-krem' ), array( self::CLOTHS, Cloths::SET ) ),
+			'seo_description' => 'Peškirić sa pastelnim cvetom, peškir sa medom i dve magične krpice. Mali poklon za učiteljicu, vaspitačicu, kraj školske godine ili 8. mart. Pouzećem!',
+			'contains'        => array( array( self::TOWEL, 'pastelni-cvet' ), array( self::LONG, 'meda-krem' ), array( self::CLOTHS, Cloths::SET ) ),
 		),
 		'novogodisnji-paketic' => array(
 			'name'            => 'Poklon paket Novogodišnji paketić',

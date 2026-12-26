@@ -53,7 +53,7 @@ CLOTHS = [
 # File name (without extension) => photographs, in reading order.
 CONTENTS = {
     'poklon-paket-dobrodoslica-za-bebu-v2': [pillow('kruzic-roze'), towel('zeka'), towel('meda'), new_towel('zeka-sa-cvetom')],
-    'poklon-paket-kutak-za-decju-sobu': [pillow('kruzic-zuti'), pillow('kockasti-sivi'), towel('sova')],
+    'poklon-paket-kutak-za-decju-sobu-v2': [pillow('kruzic-zuti'), pillow('kockasti-sivi'), towel('zirafa')],
     'poklon-paket-za-vrtic-v2': [towel('kucence'), new_towel('zeka-u-haljinici'), towel('pingvin'), towel('koala')],
     'poklon-paket-avokado-ljubav': [towel('avokado')] + CLOTHS,
     'poklon-paket-dorucak-u-kuhinji-v2': [towel('biskvit'), towel('keks'), towel('krofna')] + CLOTHS,
@@ -63,9 +63,9 @@ CONTENTS = {
     'poklon-paket-mali-znak-paznje-v2': [new_towel('zuta-lala'), long_towel('meda-roze')] + CLOTHS,
     'poklon-paket-praznicna-kutija-mekoce': [pillow('kruzic-braon'), long_towel('meda-bez'), towel('pingvin'), towel('meda'), towel('keks')] + CLOTHS,
     'poklon-paket-drugari-u-torbi': [towel('zirafa'), towel('koala'), towel('kapibara'), towel('zeka')],
-    'poklon-paket-prvi-rodjendan': [pillow('cvetic-zuti'), towel('pingvin'), towel('sova'), towel('meda')],
+    'poklon-paket-prvi-rodjendan-v2': [pillow('cvetic-zuti'), towel('pingvin'), towel('zeka'), towel('meda')],
     'poklon-paket-slatki-zalogaji': [towel('krofna'), towel('keks'), towel('ananas')] + CLOTHS,
-    'poklon-paket-hvala-od-srca': [towel('list'), long_towel('meda-krem')] + CLOTHS,
+    'poklon-paket-hvala-od-srca-v2': [new_towel('pastelni-cvet'), long_towel('meda-krem')] + CLOTHS,
     'poklon-paket-novogodisnji-paketic': [towel('pingvin'), towel('kucence'), towel('krofna'), towel('keks')],
     'poklon-paket-topla-zima': [pillow('kruzic-zeleni'), long_towel('meda-krem'), long_towel('meda-bez'), towel('pingvin')],
 }

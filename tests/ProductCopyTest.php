@@ -27,6 +27,8 @@ require_once dirname( __DIR__ ) . '/inc/ProductLine.php';
 require_once dirname( __DIR__ ) . '/inc/Pillows.php';
 require_once dirname( __DIR__ ) . '/inc/LongTowels.php';
 require_once dirname( __DIR__ ) . '/inc/Dugonja.php';
+require_once dirname( __DIR__ ) . '/inc/Cloths.php';
+require_once dirname( __DIR__ ) . '/inc/GiftBundles.php';
 require_once dirname( __DIR__ ) . '/inc/ProductCopy.php';
 
 final class ProductCopyTest extends TestCase {
@@ -189,7 +191,7 @@ final class ProductCopyTest extends TestCase {
 			foreach ( $translations['description'][ $slug ] as $translation ) {
 				$this->assertSame( $links( $text ), $links( $translation ), $slug );
 			}
-			$this->assertSame( array(), array_diff( $links( $text ), $slugs, array( 'magicna-krpa-avokado' ) ), $slug );
+			$this->assertSame( array(), array_diff( $links( $text ), $slugs, array( 'magicna-krpa-avokado', 'set-2-magicne-krpice-avokado' ) ), $slug );
 			$this->assertNotContains( $slug, $links( $text ) );
 			$this->assertStringNotContainsString( '{', ProductCopy::html( $text ), $slug );
 		}

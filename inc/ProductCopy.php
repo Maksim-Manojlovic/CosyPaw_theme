@@ -1,9 +1,11 @@
 <?php
 /**
- * Product copy — a long description of its own for every towel and pillow.
+ * Product copy — a long description of its own for every towel, pillow
+ * and gift bundle.
  *
  * The towels had no long description at all, and the colours of one pillow
- * shape shared one text, so their pages read nearly the same. Each product
+ * shape, like all the gift bundles, shared one text, so their pages read
+ * nearly the same. Each product
  * now has its own, written from its photograph: what it looks like, where it
  * suits, and what goes with it. Six short descriptions that contradicted
  * their photograph (or were not ekavian) are corrected too.
@@ -38,7 +40,7 @@ final class ProductCopy {
 	/**
 	 * Bump when a text is added or changed.
 	 */
-	public const VERSION = 2;
+	public const VERSION = 3;
 
 	/**
 	 * Option recording which version this install has been brought up to.
@@ -118,6 +120,24 @@ final class ProductCopy {
 		'cuddle-puff-jastuk-latica-breskva' => 'Boja je između breskve i terakote, topla i prirodna. Uz krem zidove i drvo ova Latica izgleda kao deo nameštaja, a ne kao igračka. Rebrasti pliš hvata svetlo, pa je ujutru svetlija, a uveče dublja. Ima pet latica u obliku srca i krem sredinu. Sa {cuddle-puff-jastuk-latica-zeleni|zelenom Laticom} pravi kombinaciju kao iz bašte.',
 		'cuddle-puff-premium-jastuk-sarenko' => 'Šarenko je cvet i životinjica u jednom. Ima pet latica, svaku u drugoj boji: fuksija, tirkizna, žuta, lila i breskva. Iz sredine viri braon lice sa krem njuškicom i isplaženim jezikom, a na stomaku drži roze srce. Zbog malih nožica više liči na plišanu igračku nego na običan jastuk, pa ga je lepo pokloniti detetu. Ako tražiš jednobojan cvet sa licem, tu je {cuddle-puff-jastuk-smajli-zuti|žuti Smajli}.',
 		'cuddle-puff-dugi-jastuk-dugonja' => 'Dugonja je dugačak 100 cm, pa može da se zagrli celom dužinom dok spavaš na boku. Biraš između četiri lika. Lavko je lav sa braon grivom, Žuća žuti mačak sa prugicama na glavi, Sivko sivo-beli mačak, a Slatkiš roze prasence. Mačići drže podignute šapice, a Lavko i Slatkiš na stomaku imaju natpis „Sweet“. Danju ga nasloni uz zid i dobićeš oslonac za leđa. Za manji jastuk uz njega pogledaj {cuddle-puff-jastuk-smajli-braon|braon Smajli}.',
+
+		// Version 3: the gift bundles.
+		'poklon-paket-dobrodoslica-za-bebu' => 'Paket za prvu posetu bebi, kad ne želiš da doneseš još jedan bodi. Roze {cuddle-puff-jastuk-kruzic-roze|jastuk Kružić} ide na fotelju u kojoj se beba hrani, a tri peškira pored kade: {peskiric-zeka|Zeka u torbi}, {peskiric-meda|Meda} i {zeka-sa-cvetom|Zeka sa cvetom}. Ako stiže dečak ili je soba već u drugoj boji, zameni jastuk žutim, zelenim, sivim ili braon. Peškiri će biti u upotrebi i kad beba poraste i počne sama da pere ruke.',
+		'poklon-paket-kutak-za-decju-sobu' => 'Dva jastuka sa krupnim okicama i jedan peškir, dovoljno da ugao dečije sobe dobije svoje stanovnike. {cuddle-puff-jastuk-kruzic-zuti|Žuti Kružić} i {cuddle-puff-jastuk-kockasti-sivi|sivi Kockasti} stavi na pod pored police sa knjigama ili na dve male stolice. Uz njih ide {peskiric-zirafa|žirafa} u mint torbi, a možeš da izabereš i drugi oblik. Praktičan je i za selidbu u novu sobu, kad dete prvi put bira šta gde stoji.',
+		'poklon-paket-za-vrtic' => 'U vrtiću svako dete ima svoju kukicu, a ovde su četiri peškira koja se ne mogu pomešati sa tuđim. {peskiric-kuca-pecaros|Kuca pecaroš}, {zeka-u-haljinici|Zeka u haljinici}, {peskiric-pingvin|Pingvin} i {peskiric-koalica|Koala u torbi} imaju petlju za kačenje. Dok se dva peru, druga dva su na smeni. Peru se u mašini na 40°C, bez omekšivača. Pusti dete da samo izabere oblike, pa će svoj peškir lakše zapamtiti.',
+		'poklon-paket-drugari-u-torbi' => 'Cela serija u jednom paketu: {peskiric-zirafa|žirafa} u mint torbi, {peskiric-koalica|koala} u narandžastoj, {peskiric-kapibarica-u-torbi|kapibarica} u plavoj i {peskiric-zeka|zeka} u koralnoj. Pošto su svi istog oblika, a svaki druge boje, lepo izgledaju okačeni u nizu. Dobar je za kuću sa više dece, jer svako dobije svoju boju i nema svađe oko peškira. Možeš i da ih podeliš na četiri mala poklona.',
+		'poklon-paket-prvi-rodjendan' => 'Za prvi rođendan dete ne traži igračku, a roditelji se obraduju nečemu što se koristi. {cuddle-puff-jastuk-cvetic-zuti|Žuti Cvetić} sa lila sredinom lepo ispadne na slikama pored torte, a posle ostaje u sobi. Uz njega idu tri peškira: {peskiric-pingvin|Pingvin}, {peskiric-zeka|Zeka u torbi} i {peskiric-meda|Meda}. Cvetić može da bude i u drugoj boji, na primer {cuddle-puff-jastuk-cvetic-zeleni|mint zelenoj}.',
+		'poklon-paket-avokado-ljubav' => 'Za osobu koja avokado jede svaki dan i ima ga na šolji, čarapama i maski za telefon. {peskiric-avokado|Peškir Avokado} visi pored sudopere, a dve zelene {set-2-magicne-krpice-avokado|magične krpice} brišu stakla i radnu površinu. Na jednoj je izvezena kruška, na drugoj avokado. Sve je u zelenoj boji, pa izgleda kao komplet. Zgodan je i kao dodatak uz drugi poklon.',
+		'poklon-paket-dorucak-u-kuhinji' => 'Biskvit, keks i krofna, a nijedna mrvica na stolu. Peškiri {biskvit|Biskvit}, {peskiric-keksic|Keksić} i {peskiric-krofnica|Krofnica} vise u kuhinji i služe za ruke, a dve {set-2-magicne-krpice-avokado|magične krpice} su za sto i radnu ploču posle pravog doručka. Dobar je poklon za cimera, nekoga ko obožava da peče kolače ili porodicu koja doručkuje zajedno. Umesto keksa možeš da staviš {sirko|Sirka}, ako domaćin više voli slano.',
+		'poklon-paket-slatki-zalogaji' => 'Okačeni jedan do drugog, {peskiric-krofnica|krofna}, {peskiric-keksic|keks} i {peskiric-ananas|ananas} izgledaju kao izlog poslastičarnice sa malo voća za savest. U paketu su i dve {set-2-magicne-krpice-avokado|magične krpice} za stakla i kuhinjske površine. Lep je za koleginicu koja uvek donese kolače na posao. Ako želiš samo voće, zameni krofnu i keks {pomorandza|Pomorandžom} i {tresnja|Trešnjom}, cena ostaje ista.',
+		'poklon-paket-mali-znak-paznje' => 'Kad treba poklon koji je ličan, a nije prevelik: za vaspitačicu, komšinicu koja čuva ključ ili drugaricu bez povoda. {zuta-lala|Žuta lala} je peškir za ruke koji liči na sliku, {peskir-meda-roze|roze peškir sa medom} je za lice, a dve magične krpice su za ogledala. Boje su nežne i nema ničeg dečijeg osim male vezene glave mede. Za Osmi mart lalu možeš da zameniš i {pastelni-cvet|Pastelnim cvetom}.',
+		'poklon-paket-hvala-od-srca' => 'Za kraj školske godine ili uslugu koju ne možeš da platiš. {peskir-meda-krem|Krem peškir} sa vezenim medom i natpisom GOODLUCK je glavni deo paketa. Uz njega su {pastelni-cvet|Pastelni cvet} za ruke i dve magične krpice. Cvet možeš da zameniš i {zuta-lala|Žutom lalom} ili {tresnja|Trešnjom}. Skroman je po ceni, pa neće dovesti u nezgodan položaj onoga ko ga prima. Ako se više roditelja udružuje, poruči po jedan za svaku vaspitačicu.',
+		'poklon-paket-kupatilo-za-celu-porodicu' => 'Četiri peškira za jedno kupatilo: dva za odrasle i dva za decu. Veliki su krem i plavi {peskir-meda-krem|peškir Meda}, 50 cm x 25 cm, a mali {peskiric-zirafa|Žirafa} i {peskiric-kapibarica-u-torbi|Kapibarica} u torbi. Svako ima svoju boju, pa se zna čiji je koji i kad su svi mokri. Dečije okači niže, da ih deca sama dohvate. Ako vas je petoro, dodaj još jedan dugi peškir u {peskir-meda-bez|bež} boji.',
+		'poklon-paket-novi-dom' => 'Kad ideš na useljenje, a ne znaš šta im fali. {cuddle-puff-jastuk-kockasti-braon|Braon jastuk Kockasti} ide na sofu, {peskir-meda-krem|krem} i {peskir-meda-bez|bež} peškir u kupatilo, a dve {set-2-magicne-krpice-avokado|magične krpice} na sve one prozore koje tek treba oprati. Boje su neutralne: braon, krem i bež uklopiće se i dok zidovi još nisu okrečeni. Ako znaš boju njihove sofe, izaberi sivi ili roze jastuk.',
+		'poklon-paket-za-dvoje' => 'Sve je u paru: roze i sivi {cuddle-puff-jastuk-kockasti-roze|jastuk Kockasti}, roze i plavi {peskir-meda-roze|peškir Meda}. Jastuci od 41 cm x 41 cm stanu jedan pored drugog na sofu, a u kupatilu više niko ne pita čiji je peškir. Za mladence, prvi zajednički stan ili godišnjicu. Boje nisu obavezne: oba jastuka mogu da budu siva, a peškiri krem i bež.',
+		'poklon-paket-praznicna-kutija-mekoce' => 'Najveći paket koji imamo, za porodicu koja otvara poklone zajedno. Unutra su {cuddle-puff-jastuk-kruzic-braon|braon jastuk Kružić}, {peskir-meda-bez|bež peškir sa medom}, tri dečija peškira ({peskiric-pingvin|Pingvin}, {peskiric-meda|Meda} i {peskiric-keksic|Keksić}) i dve magične krpice. Ima sedam komada, pa svako za stolom može da izvuče po nešto. Jastuk i peškire možeš da zameniš drugim bojama i oblicima.',
+		'poklon-paket-novogodisnji-paketic' => 'Četiri sitnice za ispod jelke koje će i u martu biti u upotrebi. {peskiric-pingvin|Pingvin} i {peskiric-kuca-pecaros|Kuca pecaroš} su za decu koja vole životinje, a {peskiric-krofnica|Krofnica} i {peskiric-keksic|Keksić} glume slatkiše bez šećera. Možeš da ih daš zajedno ili da svaki spakuješ posebno, za četvoro dece. Ako znaš šta dete voli, bilo koji peškir zameni drugim oblikom po istoj ceni.',
+		'poklon-paket-topla-zima' => 'Paket za kuću u kojoj se zimi najviše sedi u fotelji. {cuddle-puff-jastuk-kruzic-zeleni|Zeleni Kružić} je malo proleća usred januara, a {peskir-meda-krem|krem} i {peskir-meda-bez|bež} peškir sa medom su mekani za lice posle umivanja. {peskiric-pingvin|Pingvin} je tu za najmlađeg člana. Na njemu nema jelki ni pahulja, pa se ne sklanja posle praznika. Ako više voliš tople boje, uzmi jastuk u {cuddle-puff-jastuk-kruzic-braon|braon} ili {cuddle-puff-jastuk-kruzic-zuti|žutoj}.',
 	);
 
 	/**
@@ -296,7 +316,7 @@ final class ProductCopy {
 			return '' === trim( $text );
 		}
 
-		$known = array_merge( Pillows::descriptions(), LongTowels::descriptions(), array( Dugonja::DESCRIPTION ) );
+		$known = array_merge( Pillows::descriptions(), LongTowels::descriptions(), GiftBundles::descriptions(), array( Dugonja::DESCRIPTION ) );
 
 		return in_array( $letters, array_map( array( self::class, 'letters' ), $known ), true );
 	}

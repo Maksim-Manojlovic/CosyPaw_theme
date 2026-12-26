@@ -139,6 +139,14 @@ final class ProductCopyTest extends TestCase {
 		$this->assertSame( ProductCopy::SHORTS['peskiric-keksic']['now'], $this->posts['peskiric-keksic']->post_excerpt );
 		$this->assertSame( 0, ( new ProductCopy() )->run( 100 ) );
 
+		// Every withdrawn text gives way, and none of them is current.
+		foreach ( ProductCopy::WITHDRAWN as $slug => $texts ) {
+			$this->posts = array();
+			$this->post( $slug, ProductCopy::html( $texts['description'] ) );
+			$this->assertSame( 1, ( new ProductCopy() )->run( 100 ), $slug );
+			$this->assertSame( ProductCopy::html( ProductCopy::DESCRIPTIONS[ $slug ] ), $this->posts[ $slug ]->post_content );
+		}
+
 		$this->posts = array();
 		$this->post( 'peskiric-keksic', 'Svoj opis.', 'Svoj kratak opis.' );
 		$this->assertSame( 0, ( new ProductCopy() )->run( 100 ) );

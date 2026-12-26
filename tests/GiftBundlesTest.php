@@ -441,7 +441,7 @@ namespace Theme\Tests {
 		public function test_no_bundle_waits_on_a_retired_towel(): void {
 			$this->seed_shop();
 
-			$retired = array( 'panda', 'maca', 'tost', 'lala', 'sova', 'list' );
+			$retired = array( 'panda', 'maca', 'tost', 'lala', 'sova', 'list', 'keks' );
 			foreach ( GiftBundles::ITEMS as $key => $item ) {
 				foreach ( $item['contains'] as $part ) {
 					$this->assertNotContains( $part[1], $retired, $key );
@@ -479,8 +479,8 @@ namespace Theme\Tests {
 			$this->assertFalse( $from->invoke( null, '/up/2026/12/poklon-paket-za-vrtic-v2.webp', 'poklon-paket-za-vrtic.webp' ) );
 			$this->assertFalse( $from->invoke( null, '/up/2026/12/IMG_8040.webp', 'poklon-paket-za-vrtic.webp' ) );
 
-			foreach ( array( 'dobrodoslica-za-bebu', 'za-vrtic', 'dorucak-u-kuhinji', 'mali-znak-paznje', 'kutak-za-decju-sobu', 'prvi-rodjendan', 'hvala-od-srca' ) as $key ) {
-				$this->assertStringEndsWith( '-v2.webp', GiftBundles::ITEMS[ $key ]['image'], $key );
+			foreach ( array( 'dobrodoslica-za-bebu', 'za-vrtic', 'dorucak-u-kuhinji', 'mali-znak-paznje', 'kutak-za-decju-sobu', 'prvi-rodjendan', 'hvala-od-srca', 'slatki-zalogaji', 'praznicna-kutija', 'novogodisnji-paketic' ) as $key ) {
+				$this->assertMatchesRegularExpression( '/-v[23]\.webp$/', GiftBundles::ITEMS[ $key ]['image'], $key );
 			}
 		}
 

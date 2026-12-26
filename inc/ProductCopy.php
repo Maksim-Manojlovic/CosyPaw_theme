@@ -40,7 +40,7 @@ final class ProductCopy {
 	/**
 	 * Bump when a text is added or changed.
 	 */
-	public const VERSION = 3;
+	public const VERSION = 4;
 
 	/**
 	 * Option recording which version this install has been brought up to.
@@ -52,6 +52,11 @@ final class ProductCopy {
 	 * own on every save, and all of them at once could run out of time.
 	 */
 	public const BATCH = 15;
+
+	/**
+	 * Where Yoast keeps a product's description for Google.
+	 */
+	private const META_KEY = '_yoast_wpseo_metadesc';
 
 	/**
 	 * Product slug => long description. {slug|text} is a link to a product.
@@ -189,6 +194,68 @@ final class ProductCopy {
 	);
 
 	/**
+	 * Product slug => the description for Google it had, and the one without
+	 * a price. They said 990 RSD while the shop charged 790; the price belongs
+	 * to the shop and to the product's own markup, where it is always current.
+	 *
+	 * @var array<string,array{was:string,now:string}>
+	 */
+	public const METAS = array(
+		'peskiric-list' => array(
+			'was' => 'Tamnozeleni peškirić list sa alkom za kačenje, ručno šiven od plišane mikrofibre. 990 RSD, plaćanje pouzećem.',
+			'now' => 'Tamnozeleni peškirić list sa alkom za kačenje, ručno šiven od plišane mikrofibre. Plaćanje pouzećem.',
+		),
+		'peskiric-krofnica' => array(
+			'was' => 'Peškirić krofna sa tirkiznom glazurom i šarenim mrvicama, ručno šiven. Alka za kačenje. 990 RSD, dostava 2–4 radna dana.',
+			'now' => 'Peškirić krofna sa tirkiznom glazurom i šarenim mrvicama, ručno šiven. Alka za kačenje. Dostava 2–4 radna dana.',
+		),
+		'peskiric-zeka' => array(
+			'was' => 'Roze-beli peškirić zeka sa dugim ušima, ručno šiven, sa alkom za kačenje. 990 RSD — uzmi tri, plati dva.',
+			'now' => 'Roze-beli peškirić zeka sa dugim ušima, ručno šiven, sa alkom za kačenje. Uzmi tri, plati dva.',
+		),
+		'peskiric-kuca-pecaros' => array(
+			'was' => 'Belo peškirić kucence sa plavim detaljem, ručno šiveno od plišane mikrofibre. Alka za kačenje. 990 RSD, dostava 2–4 radna dana.',
+			'now' => 'Belo peškirić kucence sa plavim detaljem, ručno šiveno od plišane mikrofibre. Alka za kačenje. Dostava 2–4 radna dana.',
+		),
+		'peskiric-kapibarica-u-torbi' => array(
+			'was' => 'Peškirić kapibara umotana u plavo ćebence, ručno šivena, sa alkom za kačenje. Mekana i upijajuća. 990 RSD, isporuka 2–4 dana.',
+			'now' => 'Peškirić kapibara umotana u plavo ćebence, ručno šivena, sa alkom za kačenje. Mekana i upijajuća. Isporuka 2–4 dana.',
+		),
+		'peskiric-meda' => array(
+			'was' => 'Braon peškirić meda, ručno šiven od plišane mikrofibre, sa alkom za kačenje. 990 RSD. Trio paket stiže uz besplatnu dostavu.',
+			'now' => 'Braon peškirić meda, ručno šiven od plišane mikrofibre, sa alkom za kačenje. Trio paket stiže uz besplatnu dostavu.',
+		),
+		'peskiric-keksic' => array(
+			'was' => 'Peškirić čokoladni keks sa komadićima čokolade, ručno šiven, sa alkom za kačenje. Mekan i upijajuć. 990 RSD, plaćanje pouzećem.',
+			'now' => 'Peškirić čokoladni keks sa komadićima čokolade, ručno šiven, sa alkom za kačenje. Mekan i upijajuć. Plaćanje pouzećem.',
+		),
+		'peskiric-ananas' => array(
+			'was' => 'Žuti peškirić ananas sa zelenom krunom, ručno šiven, sa alkom za kačenje. Mekan i upijajuć. 990 RSD, isporuka 2–4 dana.',
+			'now' => 'Žuti peškirić ananas sa zelenom krunom, ručno šiven, sa alkom za kačenje. Mekan i upijajuć. Isporuka 2–4 dana.',
+		),
+		'peskiric-avokado' => array(
+			'was' => 'Peškirić avokado sa krupnom košticom, ručno šiven od plišane mikrofibre. Alka za kačenje. 990 RSD, plaćanje pouzećem.',
+			'now' => 'Peškirić avokado sa krupnom košticom, ručno šiven od plišane mikrofibre. Alka za kačenje. Plaćanje pouzećem.',
+		),
+		'peskiric-sovica' => array(
+			'was' => 'Peškirić sova krupnih očiju, ručno šiven, sa alkom za kačenje. Mekan i jako upijajuć. 990 RSD — uzmi tri i plati dva.',
+			'now' => 'Peškirić sova krupnih očiju, ručno šiven, sa alkom za kačenje. Mekan i jako upijajuć. Uzmi tri i plati dva.',
+		),
+		'peskiric-pingvin' => array(
+			'was' => 'Plavi peškirić pingvin sa belim stopalima, ručno šiven od plišane mikrofibre. Alka za kačenje. 990 RSD, pouzeće, isporuka 2–4 dana.',
+			'now' => 'Plavi peškirić pingvin sa belim stopalima, ručno šiven od plišane mikrofibre. Alka za kačenje. Pouzeće, isporuka 2–4 dana.',
+		),
+		'peskiric-koalica' => array(
+			'was' => 'Peškirić koala u žutom džemperu, ručno šiven, sa alkom za kačenje. Mekan, upijajuć i sladak. 990 RSD uz dostavu za 2–4 dana.',
+			'now' => 'Peškirić koala u žutom džemperu, ručno šiven, sa alkom za kačenje. Mekan, upijajuć i sladak. Dostava za 2–4 dana.',
+		),
+		'peskiric-zirafa' => array(
+			'was' => 'Peškirić žirafa sa roškićima, ručno šiven od plišane mikrofibre. Alka za kačenje, brzo suši ručice. 990 RSD, plaćanje pouzećem.',
+			'now' => 'Peškirić žirafa sa roškićima, ručno šiven od plišane mikrofibre. Alka za kačenje, brzo suši ručice. Plaćanje pouzećem.',
+		),
+	);
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -253,7 +320,15 @@ final class ProductCopy {
 				$save['post_excerpt'] = $short['now'];
 			}
 
-			if ( $save ) {
+			// Before the save below, which has Yoast read the product again.
+			$meta    = self::METAS[ $slug ] ?? null;
+			$changed = false;
+			if ( null !== $meta && self::letters( (string) get_post_meta( (int) $post->ID, self::META_KEY, true ) ) === self::letters( $meta['was'] ) ) {
+				update_post_meta( (int) $post->ID, self::META_KEY, $meta['now'] );
+				$changed = true;
+			}
+
+			if ( $save || $changed ) {
 				wp_update_post( array( 'ID' => (int) $post->ID ) + $save );
 				++$saved;
 			}

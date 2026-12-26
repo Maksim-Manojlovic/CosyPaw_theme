@@ -47,12 +47,27 @@ final class ProductCopyTest extends TestCase {
 	 */
 	private array $saved = array();
 
+	/**
+	 * Descriptions for Google, by post id.
+	 *
+	 * @var array<int,string>
+	 */
+	private array $metas = array();
+
 	protected function setUp(): void {
 		parent::setUp();
 		Monkey\setUp();
 		$this->posts = array();
 		$this->saved = array();
+		$this->metas = array();
 
+		Functions\when( 'get_post_meta' )->alias( fn( int $id ) => $this->metas[ $id ] ?? '' );
+		Functions\when( 'update_post_meta' )->alias(
+			function ( int $id, string $key, string $value ): void {
+				$this->assertSame( '_yoast_wpseo_metadesc', $key );
+				$this->metas[ $id ] = $value;
+			}
+		);
 		Functions\when( 'get_page_by_path' )->alias( fn( string $slug ) => $this->posts[ $slug ] ?? null );
 		Functions\when( 'wp_update_post' )->alias(
 			function ( array $post ): int {
@@ -126,6 +141,28 @@ final class ProductCopyTest extends TestCase {
 
 		$this->posts = array();
 		$this->post( 'peskiric-keksic', 'Svoj opis.', 'Svoj kratak opis.' );
+		$this->assertSame( 0, ( new ProductCopy() )->run( 100 ) );
+	}
+
+	public function test_the_price_leaves_the_google_description_only_while_unedited(): void {
+		foreach ( ProductCopy::METAS as $slug => $meta ) {
+			$this->assertArrayHasKey( $slug, ProductCopy::DESCRIPTIONS );
+			$this->assertStringContainsString( '990 RSD', $meta['was'], $slug );
+			$this->assertDoesNotMatchRegularExpression( '/RSD|\d{3}/', $meta['now'], $slug );
+		}
+
+		$this->post( 'peskiric-zeka', 'Svoj opis.' );
+		$this->post( 'peskiric-meda', 'Svoj opis.' );
+		$this->metas = array(
+			1 => str_replace( '—', '&#8212;', ProductCopy::METAS['peskiric-zeka']['was'] ),
+			2 => 'Svoj opis za Google, 990 RSD.',
+		);
+
+		// Saved with nothing but its id, so Yoast reads it again.
+		$this->assertSame( 1, ( new ProductCopy() )->run( 100 ) );
+		$this->assertSame( array( array( 'ID' => 1 ) ), $this->saved );
+		$this->assertSame( ProductCopy::METAS['peskiric-zeka']['now'], $this->metas[1] );
+		$this->assertSame( 'Svoj opis za Google, 990 RSD.', $this->metas[2] );
 		$this->assertSame( 0, ( new ProductCopy() )->run( 100 ) );
 	}
 

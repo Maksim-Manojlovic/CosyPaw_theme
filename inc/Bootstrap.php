@@ -133,6 +133,13 @@ final class Bootstrap {
 	private UserPrivacy $user_privacy;
 
 	/**
+	 * JPEG copies of AVIF product photographs, for shared links.
+	 *
+	 * @var ShareImage
+	 */
+	private ShareImage $share_image;
+
+	/**
 	 * Landing pages (the SEO plan's fixed-address pages).
 	 *
 	 * @var Pages
@@ -319,6 +326,7 @@ final class Bootstrap {
 
 		$this->seo_fallbacks = new SeoFallbacks();
 		$this->user_privacy  = new UserPrivacy();
+		$this->share_image   = new ShareImage();
 
 		// After Pages: the menu it seeds points at those pages.
 		$this->nav_menu = new NavMenu();

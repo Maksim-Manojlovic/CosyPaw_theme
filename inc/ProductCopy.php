@@ -197,6 +197,8 @@ final class ProductCopy {
 	 * Product slug => the description for Google it had, and the one without
 	 * a price. They said 990 RSD while the shop charged 790; the price belongs
 	 * to the shop and to the product's own markup, where it is always current.
+	 * Three more claims were wrong and are corrected with it: free delivery for
+	 * three towels (Meda), and what the Koalica and the Kapibarica sit in.
 	 *
 	 * @var array<string,array{was:string,now:string}>
 	 */
@@ -219,11 +221,11 @@ final class ProductCopy {
 		),
 		'peskiric-kapibarica-u-torbi' => array(
 			'was' => 'Peškirić kapibara umotana u plavo ćebence, ručno šivena, sa alkom za kačenje. Mekana i upijajuća. 990 RSD, isporuka 2–4 dana.',
-			'now' => 'Peškirić kapibara umotana u plavo ćebence, ručno šivena, sa alkom za kačenje. Mekana i upijajuća. Isporuka 2–4 dana.',
+			'now' => 'Peškirić kapibara u plavoj torbi, ručno šiven, sa alkom za kačenje. Mekan i upijajuć. Isporuka 2–4 dana.',
 		),
 		'peskiric-meda' => array(
 			'was' => 'Braon peškirić meda, ručno šiven od plišane mikrofibre, sa alkom za kačenje. 990 RSD. Trio paket stiže uz besplatnu dostavu.',
-			'now' => 'Braon peškirić meda, ručno šiven od plišane mikrofibre, sa alkom za kačenje. Trio paket stiže uz besplatnu dostavu.',
+			'now' => 'Braon peškirić meda, ručno šiven od plišane mikrofibre, sa alkom za kačenje. Uzmi tri, plati dva.',
 		),
 		'peskiric-keksic' => array(
 			'was' => 'Peškirić čokoladni keks sa komadićima čokolade, ručno šiven, sa alkom za kačenje. Mekan i upijajuć. 990 RSD, plaćanje pouzećem.',
@@ -247,7 +249,7 @@ final class ProductCopy {
 		),
 		'peskiric-koalica' => array(
 			'was' => 'Peškirić koala u žutom džemperu, ručno šiven, sa alkom za kačenje. Mekan, upijajuć i sladak. 990 RSD uz dostavu za 2–4 dana.',
-			'now' => 'Peškirić koala u žutom džemperu, ručno šiven, sa alkom za kačenje. Mekan, upijajuć i sladak. Dostava za 2–4 dana.',
+			'now' => 'Peškirić koala u narandžastoj torbi, ručno šiven, sa alkom za kačenje. Mekan, upijajuć i sladak. Dostava za 2–4 dana.',
 		),
 		'peskiric-zirafa' => array(
 			'was' => 'Peškirić žirafa sa roškićima, ručno šiven od plišane mikrofibre. Alka za kačenje, brzo suši ručice. 990 RSD, plaćanje pouzećem.',

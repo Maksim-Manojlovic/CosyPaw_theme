@@ -261,6 +261,17 @@ abstract class ProductLine {
 	}
 
 	/**
+	 * Every long description the line has given its items, past ones included.
+	 *
+	 * @return string[]
+	 */
+	public static function descriptions(): array {
+		return array_values(
+			array_unique( array_merge( array( static::DESCRIPTION ), array_column( static::ITEMS, 'description' ), static::OLD_DESCRIPTIONS ) )
+		);
+	}
+
+	/**
 	 * Whether a media library file is the import of a theme photograph: its
 	 * name, give or take the "-1" and "-scaled" WordPress adds.
 	 *

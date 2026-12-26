@@ -441,7 +441,7 @@ namespace Theme\Tests {
 		public function test_no_bundle_waits_on_a_retired_towel(): void {
 			$this->seed_shop();
 
-			$retired = array( 'panda', 'maca', 'tost', 'lala' );
+			$retired = array( 'panda', 'maca', 'tost', 'lala', 'sova', 'list' );
 			foreach ( GiftBundles::ITEMS as $key => $item ) {
 				foreach ( $item['contains'] as $part ) {
 					$this->assertNotContains( $part[1], $retired, $key );
@@ -479,7 +479,7 @@ namespace Theme\Tests {
 			$this->assertFalse( $from->invoke( null, '/up/2026/12/poklon-paket-za-vrtic-v2.webp', 'poklon-paket-za-vrtic.webp' ) );
 			$this->assertFalse( $from->invoke( null, '/up/2026/12/IMG_8040.webp', 'poklon-paket-za-vrtic.webp' ) );
 
-			foreach ( array( 'dobrodoslica-za-bebu', 'za-vrtic', 'dorucak-u-kuhinji', 'mali-znak-paznje' ) as $key ) {
+			foreach ( array( 'dobrodoslica-za-bebu', 'za-vrtic', 'dorucak-u-kuhinji', 'mali-znak-paznje', 'kutak-za-decju-sobu', 'prvi-rodjendan', 'hvala-od-srca' ) as $key ) {
 				$this->assertStringEndsWith( '-v2.webp', GiftBundles::ITEMS[ $key ]['image'], $key );
 			}
 		}
@@ -514,7 +514,7 @@ namespace Theme\Tests {
 			$slots = GiftBundles::slots( 'kutak-za-decju-sobu' );
 
 			$this->assertSame( array( 'pillow', 'pillow', 'towel' ), array_column( $slots, 'line' ) );
-			$this->assertSame( array( 'kruzic-zuti', 'kockasti-sivi', 'sova' ), array_column( $slots, 'default' ) );
+			$this->assertSame( array( 'kruzic-zuti', 'kockasti-sivi', 'zirafa' ), array_column( $slots, 'default' ) );
 			$this->assertSame( array( 'Jastuk Kružić', 'Jastuk Kockasti', 'Peškir' ), array_column( $slots, 'label' ) );
 
 			$this->assertSame( array( 'kruzic-braon', 'kruzic-sivi', 'kruzic-zuti', 'kruzic-zeleni', 'kruzic-roze' ), array_keys( $slots[0]['choices'] ) );
@@ -523,9 +523,9 @@ namespace Theme\Tests {
 
 			$this->assertSame( 'Žuta', $slots[0]['choices']['kruzic-zuti']['name'] );
 			$this->assertSame( '#f0b417', $slots[0]['choices']['kruzic-zuti']['swatch'] );
-			$this->assertSame( 'Sova', $slots[2]['choices']['sova']['name'] );
-			$this->assertSame( '', $slots[2]['choices']['sova']['swatch'] );
-			$this->assertStringEndsWith( 'sova-th.avif', $slots[2]['choices']['sova']['image'] );
+			$this->assertSame( 'Žirafa', $slots[2]['choices']['zirafa']['name'] );
+			$this->assertSame( '', $slots[2]['choices']['zirafa']['swatch'] );
+			$this->assertStringEndsWith( 'zirafa-th.avif', $slots[2]['choices']['zirafa']['image'] );
 
 			$long = GiftBundles::slots( 'kupatilo-za-porodicu' );
 			$this->assertSame( array_keys( LongTowels::ITEMS ), array_keys( $long[0]['choices'] ) );
@@ -568,10 +568,10 @@ namespace Theme\Tests {
 		 */
 		public function test_a_suggestion_off_sale_has_to_be_swapped_by_hand(): void {
 			$this->seed_shop();
-			unset( $this->prices[ $this->options[ WooCommerce::PRODUCT_MAP_OPTION ]['sova'] ] );
+			unset( $this->prices[ $this->options[ WooCommerce::PRODUCT_MAP_OPTION ]['zirafa'] ] );
 
 			$towel = GiftBundles::slots( 'kutak-za-decju-sobu' )[2];
-			$this->assertArrayNotHasKey( 'sova', $towel['choices'] );
+			$this->assertArrayNotHasKey( 'zirafa', $towel['choices'] );
 			$this->assertArrayHasKey( 'zeka', $towel['choices'] );
 			$this->assertTrue( GiftBundles::packable( 'kutak-za-decju-sobu' ) );
 
@@ -592,7 +592,7 @@ namespace Theme\Tests {
 			$this->seed_shop();
 
 			$this->assertSame(
-				array( array( 'pillow', 'kruzic-zuti' ), array( 'pillow', 'kockasti-sivi' ), array( 'towel', 'sova' ) ),
+				array( array( 'pillow', 'kruzic-zuti' ), array( 'pillow', 'kockasti-sivi' ), array( 'towel', 'zirafa' ) ),
 				GiftBundles::resolve( 'kutak-za-decju-sobu' )
 			);
 			$this->assertSame(
@@ -657,7 +657,7 @@ namespace Theme\Tests {
 			$bundle = $this->options[ GiftBundles::MAP_OPTION ]['kutak-za-decju-sobu'];
 
 			$this->assertSame(
-				array( GiftBundlePicker::ITEM_KEY => 'pillow:kruzic-zuti,pillow:kockasti-sivi,towel:sova' ),
+				array( GiftBundlePicker::ITEM_KEY => 'pillow:kruzic-zuti,pillow:kockasti-sivi,towel:zirafa' ),
 				$picker->add_cart_item_data( array(), $bundle )
 			);
 
